@@ -1,0 +1,18 @@
+---
+title: "Trabajos prácticos"
+listing:
+  contents: "ejercicios/tps/*/index.qmd"
+  type: table
+  fields: [title, cursadas, categories]
+  field-display-names:
+    title: "Ejercicio"
+    cursadas: "Cursadas"
+    categories: "Temas"
+  sort: "cursadas desc"
+  sort-ui: [title, cursadas]
+  filter-ui: true
+  categories: true
+  page-size: 100
+---
+
+Trabajos prácticos de las cursadas 2014–2025, con sus datos y, cuando las hay, sus resoluciones.

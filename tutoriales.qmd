@@ -1,0 +1,18 @@
+---
+title: "Tutoriales"
+listing:
+  contents: "ejercicios/tutoriales/*/index.qmd"
+  type: table
+  fields: [title, cursadas, categories]
+  field-display-names:
+    title: "Ejercicio"
+    cursadas: "Cursadas"
+    categories: "Temas"
+  sort: "cursadas desc"
+  sort-ui: [title, cursadas]
+  filter-ui: true
+  categories: true
+  page-size: 100
+---
+
+Paso a paso con software (QGIS, PROJ, Python, GeoGebra, planillas).

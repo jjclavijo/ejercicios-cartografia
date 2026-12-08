@@ -1,0 +1,23 @@
+---
+title: "Ejercicios de Cartografía"
+subtitle: "Cátedra de Cartografía · Facultad de Ingeniería · UBA"
+listing:
+  contents: "ejercicios/*/*/index.qmd"
+  type: table
+  fields: [title, tipo, cursadas, categories]
+  field-display-names:
+    title: "Ejercicio"
+    tipo: "Tipo"
+    cursadas: "Cursadas"
+    categories: "Temas"
+  sort: "cursadas desc"
+  sort-ui: [title, tipo, cursadas]
+  filter-ui: true
+  categories: true
+  page-size: 200
+---
+
+Trabajos prácticos, exámenes, guías, tutoriales y actividades de la materia, de 2014 en adelante.
+Cada ejercicio tiene su página, un PDF A5 completo y otro solo con el enunciado (sin resoluciones), y los archivos que hacen falta para resolverlo.
+
+Los temas de la columna de la derecha sirven para filtrar; la teoría está en los [apuntes](https://jjclavijo.github.io/apuntes-cartografia/).

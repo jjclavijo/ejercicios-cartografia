@@ -1,0 +1,37 @@
+project:
+  output-dir: _site
+  render:
+    - index.qmd
+    - guia.qmd
+    - tps.qmd
+    - examenes.qmd
+    - guias.qmd
+    - tutoriales.qmd
+    - actividades.qmd
+    - "ejercicios/*/*/index.qmd"
+
+website:
+  title: "Cartografía · Ejercicios"
+  site-url: https://jjclavijo.github.io/ejercicios-cartografia/
+  repo-url: https://github.com/jjclavijo/ejercicios-cartografia
+  sidebar:
+    style: floating
+    contents:
+      - index.qmd
+      - tps.qmd
+      - examenes.qmd
+      - guias.qmd
+      - tutoriales.qmd
+      - actividades.qmd
+      - guia.qmd
+  page-footer:
+    center: "Cátedra de Cartografía · FIUBA · CC BY-SA 4.0"
+
+format:
+  html:
+    theme: cosmo
+    css: estilos/web.css
+    toc: true
+    toc-title: "Contenido"
+    html-math-method: mathjax
+    default-image-extension: svg
