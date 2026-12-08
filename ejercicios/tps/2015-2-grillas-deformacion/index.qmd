@@ -1,0 +1,61 @@
+---
+title: Grillas y noción de deformación (proyecciones a elección); pseudocilíndrica equivalente
+tipo: TP
+cursadas:
+- 2015-2
+categories:
+- equidistancia
+- equivalencia
+- conformidad
+- Mercator
+- loxodrómica
+- trigonometría esférica
+- pseudocilíndricas
+- QGIS
+fuentes:
+- tps/2015-2/2-grillas-2-partes/tp2.md
+- tps/2015-2/2-grillas-2-partes/TP2/tp2b.pdf
+---
+
+## Parte A: trabajo con grillas, noción básica de deformaciones
+
+Se utilizarán cuatro proyecciones sobre un datum esférico, para grillas regulares de paralelos y meridianos, sobre las cuales se comprobarán distintas propiedades de las proyecciones:
+
+- Proyección equidistante, a elección del alumno: se comprobará la equidistancia según la dirección que corresponda.
+- Proyección equivalente, a elección del alumno: se comprobará la equivalencia para áreas encerradas entre dos paralelos y dos meridianos.
+- Proyección conforme, a elección del alumno: se verificará la conformidad sobre un ángulo generado a partir de un triángulo esférico.
+- Proyección de Mercator: se verificará la condición recta de las líneas loxodrómicas (utilizando líneas cuyo azimut no sea 0°, 90°, 180° ni 270°).
+
+### Guía
+
+Partiendo de la grilla de grados provista se generarán grillas en cada una de las proyecciones propuestas sobre un datum esférico geocéntrico de 6400 km de radio (`+a=6400000 +b=6400000`).
+
+**Importante:** al cargar la capa de la grilla (shapefile `ne_10m_graticules_10.shp`, de [Natural Earth](https://www.naturalearthdata.com)), y antes de exportarla a DXF, debe especificarse que los datos de esta capa se encuentran expresados en latitud y longitud del datum esférico que utilizamos en el trabajo.
+Para eso se crea el SRC apropiado,
+
+```
++proj=latlon +a=6400000 +b=6400000 +no_defs
+```
+
+y se lo asigna a la capa: botón derecho sobre la capa → *Especificar SRC de la capa* → el SRC creado.
+
+Cada una de las propiedades buscadas se probará de la siguiente manera:
+
+- Equidistancia: comparando la distancia sobre una línea estándar de la proyección elegida.
+- Equivalencia: comparando un área con la correspondiente en la esfera.
+- Conformidad: se construirá un triángulo esférico con tres puntos y se comprobará la magnitud de sus ángulos, calculándolos sobre la esfera y midiéndolos en la grilla proyectada, luego de hallar las coordenadas de puntos cercanos a los vértices sobre cada lado y proyectarlos al sistema de referencia objetivo (cargándolos en QGIS como CSV para luego exportarlos a DXF).
+  Los puntos cumplirán las condiciones:
+    - no estar a menos de 20 grados de latitud del polo norte;
+    - no tener menos de 50 grados de distancia entre ellos.
+- Representación de loxodrómicas: se buscarán coordenadas de latitud y longitud a lo largo de una trayectoria entre dos puntos distantes no menos de 50 grados entre sí, y se proyectarán sobre la grilla correspondiente, verificando la trayectoria resultante.
+  Para hallar puntos sobre una trayectoria loxodrómica se debe desarrollar la expresión de la línea loxodrómica, partiendo de la operación sobre el triángulo de posición para un $\Delta\lambda$ diferencial, con un azimut fijo.
+
+::: {.correccion}
+En el original, el último punto dice «a lo largo de una trayectoria ortodrómica» (copiado de la versión de 2015-1, que usaba la gnomónica); por el resto del párrafo se trata de una loxodrómica.
+:::
+
+{{< include ../2015-1-grillas-deformacion/_parte-b.qmd >}}
+
+::: {.nota titulo="de la migración"}
+La parte B es la misma del [TP 2 de 2015-1](../2015-1-grillas-deformacion/index.qmd).
+:::

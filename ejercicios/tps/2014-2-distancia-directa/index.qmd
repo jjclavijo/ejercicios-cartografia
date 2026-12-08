@@ -1,0 +1,45 @@
+---
+title: 'Distancia directa: ortodrómica y loxodrómicas'
+tipo: TP
+cursadas:
+- 2014-2
+categories:
+- ortodrómica
+- loxodrómica
+- Mercator
+- estereográfica
+- QGIS
+fuentes:
+- tps/2014-2/3-distancias-directa-loxodrom/EjercicioDistanciaDirecta.pdf
+---
+
+## Enunciado
+
+1. Cada alumno elige dos sitios para los que realizará el ejercicio, según el siguiente criterio: un origen y un destino entre dos pares posibles,
+    - de Bahía Blanca a Madagascar, o
+    - de Japón a la península de California.
+
+   Para la obtención de las coordenadas de los puntos se utiliza Google Earth, exportando los puntos elegidos en formato KML.
+
+Los siguientes puntos se proponen para hacer en QGIS, pero lo mismo puede realizarse en Global Mapper o en cualquier software SIG.
+
+2. Se carga la capa de líneas de costa y la de grilla para utilizar como referencia.
+3. Se elige uno de los puntos como partida y se crea un sistema de referencia estereográfico con punto de tangencia en el mismo.
+   Se utilizará esta proyección para dibujar la línea ortodrómica entre los dos puntos.
+4. Se crea un nuevo archivo vectorial utilizando el sistema de referencia creado, y se digitaliza la línea que une ambos puntos elegidos.
+   **Importante:** densificar la geometría de la capa luego de digitalizar para evitar representaciones incorrectas.
+5. Se visualizarán las capas cargadas en proyección Mercator.
+   En caso de que la línea ortodrómica quede partida por el límite de la proyección debe utilizarse una nueva proyección Mercator con distinto meridiano de origen (centrada en el Pacífico, por ejemplo).
+
+Los siguientes puntos pueden realizarse en software SIG o exportando el proyecto en proyección Mercator como un archivo DXF y trabajando en AutoCAD.
+
+6. Utilizando la proyección Mercator se crea una traza utilizando 5 tramos de línea loxodrómica que se aproxime lo más posible a la línea ortodrómica, evitando atravesar masas de tierra sólida.
+   Una vez creada la traza pueden convertirse las coordenadas de los vértices a latitud y longitud exportando la capa con ese sistema de referencia o utilizando GeoCalc.
+7. Utilizando GeoCalc o la [calculadora de Movable Type](https://www.movable-type.co.uk/scripts/latlong.html), calcular la distancia directa, la distancia de la loxodrómica que une los puntos y la distancia real recorrida por la traza generada.
+8. Generar un mapa en proyección Mercator donde se represente la línea ortodrómica y la traza creada, indicando los azimuts y distancias de cada tramo.
+
+::: {.nota titulo="de la migración"}
+En el original, el primer punto era una tabla que asignaba a cada alumno uno de los dos pares de sitios; acá quedaron solo los pares.
+La numeración del original repite el 4; acá se corrigió.
+Las líneas de costa y las grillas son de [Natural Earth](https://www.naturalearthdata.com) (1:10 000 000).
+:::

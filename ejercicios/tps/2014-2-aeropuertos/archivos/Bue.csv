@@ -1,0 +1,110 @@
+,Code,Destination,Sched,Equip
+0,MEX,Mexico City,12:05 AM ,777
+1,MIA,Miami,12:15 AM ,777
+2,MIA,Miami,12:15 AM ,777
+3,MIA,Miami,12:15 AM ,777
+4,PTY,Panama City,12:50 AM ,738
+5,CRD,Comodoro Rivadavia,2:05 AM ,E90 
+6,LIM,Lima,4:25 AM ,763
+7,POA,Porto Alegre,5:30 AM ,738
+8,GRU,Sao Paulo,5:45 AM ,738
+9,GRU,Sao Paulo,5:45 AM ,738
+10,GRU,Sao Paulo,5:45 AM ,738
+11,LIM,Lima,6:02 AM ,330
+12,SCL,Santiago,6:45 AM ,E90 
+13,SCL,Santiago,6:45 AM ,E90 
+14,MVD,Montevideo,6:50 AM ,E90 
+15,MVD,Montevideo,6:50 AM ,E90 
+16,MVD,Montevideo,6:50 AM ,E90 
+17,GRU,Sao Paulo,6:55 AM ,320
+18,GRU,Sao Paulo,6:55 AM ,320
+19,CCS,Caracas,7:00 AM ,737
+20,ASU,Asuncion,7:00 AM ,320
+21,ASU,Asuncion,7:15 AM ,E90 
+22,ASU,Asuncion,7:15 AM ,E90 
+23,POA,Porto Alegre,7:20 AM ,E90 
+24,MDZ,Mendoza,7:25 AM ,E90 
+25,MDZ,Mendoza,7:25 AM ,E90 
+26,MDZ,Mendoza,7:25 AM ,E90 
+27,ROS,Rosario,7:30 AM ,E90 
+28,ROS,Rosario,7:30 AM ,E90 
+29,ROS,Rosario,7:30 AM ,E90 
+30,COR,Cordoba,7:35 AM ,737
+31,COR,Cordoba,7:35 AM ,737
+32,COR,Cordoba,7:35 AM ,737
+33,REL,Trelew,7:45 AM ,737
+34,REL,Trelew,7:45 AM ,737
+35,SCL,Santiago,7:45 AM ,320
+36,FTE,El Calafate,7:55 AM ,737
+37,FTE,El Calafate,7:55 AM ,737
+38,BOG,Bogota,8:00 AM ,330
+39,IGR,Iguazu,8:05 AM ,737
+40,IGR,Iguazu,8:05 AM ,737
+41,LIM,Lima,8:15 AM ,763
+42,BRC,San Carlos de Bariloche,8:25 AM ,737
+43,MIA,Miami,8:30 AM ,340
+44,GYE,Guayaquil,9:05 AM ,319
+45,BOG,Bogota,10:15 AM ,M1F 
+46,SCL,Santiago,10:25 AM ,319
+47,MVD,Montevideo,10:35 AM ,772
+48,MVD,Montevideo,10:35 AM ,772
+49,SCL,Santiago,10:45 AM ,319
+50,PTY,Panama City,11:40 AM ,738
+51,POA,Porto Alegre,12:30 PM ,738
+52,MAD,Madrid,1:15 PM ,332
+53,MAD,Madrid,1:15 PM ,332
+54,SCL,Santiago,1:20 PM ,320
+55,FCO,Rome,1:50 PM ,772
+56,LHR,London,2:00 PM ,777
+57,LHR,London,2:00 PM ,777
+58,MAD,Madrid,2:20 PM ,345
+59,MAD,Madrid,2:20 PM ,345
+60,VVI,Santa Cruz,3:00 PM ,737
+61,GRU,Sao Paulo,3:20 PM ,320
+62,GRU,Sao Paulo,3:20 PM ,320
+63,GRU,Sao Paulo,4:30 PM ,330
+64,GRU,Sao Paulo,4:30 PM ,330
+65,GIG,Rio De Janeiro,4:40 PM ,320
+66,GIG,Rio De Janeiro,4:40 PM ,320
+67,FLN,Florianopolis,5:00 PM ,738
+68,SCL,Santiago,5:30 PM ,320
+69,CDG,Paris,5:45 PM ,772
+70,CDG,Paris,5:45 PM ,772
+71,FRA,Frankfurt,5:50 PM ,74H 
+72,FRA,Frankfurt,5:50 PM ,74H 
+73,LIM,Lima,6:15 PM ,321
+74,GRU,Sao Paulo,6:20 PM ,320
+75,LIM,Lima,7:00 PM ,737
+76,SCL,Santiago,7:10 PM ,787
+77,LIM,Lima,7:25 PM ,320
+78,SCL,Santiago,8:20 PM ,319
+79,ASU,Asuncion,8:30 PM ,320
+80,MIA,Miami,9:10 PM ,777
+81,MIA,Miami,9:10 PM ,777
+82,MIA,Miami,9:10 PM ,777
+83,ATL,Atlanta,9:10 PM ,76W 
+84,GIG,Rio De Janeiro,9:30 PM ,77L 
+85,JFK,New York,9:35 PM ,777
+86,JFK,New York,9:35 PM ,777
+87,JFK,New York,9:35 PM ,777
+88,GIG,Rio De Janeiro,10:00 PM ,737
+89,GIG,Rio De Janeiro,10:00 PM ,737
+90,GIG,Rio De Janeiro,10:00 PM ,737
+91,SCL,Santiago,10:05 PM ,319
+92,CNF,Belo Horizonte,10:05 PM ,E90 
+93,GRU,Sao Paulo,10:10 PM ,737
+94,GRU,Sao Paulo,10:10 PM ,737
+95,VVI,Santa Cruz,10:15 PM ,737
+96,IAH,Houston,10:25 PM ,763
+97,CUN,Cancun,10:50 PM ,340
+98,JFK,New York,11:00 PM ,330
+99,DFW,Dallas,11:05 PM ,777
+100,DFW,Dallas,11:05 PM ,777
+101,DFW,Dallas,11:05 PM ,777
+102,MIA,Miami,11:15 PM ,330
+103,GRU,Sao Paulo,11:20 PM ,77L 
+104,MIA,Miami,11:45 PM ,763
+105,MIA,Miami,11:45 PM ,763
+106,MAD,Madrid,11:55 PM ,340
+107,MAD,Madrid,11:55 PM ,340
+108,GRU,Sao Paulo,11:55 PM ,77W 

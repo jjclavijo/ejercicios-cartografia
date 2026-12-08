@@ -1,0 +1,87 @@
+---
+title: Grillas y noción de deformación; deducción de una pseudocilíndrica equivalente
+tipo: TP
+cursadas:
+- 2015-1
+categories:
+- proyecciones azimutales
+- equidistancia
+- equivalencia
+- conformidad
+- gnomónica
+- trigonometría esférica
+- pseudocilíndricas
+- QGIS
+fuentes:
+- tps/2015-1/2-desarroyo-pcil-quart-auth/Tp2.mkdwn
+- tps/2015-1/2-desarroyo-pcil-quart-auth/Tp2b.mkdwn
+resources:
+- archivos/*
+---
+
+## Parte A: trabajo con grillas, noción básica de deformaciones
+
+Se utilizarán cuatro proyecciones polares sobre un datum esférico, para grillas regulares de paralelos y meridianos, sobre las cuales se comprobarán distintas propiedades de las proyecciones:
+
+- Proyección azimutal equidistante: se comprobará la equidistancia sobre los meridianos.
+- Proyección equivalente de Lambert: se comprobará la equivalencia para áreas encerradas entre dos paralelos y dos meridianos.
+- Proyección estereográfica: se verificará la conformidad sobre un ángulo generado a partir de un triángulo esférico.
+- Proyección gnomónica: se verificará la representación recta de las líneas ortodrómicas.
+
+### Guía
+
+Partiendo de la grilla de grados provista se generarán grillas en cada una de las proyecciones propuestas sobre un datum esférico geocéntrico de 6400 km de radio, centrando la proyección en el polo norte.
+Parámetros de PROJ: `+a=6400000 +b=6400000 +lat_0=90 +lon_0=0 +no_defs`.
+
+Las proyecciones utilizadas tienen los siguientes códigos en el formato de PROJ (el que usa QGIS para definir sistemas de referencia):
+
+- azimutal equidistante: `+proj=aeqd`;
+- azimutal equivalente de Lambert: `+proj=laea`;
+- estereográfica: `+proj=stere`;
+- gnomónica: `+proj=gnom`.
+
+**Importante:** al cargar la capa de la grilla (shapefile `ne_10m_graticules_10.shp`, de [Natural Earth](https://www.naturalearthdata.com)), y antes de exportarla a DXF, debe especificarse que los datos de esta capa se encuentran expresados en latitud y longitud del datum esférico que utilizamos en el trabajo.
+Para eso se crea el SRC apropiado,
+
+```
++proj=latlon +a=6400000 +b=6400000 +no_defs
+```
+
+y se lo asigna a la capa: botón derecho sobre la capa → *Especificar SRC de la capa* → el SRC creado.
+
+Cada una de las propiedades buscadas se probará de la siguiente manera:
+
+- Equidistancia: comparando la distancia sobre un meridiano, $D = r\,\Delta \varphi$ (ángulo en radianes).
+- Equivalencia: comparando un área con la correspondiente en la esfera, $A = r^2 \left[ \sen\varphi_1 - \sen\varphi_0 \right] \Delta\lambda$ (longitud en radianes).
+- Conformidad: se construirá un triángulo esférico con tres puntos y se comprobará la magnitud de sus ángulos, calculándolos sobre la esfera y midiéndolos en la grilla proyectada.
+  Para medirlos, se hallan las coordenadas de puntos cercanos a los vértices sobre cada lado y se proyectan al sistema de referencia objetivo (cargándolos en QGIS como CSV para luego exportarlos a DXF).
+  Los puntos cumplirán las condiciones:
+    - no estar a menos de 20 grados de latitud del polo norte;
+    - no tener menos de 50 grados de distancia entre ellos.
+- Representación de ortodrómicas: se buscarán coordenadas de latitud y longitud a lo largo de una trayectoria ortodrómica entre dos puntos distantes no menos de 50 grados entre sí, y se proyectarán sobre la grilla correspondiente, verificando la trayectoria resultante.
+
+::: {.correccion}
+En el original el área es $r\left[\sen\varphi_1 - \sen\varphi_0\right]\Delta\lambda$; falta el cuadrado del radio.
+:::
+
+### Puntos sobre una ortodrómica
+
+Para hallar puntos sobre una trayectoria ortodrómica se debe operar sobre el triángulo esférico que forman los vértices de la trayectoria con el polo norte.
+De este triángulo se conocen dos lados ($\phi_0$ y $\phi_1$) y el ángulo comprendido ($\Delta\lambda$).
+Luego de resolver el triángulo se construirán nuevos triángulos manteniendo uno de los lados ($\phi_0$ o $\phi_1$) y el ángulo que este forma con la trayectoria buscada, y definiendo un nuevo $\Delta\lambda$.
+De la resolución de estos triángulos auxiliares se hallan los correspondientes $\phi$ para cada $\Delta\lambda$ ($\phi$ es la colatitud, es decir $90°-\varphi$).
+
+Para resolver los triángulos deben utilizarse las ecuaciones básicas de la trigonometría esférica (ver la figura para la nomenclatura):
+
+- Teorema del seno: $\dfrac{\sen a}{\sen \alpha} = \dfrac{\sen b}{\sen \beta} = \dfrac{\sen c}{\sen \gamma}$.
+- Teorema del coseno para los lados: $\cos a = \cos b \cos c + \sen b \sen c \cos \alpha$.
+- Teorema del coseno para los ángulos: $\cos \alpha = - \cos \beta \cos \gamma + \sen \beta \sen \gamma \cos a$.
+
+![Nomenclatura sobre un triángulo esférico.](figuras/triangulo.png){width=50%}
+
+{{< include _parte-b.qmd >}}
+
+::: {.resolucion}
+QGIS no trae la inversa de `qua_aut`, así que no puede reproyectar la grilla directamente.
+El script [`qua_aut.pl`](archivos/qua_aut.pl) ([README](archivos/README.md)) transforma una a una las coordenadas de una grilla en GML.
+:::

@@ -111,3 +111,106 @@
   temas: [coordenadas curvilíneas, proyecciones, conformidad, equivalencia, Gauss-Krüger, Mercator, elipsoide]
   fuente: examenes/finales/preguntas-final.txt
   otras_fuentes: [examenes/finales/2020-2-final2.txt, examenes/finales/2021-1-final1.txt, examenes/finales/2020-2-finals/, examenes/finales/preguntas.pdf]
+
+# ------------------------------------------------------------------ TPs
+# 2014-2. Los enunciados de 1-datum (Ej. 1) y 3-distancia tienen tablas con nombres de alumnos,
+# y los de 2a y 4 son mails con las direcciones de todos: se transcribieron a mano, sin esos datos,
+# y esos archivos no van como adjuntos.
+- slug: 2014-2-datum
+  tipo: TP
+  titulo: "Datum: latitud en dos elipsoides y cartas IGM con el datum equivocado"
+  cursadas: [2014-2]
+  temas: [datum, elipsoide, cartas IGM, georreferenciación, Gauss-Krüger]
+  fuente: tps/2014-2/1-ejercicios-datum/Ej2-Carta/Ejercicio 2.docx
+  otras_fuentes: [tps/2014-2/1-ejercicios-datum/Ej1-Datum/Ejercicio 1.docx, tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/Ejercicio 3.docx]
+  adjuntos: [tps/2014-2/1-ejercicios-datum/Ej1-Datum/Coordenadas.xlsx]
+  datos: [IGM 1:100 000 Castaño Viejo (3169-14), IGM 1:500 000 Castaño Viejo (imagen satelital y topográfica), IGM Laguna Diamante (3569-02)]
+
+- slug: 2014-2-tematica
+  tipo: TP
+  titulo: "Carta temática con datos propios"
+  cursadas: [2014-2]
+  temas: [cartografía temática, QGIS, SIG]
+  fuente: tps/2014-2/2a-tematica/Trabajo Práctico de Cartografía Temática.docx
+
+- slug: 2014-2-distancia-directa
+  tipo: TP
+  titulo: "Distancia directa: ortodrómica y loxodrómicas"
+  cursadas: [2014-2]
+  temas: [ortodrómica, loxodrómica, Mercator, estereográfica, QGIS]
+  fuente: tps/2014-2/3-distancias-directa-loxodrom/EjercicioDistanciaDirecta.pdf
+
+- slug: 2014-2-aeropuertos
+  tipo: TP
+  titulo: "Rutas aéreas desde Ezeiza"
+  cursadas: [2014-2]
+  temas: [cartografía temática, ortodrómica, QGIS, Python, SIG]
+  fuente: tps/2014-2/4-aeropuertos/Practico Aeropuertos.pdf
+  adjuntos: [tps/2014-2/4-aeropuertos/Bue.csv, tps/2014-2/4-aeropuertos/data/aeropuertos.csv, tps/2014-2/4-aeropuertos/data/aviones.csv, tps/2014-2/4-aeropuertos/data/SP.csv, tps/2014-2/4-aeropuertos/nbks/Con BaseMap.ipynb, tps/2014-2/4-aeropuertos/data/airport_codes_with_geo_name_ids_and_nl_names/readme.txt]
+
+- slug: 2014-2-antartida-estereografica
+  tipo: Actividad
+  titulo: "La Antártida en proyección estereográfica"
+  cursadas: [2014-2]
+  temas: [estereográfica, coordenadas cartesianas, proyecciones azimutales]
+  fuente: tps/2014-2/2-estereografica-antartida/shp2Geocen.py
+  adjuntos: ["tps/2014-2/2-estereografica-antartida/Ejercicio 07-10/antartida-liviana.txt", "tps/2014-2/2-estereografica-antartida/Ejercicio 07-10/antartida.txt", tps/2014-2/2-estereografica-antartida/shp2Geocen.py]
+
+# 2015-1
+- slug: 2015-1-manejo-proyecciones
+  tipo: TP
+  titulo: "Manejo de proyecciones: carta de Buenos Aires, GPS y sistema oficial de la ciudad"
+  cursadas: [2015-1]
+  temas: [georreferenciación, sistemas de referencia, cartas IGM, QGIS, Gauss-Krüger]
+  fuente: tps/2015-1/1-navegador/TP1.pdf
+  otras_fuentes: [tps/2015-1/1-navegador/proyecciones-gkba.pdf]
+
+- slug: 2015-1-grillas-deformacion
+  tipo: TP
+  titulo: "Grillas y noción de deformación; deducción de una pseudocilíndrica equivalente"
+  cursadas: [2015-1]
+  temas: [proyecciones azimutales, equidistancia, equivalencia, conformidad, gnomónica, trigonometría esférica, pseudocilíndricas, QGIS]
+  fuente: tps/2015-1/2-desarroyo-pcil-quart-auth/Tp2.mkdwn
+  otras_fuentes: [tps/2015-1/2-desarroyo-pcil-quart-auth/Tp2b.mkdwn]
+  adjuntos: [tps/2015-1/2-desarroyo-pcil-quart-auth/qua_aut/qua_aut.pl, tps/2015-1/2-desarroyo-pcil-quart-auth/qua_aut/README.md]
+
+- slug: 2015-1-deformaciones-datum
+  tipo: TP
+  titulo: "Deformaciones I: influencia del datum en un relevamiento y en la representación"
+  cursadas: [2015-1]
+  temas: [datum, geodesia, problema geodésico directo, Gauss-Krüger, deformación]
+  fuente: tps/2015-1/3-magnitud-de-errores-por-datum/TP3.mkdwn
+  otras_fuentes: [tps/2015-1/3-magnitud-de-errores-por-datum/TP3-Recursos.mkdwn]
+  adjuntos: ["tps/2015-1/3-magnitud-de-errores-por-datum/Ejemplo Poligonal Geodesica/Radios.py", "tps/2015-1/3-magnitud-de-errores-por-datum/Ejemplo Poligonal Geodesica/tst.sh", "tps/2015-1/3-magnitud-de-errores-por-datum/Ejemplo Poligonal Geodesica/poly_ej.txt"]
+
+- slug: 2015-1-proyeccion-red-ajustada
+  tipo: TP
+  titulo: "Elección de una proyección a partir de una red planimétrica ajustada"
+  cursadas: [2015-1]
+  temas: [proyecciones, ajuste, deformación, Python]
+  fuente: tps/2015-1/4-proy-para-triangulacion-ajustada/Enunciado/EnunciadoTP4.mkdwn
+  adjuntos: [tps/2015-1/4-proy-para-triangulacion-ajustada/Enunciado/geograficas.xlsx, tps/2015-1/4-proy-para-triangulacion-ajustada/Enunciado/planas.xlsx, tps/2015-1/4-proy-para-triangulacion-ajustada/Enunciado/listado.csv, tps/2015-1/4-proy-para-triangulacion-ajustada/PlaniFIT/PlaniFit.py]
+
+# 2015-2
+- slug: 2015-2-carta-topografica
+  tipo: TP
+  titulo: "Uso de la cartografía topográfica del IGN: traza, perfil y coordenadas"
+  cursadas: [2015-2]
+  temas: [cartas IGM, Gauss-Krüger, cartografía topográfica, QGIS]
+  fuente: tps/2015-2/1-topografica/Enunciado TP1.docx
+  datos: [IGM 1:100 000 Castaño Viejo (3169-14), SRTM de la zona]
+
+- slug: 2015-2-grillas-deformacion
+  tipo: TP
+  titulo: "Grillas y noción de deformación (proyecciones a elección); pseudocilíndrica equivalente"
+  cursadas: [2015-2]
+  temas: [equidistancia, equivalencia, conformidad, Mercator, loxodrómica, trigonometría esférica, pseudocilíndricas, QGIS]
+  fuente: tps/2015-2/2-grillas-2-partes/tp2.md
+  otras_fuentes: [tps/2015-2/2-grillas-2-partes/TP2/tp2b.pdf]
+
+- slug: 2015-2-proyeccion-oblicua
+  tipo: TP
+  titulo: "Proyección oblicua para una zona de trabajo"
+  cursadas: [2015-2]
+  temas: [proyecciones oblicuas, rotación, álgebra lineal, deformación, coordenadas cartesianas]
+  fuente: tps/2015-2/3-proy-oblicua-para-una-zona/Enunciado.mkdwn

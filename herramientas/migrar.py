@@ -19,7 +19,8 @@ import yaml
 RAIZ = Path(__file__).resolve().parent.parent
 TIPOS = {"TP": "tps", "Examen": "examenes", "Guía": "guias", "Tutorial": "tutoriales", "Actividad": "actividades"}
 FORMATOS = {".org": "org", ".md": "markdown", ".mkdwn": "markdown", ".mkdn": "markdown",
-            ".mdown": "markdown", ".tex": "latex"}
+            ".mdown": "markdown", ".tex": "latex", ".txt": "markdown"}
+OFIMATICA = {".docx", ".odt"}
 
 
 def limpiar(md):
@@ -59,11 +60,34 @@ def migrar(e, material, pisar):
         return
     cuerpo = ""
     fuente = material / e["fuente"] if e.get("fuente") else None
+    tmpdir = None
+    if fuente and fuente.suffix.lower() in OFIMATICA:
+        # docx/odt → markdown con pandoc; las imágenes van a figuras/
+        tmpdir = tempfile.TemporaryDirectory()
+        md = Path(tmpdir.name) / "fuente.md"
+        subprocess.run(["pandoc", str(fuente), "-t", "markdown-raw_html-native_divs-native_spans-bracketed_spans-link_attributes",
+                        "--wrap=none", f"--extract-media={tmpdir.name}", "-o", str(md)], check=True)
+        texto = md.read_text(encoding="utf-8")
+        for img in Path(tmpdir.name).rglob("media/*"):
+            (destino / "figuras").mkdir(exist_ok=True)
+            shutil.copy2(img, destino / "figuras" / img.name)
+        texto = re.sub(r"\]\(" + re.escape(tmpdir.name) + r"/media/", "](figuras/", texto)
+        md.write_text(texto, encoding="utf-8")
+        fuente = md
+    if fuente and fuente.suffix.lower() == ".txt":
+        crudo = fuente.read_bytes()
+        try:
+            texto = crudo.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            texto = crudo.decode("latin-1")
+        tmpdir = tmpdir or tempfile.TemporaryDirectory()
+        fuente = Path(tmpdir.name) / "fuente.md"
+        fuente.write_text(texto, encoding="utf-8")
     if fuente and fuente.suffix.lower() in FORMATOS:
         with tempfile.NamedTemporaryFile(suffix=".md") as t:
             r = subprocess.run([sys.executable, str(RAIZ / "herramientas/org2qmd.py"), "--de", FORMATOS[fuente.suffix.lower()],
                                 str(fuente), t.name, "--imagenes", str(fuente.parent), "--figuras", str(destino / "figuras")]
-                               + (["--conservar-titulos"] if e.get("conservar_titulos") else []),
+                               + ([] if e.get("primer_titulo_es_titulo") else ["--conservar-titulos"]),
                                capture_output=True, text=True)
             for l in (r.stdout + r.stderr).splitlines():
                 if "AVISO" in l or "Error" in l:

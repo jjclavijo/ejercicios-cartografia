@@ -1,0 +1,61 @@
+---
+title: 'Deformaciones I: influencia del datum en un relevamiento y en la representación'
+tipo: TP
+cursadas:
+- 2015-1
+categories:
+- datum
+- geodesia
+- problema geodésico directo
+- Gauss-Krüger
+- deformación
+fuentes:
+- tps/2015-1/3-magnitud-de-errores-por-datum/TP3.mkdwn
+- tps/2015-1/3-magnitud-de-errores-por-datum/TP3-Recursos.mkdwn
+resources:
+- archivos/*
+---
+
+## Ejercicio 1: influencia del datum en un relevamiento
+
+Realizar el cálculo de una poligonal abierta geodésica (resolviendo en cada tramo el problema geodésico directo), cuyos parámetros se definen a partir del número de padrón de cada alumno:
+
+- latitud del punto inicial = (dígitos 1 y 2 del padrón) − 45°;
+- longitud del punto inicial = (dígitos 3 y 4 del padrón);
+- acimut del primer tramo = (dígitos 4 y 5 del padrón);
+- longitud de cada tramo: 50 000 m;
+- en total, calcular diez tramos, incrementando en 10° el acimut en cada uno.
+
+Realizar el cálculo utilizando dos datums distintos: WGS84 y un datum esférico de radio igual al radio medio del elipsoide ($\sqrt{MN}$) en el punto de origen.
+
+Comparar el resultado de ambos, considerando que al resolver una poligonal geodésica se busca aproximarse a las coordenadas reales (astronómicas) del punto destino partiendo de coordenadas conocidas.
+
+Determinar cuál es la influencia del error obtenido en el caso que le tocó si tuviera que realizar una representación cartográfica de su relevamiento.
+
+## Ejercicio 2: influencia del datum en la representación
+
+Utilizando los datos provistos, realizar la representación de la Argentina en coordenadas planas Gauss-Krüger faja 4 utilizando el datum WGS84 y un datum esférico que considere apropiado para la zona.
+Comparar los resultados y evaluar a partir de qué escala de representación se vuelve significativa la diferencia entre ambos casos.
+
+**Importante:** los datos se encuentran provistos en WGS84, por lo que para representarlos en otro datum debe realizarse no solo la proyección sino la transformación de datum.
+
+## Ejercicio 3: deformación según la proyección elegida
+
+Utilizando los datos provistos, elegir tres proyecciones cartográficas distintas, dos de uso regional y una global, y realizar la representación de la Argentina en los tres sistemas de referencia.
+Analizar cualitativa y cuantitativamente los resultados, teniendo en cuenta las propiedades de deformación de las distintas proyecciones elegidas.
+
+## Recursos
+
+Cálculos geodésicos (ejercicio 1):
+
+- La solución más difundida en programas de computadora: T. Vincenty, [*Direct and inverse solutions of geodesics on the ellipsoid*](https://www.ngs.noaa.gov/PUBS_LIB/inverse.pdf) (en inglés).
+- Para hacer los cálculos en línea: [GeodSolve de GeographicLib](https://geographiclib.sourceforge.io/cgi-bin/GeodSolve), [Inverse/Forward del NGS](https://www.ngs.noaa.gov/TOOLS/Inv_Fwd/Inv_Fwd.html), [calculadora de Movable Type](https://www.movable-type.co.uk/scripts/latlong-vincenty.html).
+- Geometría del elipsoide, radios: [Earth radius](https://en.wikipedia.org/wiki/Earth_radius).
+
+::: {.resolucion}
+[`Radios.py`](archivos/Radios.py) calcula los radios $M$, $N$ y el medio del elipsoide WGS84 para una latitud (ejemplos de uso en [`poly_ej.txt`](archivos/poly_ej.txt)); [`tst.sh`](archivos/tst.sh) hace el cálculo de $M$ con `bc`.
+:::
+
+::: {.nota titulo="de la migración"}
+Se quitaron dos enlaces del original que ya no funcionan (apuntes del INEGI y de un sitio personal sobre el planteo clásico del problema geodésico).
+:::

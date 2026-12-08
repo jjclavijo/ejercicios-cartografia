@@ -1,0 +1,59 @@
+---
+title: 'Manejo de proyecciones: carta de Buenos Aires, GPS y sistema oficial de la ciudad'
+tipo: TP
+cursadas:
+- 2015-1
+categories:
+- georreferenciación
+- sistemas de referencia
+- cartas IGM
+- QGIS
+- Gauss-Krüger
+fuentes:
+- tps/2015-1/1-navegador/TP1.pdf
+- tps/2015-1/1-navegador/proyecciones-gkba.pdf
+---
+
+## Datos para la práctica
+
+- Carta de la Ciudad de Buenos Aires en formato digital (TIFF sin información geográfica).
+- Track GPS medido el 17 de marzo durante la práctica de campo (KML).
+- Coordenadas medidas en el campo:
+    - Azcuénaga y Las Heras: 34°35'19,26" S, 58°23'46,02" O;
+    - Libertador y Austria: 34°34'59,76" S, 58°23'50,54" O.
+- Coordenadas de los mismos puntos medidas sobre la carta:
+    - Azcuénaga y Las Heras: 34°35'21,1" S, 58°23'42,1" O;
+    - Libertador y Austria: 34°35'01,2" S, 58°23'48,2" O.
+- Capa vectorial de calles de la Ciudad de Buenos Aires (DXF).
+
+## Desarrollo de la práctica
+
+### 1. Contraste de los datos con la carta IGM
+
+- Cargar en QGIS la carta en formato TIFF, georreferenciándola en el proceso.
+- Cargar los datos medidos en campo, teniendo en cuenta el sistema de referencia en que se adquirieron.
+- Cargar los datos medidos sobre la carta con la grilla de grados, teniendo en cuenta el sistema de referencia en que se adquirieron.
+
+Comparar los resultados y medir los errores con la herramienta de medición de QGIS.
+
+### 2. Contraste de los datos con la cartografía actual de la Ciudad de Buenos Aires
+
+- Cargar los datos medidos en campo y sobre la carta en QGIS.
+- Exportar los datos en formato DXF en el sistema de referencia oficial de la Ciudad de Buenos Aires.
+
+Superponer el resultado con la capa DXF de calles de la ciudad y comparar los resultados.
+
+## Informe
+
+El informe del trabajo debe incluir:
+
+- carátula;
+- muy breve descripción del origen de los datos y del sistema de representación en el que se encuentran expresados;
+- captura de pantalla de los datos cargados (en AutoCAD y en QGIS);
+- resultados de error (distancia) entre los distintos datos (medidos y levantados de la cartografía);
+- conclusión sobre las diferencias observadas.
+
+::: {.nota titulo="de la migración"}
+El enunciado adjuntaba un documento del Gobierno de la Ciudad sobre su sistema de coordenadas oficial (Gauss-Krüger Buenos Aires); no se copia acá.
+La carta, el track GPS y la capa de calles no están en el material.
+:::

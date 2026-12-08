@@ -1,0 +1,38 @@
+---
+title: Elección de una proyección a partir de una red planimétrica ajustada
+tipo: TP
+cursadas:
+- 2015-1
+categories:
+- proyecciones
+- ajuste
+- deformación
+- Python
+fuentes:
+- tps/2015-1/4-proy-para-triangulacion-ajustada/Enunciado/EnunciadoTP4.mkdwn
+resources:
+- archivos/*
+---
+
+## Elección de una proyección en base a una red planimétrica ajustada
+
+Se parte de una red planimétrica simulada, con origen en la coordenada 0° N, 0° E, y con el esquema que sigue:
+
+![Red planimétrica.](figuras/red){width=70%}
+
+Se realizó un ajuste por cuadrados mínimos asumiendo el área de trabajo como plana, es decir, despreciando la curvatura terrestre.
+Se proveen las coordenadas geográficas y las ajustadas de los puntos de la red en los archivos [`geograficas.xlsx`](archivos/geograficas.xlsx) y [`planas.xlsx`](archivos/planas.xlsx).
+
+## Ejercicio
+
+Proponer una proyección que realice, en forma lo más ajustada posible, una transformación equivalente al ajuste planimétrico de la red.
+
+Aplicar la proyección elegida a las coordenadas geográficas y comparar las coordenadas proyectadas resultantes con las coordenadas planas provistas.
+
+Sacar conclusiones en base a los residuos observados.
+
+**El informe debe incluir indicaciones precisas para reproducir la proyección elegida.**
+
+::: {.nota titulo="cómo se generaron las coordenadas planas"}
+[`PlaniFit.py`](archivos/PlaniFit.py) es el ajuste planimétrico por cuadrados mínimos (distancias y azimuts, en el plano) con el que se obtuvieron las coordenadas de `planas.xlsx`; [`listado.csv`](archivos/listado.csv) es su salida.
+:::

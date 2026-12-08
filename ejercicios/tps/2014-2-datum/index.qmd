@@ -1,0 +1,90 @@
+---
+title: 'Datum: latitud en dos elipsoides y cartas IGM con el datum equivocado'
+tipo: TP
+cursadas:
+- 2014-2
+categories:
+- datum
+- elipsoide
+- cartas IGM
+- georreferenciación
+- Gauss-Krüger
+datos:
+- IGM 1:100 000 Castaño Viejo (3169-14)
+- IGM 1:500 000 Castaño Viejo (imagen satelital y topográfica)
+- IGM Laguna Diamante (3569-02)
+fuentes:
+- tps/2014-2/1-ejercicios-datum/Ej2-Carta/Ejercicio 2.docx
+- tps/2014-2/1-ejercicios-datum/Ej1-Datum/Ejercicio 1.docx
+- tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/Ejercicio 3.docx
+resources:
+- archivos/*
+---
+
+Tres ejercicios sobre el datum: qué cambia la latitud de un mismo punto según el elipsoide de referencia, y qué pasa cuando una carta se georreferencia con el datum equivocado.
+
+## Ejercicio 1: medición de la latitud como ángulo
+
+**Objetivo:** incorporar el concepto de datum y practicar el cálculo geométrico de la latitud.
+
+Se trabaja sobre el plano correspondiente al meridiano 0°, que en coordenadas cartesianas geocéntricas es el plano $Y=0$ m.
+
+1. Dibujar en AutoCAD el contorno correspondiente al meridiano 0° usando los siguientes datums:
+    - elipsoide WGS84: semieje mayor 6 378 137,0 m; semieje menor 6 356 752,3142 m;
+    - pseudo-WGS84 (esfera, utilizado por las aplicaciones web de mapeo): radio 6 378 137,0 m.
+2. Representar uno de los siguientes puntos de coordenadas cartesianas geocéntricas (cada alumno recibía uno):
+
+   | Punto | $X$ [m]     | $Y$ [m] | $Z$ [m]      |
+   |------:|------------:|--------:|-------------:|
+   | 1     | 6354207,136 | 0,000   | −552199,648  |
+   | 2     | 6282050,095 | 0,000   | −1100279,804 |
+   | 3     | 6162362,955 | 0,000   | −1640146,728 |
+   | 4     | 5996005,529 | 0,000   | −2167758,351 |
+   | 5     | 5784177,250 | 0,000   | −2679150,534 |
+   | 6     | 5528412,524 | 0,000   | −3170463,735 |
+   | 7     | 5230574,288 | 0,000   | −3637970,153 |
+   | 8     | 4892845,488 | 0,000   | −4078101,274 |
+   | 9     | 4517718,158 | 0,000   | −4487475,688 |
+   | 10    | 4107979,793 | 0,000   | −4862926,926 |
+
+3. Medir en forma gráfica la latitud del punto dibujado en ambos datums.
+   Se recuerda que la latitud es el ángulo entre la vertical del lugar y el plano del ecuador.
+4. Calcular utilizando GeoCalc la distancia geodésica entre las dos coordenadas obtenidas, suponiendo que ambas utilizaran el elipsoide WGS84 como referencia.
+
+::: {.resolucion}
+La planilla [`Coordenadas.xlsx`](archivos/Coordenadas.xlsx) tiene, para cada punto, la latitud geocéntrica (en la esfera) que lo generó: los puntos van de −5° a −50° cada 5°.
+:::
+
+## Ejercicio 2: carta de Castaño Viejo con distintos datums
+
+**Objetivo:** comprobar, a través de la comparación de las cartas del IGM de Castaño Viejo con la carta de imagen satelital de Argentina 1:500 000 de la zona, las diferencias que pueden generarse por la utilización incorrecta del datum.
+
+1. En Global Mapper cargar (*File → Open Data*) la carta topográfica escala 1:500 000 de Castaño Viejo (`arg_500k_Castano_Viejo_topo.tif`); la misma ya se encuentra referenciada, tal como es provista por el IGM.
+2. Cargar la carta 1:100 000 de Castaño Viejo.
+   Utilizar la opción de georreferenciación manual.
+   Configurar la proyección como Gauss-Krüger faja 2 con datum WGS84 (compatible con POSGAR 07), y referenciar la imagen utilizando la grilla de coordenadas Gauss-Krüger de la carta.
+3. Repetir el procedimiento indicando como datum Campo Inchauspe.
+4. Configurar las capas correspondientes a las cartas dándoles transparencia, a fin de poder compararlas con la imagen satelital (*Tools → Control Center → Options → Translucency*).
+5. Utilizar el controlador de capas para activar alternativamente las cartas 1:100 000 y comparar las posiciones de los ríos representados con respecto a la carta 1:500 000 (por ejemplo, ríos San Francisco y San Francisquito: 30°48' S, 69°41' O).
+6. Utilizar la herramienta de medición de distancias para medir la distancia entre iguales objetos representados utilizando diferentes datums.
+
+## Ejercicio 3: áreas de la Laguna Diamante
+
+**Objetivo:** comprobar, a través de la comparación de las cartas del IGM de Laguna Diamante con la carta de imagen satelital de Argentina 1:500 000 de la zona, las diferencias que pueden generarse por la utilización incorrecta del datum.
+
+1. En Global Mapper cargar (*File → Open Data*) la imagen satelital de Laguna Diamante; la misma ya se encuentra referenciada, tal como es provista por el IGM.
+2. Cargar la carta de Laguna Diamante.
+   Utilizar la opción de georreferenciación manual.
+   Configurar la proyección como Gauss-Krüger faja 2 con datum WGS84 (compatible con POSGAR 07), y referenciar la imagen utilizando la grilla de coordenadas Gauss-Krüger de la carta.
+3. Repetir el procedimiento indicando el datum Chos Malal; para ello se lo debe configurar, debido a que no existe por defecto en el programa (botón *Add Datum*).
+   Los parámetros a utilizar son: elipsoide Internacional 1924; desplazamientos $dX=+5{,}5$ m, $dY=+176{,}7$ m, $dZ=+141{,}4$ m.
+4. Configurar las capas correspondientes a las cartas dándoles transparencia, a fin de poder compararlas con la imagen satelital.
+5. Utilizando la herramienta de digitalización (*Tools → Digitizer*), digitalizar los contornos de la Laguna Diamante en la imagen satelital y en las dos capas de carta topográfica cargadas, creando elementos de área (botón derecho → *Create Area Feature*).
+6. Exportar las áreas digitalizadas a formato DXF (*File → Export Vector Format*).
+7. Realizar en AutoCAD la comparación de las áreas digitalizadas, midiendo el área de intersección y de diferencia de la silueta obtenida a partir de cada carta con la obtenida de la imagen satelital.
+
+::: {.nota titulo="de la migración"}
+En el original, la tabla del ejercicio 1 asignaba un punto a cada alumno por nombre; acá se numeraron.
+En el ejercicio 3 el original nombra el archivo de la imagen como `arg_500k_Castano_Viejo.tif`, copiado del ejercicio 2.
+Las cartas e imágenes del IGM no están en este repo (ver «Datos»).
+:::
