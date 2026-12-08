@@ -2,7 +2,7 @@
 # Perfiles:
 #   web (por defecto)              quarto render                         → _site/          (HTML para GitHub Pages)
 #   a5                             quarto render --profile a5            → _pdf/           (un PDF A5 por ejercicio, con resoluciones)
-#   a5 + enunciado                 quarto render --profile a5,enunciado  → _pdf-enunciado/ (solo enunciados, sin resoluciones)
+#   enunciado + a5                 quarto render --profile enunciado,a5  → _pdf-enunciado/ (solo enunciados, sin resoluciones)
 project:
   type: website
   render:

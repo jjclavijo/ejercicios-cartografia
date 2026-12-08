@@ -1,0 +1,56 @@
+---
+title: Parcial, primer cuatrimestre 2022
+tipo: Examen
+cursadas:
+- 2022-1
+categories:
+- proyecciones
+- conformidad
+- equivalencia
+- coordenadas curvilíneas
+- proyecciones azimutales
+fuentes:
+- examenes/2022-1/Parcial1.md
+- examenes/2022-1/parcial.tex
+- examenes/2022-1/grafico.tex
+---
+
+## Ejercicio 1
+
+Una proyección retroazimutal es una proyección donde cada punto de la tierra se representa conservando el azimut a un punto en particular (siempre el mismo).
+De otra manera, el azimut del punto representado al punto de referencia es igual al ángulo en el plano entre esos dos puntos medido desde el eje $x$.
+
+¿Puede este tipo de proyección ser conforme?
+¿Y equivalente?
+
+## Ejercicio 2
+
+Siendo $X,Y,Z$ las coordenadas cartesianas de $\mathbb{R}^3$ y dado un sistema de coordenadas
+$$
+H = X/Y\,;\quad I=Z,
+$$
+se crean las coordenadas $\eta=f(H)$, $\iota=g(I)$, y se construye la aplicación
+$$
+x= \eta\, \sen(\iota)\,;\quad y= \eta\, \cos(\iota).
+$$
+
+Responda:
+
+a. ¿Es necesario restringir el dominio para que la aplicación pueda ser una proyección cartográfica? Justifique.
+b. ¿Cuáles son las direcciones fundamentales de la proyección construida?
+
+## Ejercicio 3
+
+Dadas las curvas de la forma
+$$
+\{(x,y)\in\gamma_a : (a\,\sen(t);\ b\,\cos(t)),\ -\pi<t<\pi\}
+$$
+y siendo $\{\gamma_a \in \Gamma: 0 < a < 1\}$, explique si es posible construir una proyección cartográfica de forma tal que:
+
+a. $u,v$ son coordenadas en el plano y todas sus líneas coordenadas pertenecen a $\Gamma$.
+b. En caso de responder negativamente al punto anterior, ¿puede proponer una familia de curvas $\Sigma$ que permita, junto con $\Gamma$, construir unas coordenadas $u,v$ que permitan luego construir una proyección conforme?
+   En caso de responder afirmativamente, ¿puede ser una proyección conforme?
+
+::: {.nota titulo="de la migración"}
+Junto al enunciado había un gráfico de prueba (`grafico.tex`) con la familia $\gamma_a$ para $b = 1-a$; no se incluye porque quedó sin terminar.
+:::

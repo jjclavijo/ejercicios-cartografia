@@ -1,0 +1,171 @@
+---
+title: Segundo recuperatorio del primer parcial, 2019
+tipo: Examen
+cursadas:
+- 2019-2
+categories:
+- proyecciones
+- continuidad
+- deformación
+- conformidad
+- equivalencia
+- Mercator
+fuentes:
+- examenes/2019-2-recuperatorio2/2Recup.org
+- examenes/2019-2-recuperatorio2/Recuperatorio2.tex
+---
+
+Se presentan dos series de ejercicios (I) y (II).
+De cada serie el alumno debe elegir un ejercicio (que no haya elegido otro) para desarrollar.
+Durante el día martes, en horario normal de la clase, tendrán el tiempo y los recursos de la facultad disponibles para trabajar sobre los ejercicios, pudiendo interactuar los alumnos entre ellos, utilizar material de estudio o internet, y hacer las consultas de enunciado o conceptuales que sean necesarias con el docente.
+
+El día jueves, en horario a convenir, cada alumno será evaluado sobre los ejercicios que eligió en forma oral.
+Deberá exponer brevemente su solución incluyendo el material gráfico y los cálculos de ejemplo que desee, para luego responder las consultas que el docente le plantee en cada caso.
+El material que haga de base de la exposición deberá entregarse para que quede como constancia, en formato de informe escrito breve, pudiendo ser manuscrito.
+
+## Ejercicios I
+
+Son los del [recuperatorio](../2019-2-recuperatorio/index.qmd), con cambios en el ejercicio A.
+
+### A) Definida la transformación
+
+$$
+T_1 : \mathbb{R}^3 \rightarrow \mathbb{R}^2\,,\, [h(\lambda ,\varphi) ; g(\lambda ,\varphi)]
+$$
+
+de la que se sabe:
+
+$$
+\lim_{\varepsilon \rightarrow 0^+} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon} 
+\neq \lim_{\varepsilon \rightarrow 0^-} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon}, \forall \lambda \in [-\pi,\pi], \varphi=0
+$$
+
+$$
+\lim_{\varepsilon \rightarrow 0^+} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon} 
+= \lim_{\varepsilon \rightarrow 0^-} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon}, \forall \lambda \in [-\pi,\pi], \varphi\neq0
+$$
+
+$$
+\lim_{\varepsilon \rightarrow 0^+} \frac{h(\lambda + \varepsilon,\varphi) - h(\lambda ,\varphi)}{\varepsilon} 
+= \lim_{\varepsilon \rightarrow 0^-} \frac{h(\lambda + \varepsilon,\varphi) - h(\lambda ,\varphi)}{\varepsilon}, \forall \lambda , \varphi
+$$
+
+$$
+g \in \mathbb{C}^1
+$$
+
+y otra transformación $T_2 \in \mathbb{C}^1: \mathbb{R}^2\rightarrow \mathbb{R}^2$:
+
+1. ¿Puede $T_1$ cumplir los requisitos para dar una representación cartográfica continua de todo el dominio geográfico? Ejemplifique con un esquema.
+2. ¿Podría, eligiendo la $T_2$ adecuada, construir una proyección $T_2 \circ T_1:\mathbb{R}^3\rightarrow \mathbb{R}^2$ sobre todo el espacio cartográfico que sea conforme, equivalente o equidistante en alguna dirección?
+
+### B) Dada la siguiente carta
+
+![Carta equidistante a dos puntos.](figuras/dospuntos.png){width=70%}
+
+que es equidistante con respecto a dos puntos, $\{\varphi=\frac{\pi}{2},\lambda=0\}$ y $\{\varphi=0,\lambda=0\}$, responda y justifique:
+
+1. El meridiano $\lambda=0$, ¿es una línea estándar?
+2. El ecuador, ¿es una línea estándar?
+3. ¿Por qué, si la proyección es equidistante con respecto al polo norte, los meridianos no son líneas rectas?
+4. Avanzando por un paralelo cualquiera, ¿$\|\hat{\lambda}\|$ es constante o varía?
+
+### C) Considere la siguiente proyección:
+
+$$
+X = R\,a\,\varphi
+\qquad
+Y = R\,\lambda
+$$
+
+Calcule:
+
+1. El valor de $a$ que maximice el tamaño de la zona donde la deformación de área es menor al 10 % (en exceso o en defecto).
+2. ¿Cuál es la zona resultante?
+
+### D) Se define una proyección a partir de la siguiente construcción geométrica
+
+- Se toma un tetraedro regular cuyas caras son tangentes a la esfera en:
+    - $\delta = 0,\ \lambda = 0$
+    - $\delta = \frac{4\pi}{6},\ \lambda = 0$
+    - $\delta = \frac{4\pi}{6},\ \lambda = 2\pi/3$
+    - $\delta = \frac{4\pi}{6},\ \lambda = -2\pi/3$
+- Se construye una proyección estereográfica acimutal sobre cada cara, asignando cada punto de la esfera al plano más cercano.
+
+Explique cuáles son los puntos de mayor deformación y calcule la misma.
+
+## Ejercicios II
+
+Son los del [primer parcial](../2019-2-parcial/index.qmd), con cambios menores de redacción.
+
+### A) Considere las siguientes transformaciones
+
+a. $f(\varphi,\lambda,R=1);\ g(\varphi,\lambda,R=1):\, \mathbb{R}^3 \rightarrow \mathbb{R}^2$, la proyección de Mercator:
+
+   $$
+   f(\varphi,\lambda) = R\ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]
+   \qquad
+   g(\varphi,\lambda) = R\lambda
+   $$
+
+b. $h(x,y);\ k(x,y):\, \mathbb{R}^2 \rightarrow \mathbb{R}^2$:
+
+   $$
+   h(x,y) = \frac{x}{2}
+   \qquad
+   k(x,y) = \frac{y}{2}
+   $$
+
+c. $p(x,y);\ q(x,y):\, \mathbb{R}^2 \rightarrow \mathbb{R}^3$, la inversa de la proyección de Mercator:
+
+   $$
+   p(x,y) = 2\arctan\left(e^{\frac{x}{R}}\right)-\frac{\pi}{2}
+   \qquad
+   q(x,y) = \frac{y}{R}
+   $$
+
+d. $u(\varphi,\lambda,R=1);\ v(\varphi,\lambda,R=1):\, \mathbb{R}^3 \rightarrow \mathbb{R}^2$, la proyección estereográfica ecuatorial:
+
+   $$
+   u=\frac{2R\,\sen(\varphi)}{1+\cos(\varphi)\cos(\lambda)}
+   \qquad
+   v=\frac{2R\,\cos(\varphi)\sen(\lambda)}{1+\cos(\varphi)\cos(\lambda)}
+   $$
+
+Se construye una transformación de la siguiente manera:
+
+$$
+\begin{aligned}
+x',y' &= f(\varphi,\lambda),\,g(\varphi,\lambda) \rightarrow \\
+x'',y'' &= h(x',y'),\,k(x',y') \rightarrow \\
+\varphi',\lambda' &= p(x'',y''),\,q(x'',y'') \rightarrow \\
+x,y &= u(\varphi',\lambda'),\,v(\varphi',\lambda')
+\end{aligned}
+$$
+
+Responda y justifique:
+
+1. ¿La proyección es conforme en todo el dominio excepto en los polos?
+2. La imagen del espacio geográfico completo transformado, ¿es finita?
+
+::: {.correccion}
+En el original, la expresión de $p$ termina con $-\frac{\pi}{2} R$ y está escrita en función de $(\varphi,\lambda)$; acá se dejó la inversa de Mercator en función de $(x,y)$.
+También el dominio de $h,k$ figuraba como $\mathbb{R}^s$.
+Este error está igual en el primer parcial.
+:::
+
+### B) Considere las siguientes afirmaciones
+
+> «En una proyección cónica normal conforme la deformación lineal en el polo es infinita.»
+>
+> «En una proyección cónica normal equivalente la deformación lineal en el polo es infinita.»
+
+Responda si cada una de ellas es verdadera o falsa, y justifique su respuesta incluyendo un esquema en cada caso.
+
+### C) Desarrolle una proyección que cumpla:
+
+- Pseudocilíndrica: $\frac{\partial x}{\partial \lambda} = 0$.
+- Equivalente: $\iint\limits_{\text{imagen}} dx \, dy = K \iint\limits_{\text{dominio}} \rho^2 \cos \varphi \, d\varphi \, d\lambda$.
+- El ecuador es una línea estándar (mantiene la distancia).
+- La separación de los paralelos sobre el meridiano central equivale a la de la proyección azimutal equivalente ecuatorial de Lambert: $x = 2R\, \sen(\frac{\varphi}{2})$.
+- El meridiano central es recto, perpendicular al ecuador, y cumple que $\text{Longitud}_{MC} \eqsim 0{,}45\ \text{Longitud}_{\text{Ecuador}}$.

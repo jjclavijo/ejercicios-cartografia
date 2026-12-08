@@ -1,0 +1,34 @@
+---
+title: Segundo recuperatorio del parcial, 15/12/2022
+tipo: Examen
+cursadas:
+- 2022-2
+categories:
+- Mercator
+- loxodrómicas
+- cartografía temática
+fuentes:
+- examenes/2022-2-recuperatorio/Enunciado.pdf
+---
+
+## 1. Mercator y las loxodrómicas
+
+Demuestre si para definir completamente la proyección de Mercator (cilíndrica, conforme, tangente en el ecuador) alcanza con la condición de que las líneas loxodrómicas se representan como líneas rectas que cortan a los meridianos formando el ángulo que las define.
+
+Las líneas loxodrómicas son un tipo de línea sobre la esfera que, si se usa un parámetro $t$ para recorrerlas, cumplen que
+
+$$
+\underline{t} \cdot \underline{\varphi} = \|\underline{t}\|\,\|\underline{\varphi}\| \cos(A),
+$$
+
+donde $A$ es el azimut de la línea loxodrómica.
+
+## 2. Lectura de una carta temática
+
+En base a la carta que se muestra en la página siguiente, explique los aspectos temáticos de la carta, detallando qué problemas trae la simbología elegida y qué posibles soluciones podrían plantearse.
+Además, explique qué tipo de proyección usa la carta y si le parece la adecuada.
+
+::: {.nota titulo="la carta"}
+La carta del examen es «Amazonía 2012: Áreas protegidas y territorios indígenas», de la Red Amazónica de Información Socioambiental Georreferenciada (RAISG).
+No se reproduce acá por ser material de terceros; se consigue en el sitio de RAISG ([raisg.org](https://www.raisg.org)).
+:::

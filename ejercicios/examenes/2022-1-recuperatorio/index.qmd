@@ -1,0 +1,76 @@
+---
+title: Recuperatorio del parcial, primer cuatrimestre 2022
+tipo: Examen
+cursadas:
+- 2022-1
+categories:
+- proyecciones
+- líneas estándar
+- conformidad
+- equivalencia
+- métrica
+- Braun
+fuentes:
+- examenes/2022-1-recuperatorio/RecupCarto.pdf
+- examenes/2022-1-recuperatorio/Hoja1.png
+- examenes/2022-1-recuperatorio/Hoja2.png
+---
+
+::: {.nota titulo="de la migración"}
+Transcripto del enunciado manuscrito escaneado (dos hojas).
+:::
+
+## 1.
+
+En una proyección conforme hay una única línea estándar o un número finito de ellas.
+¿Por qué pasa esto?
+
+## 2.
+
+En una proyección equidistante hay un número infinito de líneas estándar.
+¿Por qué pasa esto?
+
+::: {.destacado titulo="Recordatorio"}
+Una línea estándar es una línea cualquiera que, si se la parametriza con una variable $t$, cumple
+$$
+\int_{t_0}^{t_1}\|\underline{t}\|\,dt = \int_{t_0}^{t_1}\|\hat{\underline{t}}\|\,dt .
+$$
+:::
+
+## 3.
+
+Si $f: S^2\to\mathbb{R}^2$ y $g: S^2\to\mathbb{R}^2$ son proyecciones equivalentes,
+$$
+h:\left\{\frac{a\,x(f)+b\,x(g)}{a+b};\ \frac{a\,y(f)+b\,y(g)}{a+b}\right\}
+$$
+es también equivalente.
+¿Sucede lo mismo con la conformidad?
+
+::: {.correccion}
+En el manuscrito los segundos términos se leen $b\,x(f)$ y $b\,y(f)$; por el sentido del ejercicio deben ser $b\,x(g)$ y $b\,y(g)$.
+:::
+
+## 4.
+
+¿Bajo qué condiciones una proyección pseudocilíndrica equivalente puede desarrollarse integrando en una sola variable?
+Plantee la forma general de estos desarrollos.
+¿Existe una proyección pseudocilíndrica equivalente que no cumpla esa condición?
+
+## 5.
+
+Resuelva y explique en detalle el ejercicio 53 de la guía (proyección a la que se aplicó una rotación).
+
+## 6.
+
+Explique la relación entre la matriz métrica y el producto interno sobre el espacio tangente.
+
+## 7.
+
+Tomando como partida el tutorial de comparación Mercator–Braun que está en el campus:
+
+a. Explicar por qué al variar el límite de la proyección varía el valor de «$c$» que minimiza el máximo de diferencia de deformaciones.
+b. Si se pide hallar el valor de «$c$» que maximice el rango «representable» de la proyección sin que la diferencia de deformaciones supere el 2 %, ¿hay solución?
+
+::: {.nota titulo="de la migración"}
+El tutorial de comparación Mercator–Braun es el de [tutoriales](../../../tutoriales.qmd); el ejercicio 53 es de la guía 2017–2019.
+:::

@@ -42,5 +42,5 @@ En el PDF completo aparece en un recuadro; en el PDF de enunciado no aparece.
 ```bash
 quarto render                          # web → _site/
 quarto render --profile a5             # PDF completos → _pdf/
-quarto render --profile a5,enunciado   # PDF sin resoluciones → _pdf-enunciado/
+quarto render --profile enunciado,a5   # PDF sin resoluciones → _pdf-enunciado/
 ```

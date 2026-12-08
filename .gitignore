@@ -9,3 +9,4 @@
 
 **/*.quarto_ipynb
 herramientas/__pycache__/
+/_pdf-enunciado/

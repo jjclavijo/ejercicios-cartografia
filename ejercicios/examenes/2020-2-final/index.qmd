@@ -1,0 +1,51 @@
+---
+title: Final, 6/4/2021
+tipo: Examen
+cursadas:
+- 2020-2
+categories:
+- proyecciones
+- elipsoide
+- cartografía temática
+fuentes:
+- examenes/finales/2020-2-final/Final.md
+---
+
+## 1. La siguiente figura
+
+![](figuras/Ej1.png){width=80%}
+
+representa la grilla de una proyección equivalente.
+Calcule:
+
+a. Cuál es el valor de $a$.
+b. Cuál es la latitud del paralelo representado en negro.
+c. Cuál es la distancia, sobre la representación, desde el polo norte hasta el ecuador, representado en azul.
+
+## 2. En el elipsoide
+
+Partiendo de las ecuaciones de la latitud isométrica y la longitud desplazada,
+
+$$
+q=\ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]-\frac{e}{2}\ln\left(\frac{1-e\,\sen\varphi}{1+e\,\sen\varphi}\right)
+\qquad
+l = \lambda - \lambda_0,
+$$
+
+se construye una variable compleja $z=q+il$ y se aplica la transformación
+
+$$
+x+iy=2\left(\arctan(e^z)-\frac{\pi}{4}\right).
+$$
+
+Es decir, se aplicó la inversa de la versión esférica de la transformación $\varphi \rightarrow q$, pero poniendo el complejo $z$ en lugar del real $q$ en el argumento.
+
+Responda:
+
+a. ¿Cómo se calcula la deformación de la proyección resultante sobre el meridiano central?
+b. En base a la deformación resultante en el meridiano central, ¿es correcto decir que esta proyección es hasta cierto punto una aproximación a la proyección transversa de Mercator en el elipsoide?
+
+## 3. En una carta temática
+
+Si se tiene un fenómeno cuantitativo de distribución continua en el espacio, pero se lo quiere representar con simbología de característica puntual (círculos, cuadrados, etc.), ¿qué tipo de representaciones propone?
+Grafique con un esquema, y explique qué variable visual estaría utilizando para mostrar la variación de la magnitud representada.

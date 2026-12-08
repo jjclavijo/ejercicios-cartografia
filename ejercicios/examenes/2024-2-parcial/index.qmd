@@ -1,0 +1,77 @@
+---
+title: Parcial, segundo cuatrimestre 2024
+tipo: Examen
+cursadas:
+- 2024-2
+categories:
+- marcos de referencia
+- elipsoide
+- Mercator
+- geodésicas
+- proyecciones azimutales
+fuentes:
+- examenes/2024-2-parcial/Enunciado.md
+---
+
+::: {.nota titulo="de la migración"}
+El encabezado del PDF original dice «Primer parcial, 31 de mayo de 2024», copiado del parcial anterior.
+:::
+
+## 1. Ida y vuelta entre geodésicas y cartesianas
+
+Los siguientes gráficos se generaron con el procedimiento que sigue:
+
+1. se tomó un punto de latitud y longitud $\varphi,\lambda$ sobre el elipsoide GRS80;
+2. se convirtió la coordenada a $X,Y,Z$;
+3. se le agregó un desplazamiento de $n$ metros a una de las tres coordenadas;
+4. se convirtió nuevamente la coordenada a latitud y longitud basándose en GRS80;
+5. se eliminó la coordenada $h$;
+6. se convirtió nuevamente la coordenada a $X,Y,Z$;
+7. se le agregó un desplazamiento de $-n$ metros a la misma de las tres coordenadas;
+8. se convirtió finalmente la coordenada a latitud y longitud basándose en GRS80.
+
+Para $n$ chicos este procedimiento resulta cercano a la identidad; sin embargo, cuanto más grandes son los desplazamientos más notables son las diferencias que se producen.
+
+Los tres gráficos corresponden a:
+
+- error en función de la latitud para una longitud fija;
+- error en función de la longitud para una latitud fija;
+- error en función de $n$ para un punto fijo.
+
+Responda cuál es cuál y justifique.
+
+::: {layout-ncol=3}
+![A](figuras/img1.png)
+
+![B](figuras/img2.png)
+
+![C](figuras/img3.png)
+:::
+
+## 2. La proyección de Mercator sobre el elipsoide
+
+Difiere de la versión esférica en un término que depende de la excentricidad $e^2$.
+En los siguientes gráficos se representa la coordenada norte de Mercator en función de la latitud para varias excentricidades distintas (0; 0,1; 0,2; 0,3).
+
+Responda:
+
+1. ¿Qué curva corresponde a qué excentricidad? (las curvas están numeradas 1, 2, 3, 4)
+2. ¿Por qué en el gráfico que representa latitudes cercanas al ecuador la diferencia en la forma de las curvas es más notoria que más hacia el norte?
+   (La comparación pedida se refiere no al valor absoluto sino al comportamiento; por eso hay una versión del gráfico donde se desplazó cada curva.)
+
+::: {layout-ncol=3}
+![Cerca del ecuador](figuras/img4.png)
+
+![Lejos del ecuador](figuras/img5.png)
+
+![Lejos del ecuador, centradas](figuras/img6.png)
+:::
+
+## 3. Las líneas geodésicas del elipsoide
+
+que parten desde un punto en todas las direcciones llegan a cubrir todo el elipsoide sin encontrarse en un punto (como en la esfera), sino formando una línea al otro lado del elipsoide.
+
+Esto produce que la proyección azimutal conforme basada en un punto que no sea el polo no sea infinita sobre el elipsoide.
+**La línea de borde de la proyección, ¿es un círculo? Justifique.**
+
+![Geodésicas desde un punto. La línea gruesa forma el cierre en las antípodas del punto.](figuras/img7.png){width=45%}

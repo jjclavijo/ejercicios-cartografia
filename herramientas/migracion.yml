@@ -1,0 +1,113 @@
+# Manifiesto de la migración desde cartografia-material (carpeta ejercicios/).
+# Lo lee herramientas/migrar.py. Una entrada por ejercicio:
+#   slug: carpeta destino (ejercicios/<tipo>/<slug>/)
+#   tipo: TP | Examen | Guía | Tutorial | Actividad
+#   fuente: archivo principal (org, md, tex o pdf), relativo a ejercicios/ del material
+#   otras_fuentes: versiones descartadas o complementarias (solo se anotan)
+#   adjuntos: patrones (glob) de archivos que se copian a archivos/
+# Después de migrar, cada index.qmd se revisa a mano: el manifiesto ya no lo pisa.
+
+# ------------------------------------------------------------------ exámenes
+- slug: 2019-2-parcial
+  tipo: Examen
+  titulo: "Primer parcial, 22/10/2019"
+  cursadas: [2019-2]
+  temas: [proyecciones, coordenadas curvilíneas, conformidad, equivalencia, Mercator]
+  fuente: examenes/2019-2-recuperatorio2/Parcial1.org
+
+- slug: 2019-2-recuperatorio
+  tipo: Examen
+  titulo: "Recuperatorio del primer parcial, 19/11/2019"
+  cursadas: [2019-2]
+  temas: [proyecciones, continuidad, deformación, proyecciones equidistantes]
+  fuente: examenes/2019-2-recuperatorio2/recu1.org
+  otras_fuentes: [examenes/2019-2-recuperatorio2/Parcial1b.org]
+
+- slug: 2019-2-recuperatorio-2
+  tipo: Examen
+  titulo: "Segundo recuperatorio del primer parcial, 2019"
+  cursadas: [2019-2]
+  temas: [proyecciones, continuidad, deformación, conformidad, equivalencia, Mercator]
+  fuente: examenes/2019-2-recuperatorio2/2Recup.org
+  otras_fuentes: [examenes/2019-2-recuperatorio2/Recuperatorio2.tex]
+
+- slug: 2020-1-recuperatorio
+  tipo: Examen
+  titulo: "Recuperatorio del parcial, primer cuatrimestre 2020"
+  cursadas: [2020-1]
+  temas: [proyecciones, conformidad, equivalencia, proyecciones cónicas, deformación]
+  fuente: examenes/2020-1-parcial/parcial2020.md
+
+- slug: 2022-1-parcial
+  tipo: Examen
+  titulo: "Parcial, primer cuatrimestre 2022"
+  cursadas: [2022-1]
+  temas: [proyecciones, conformidad, equivalencia, coordenadas curvilíneas, proyecciones azimutales]
+  fuente: examenes/2022-1/Parcial1.md
+  otras_fuentes: [examenes/2022-1/parcial.tex, examenes/2022-1/grafico.tex]
+
+- slug: 2022-1-recuperatorio
+  tipo: Examen
+  titulo: "Recuperatorio del parcial, primer cuatrimestre 2022"
+  cursadas: [2022-1]
+  temas: [proyecciones, líneas estándar, conformidad, equivalencia, métrica, Braun]
+  fuente: examenes/2022-1-recuperatorio/RecupCarto.pdf
+  otras_fuentes: [examenes/2022-1-recuperatorio/Hoja1.png, examenes/2022-1-recuperatorio/Hoja2.png]
+
+- slug: 2022-2-parcial
+  tipo: Examen
+  titulo: "Parcial, segundo cuatrimestre 2022"
+  cursadas: [2022-2]
+  temas: [proyecciones, conformidad, equivalencia, proyecciones equidistantes, Mercator, estereográfica, geodésicas]
+  fuente: examenes/2022-2/parcial.md
+
+- slug: 2022-2-recuperatorio-2
+  tipo: Examen
+  titulo: "Segundo recuperatorio del parcial, 15/12/2022"
+  cursadas: [2022-2]
+  temas: [Mercator, loxodrómicas, cartografía temática]
+  fuente: examenes/2022-2-recuperatorio/Enunciado.pdf
+
+- slug: 2024-1-parcial
+  tipo: Examen
+  titulo: "Primer parcial, 31/5/2024"
+  cursadas: [2024-1]
+  temas: [proyecciones, conformidad, Mercator, proyecciones cónicas, líneas estándar]
+  fuente: examenes/2024-1-parcial/enunciado.md
+
+- slug: 2024-2-parcial
+  tipo: Examen
+  titulo: "Parcial, segundo cuatrimestre 2024"
+  cursadas: [2024-2]
+  temas: [marcos de referencia, elipsoide, Mercator, geodésicas, proyecciones azimutales]
+  fuente: examenes/2024-2-parcial/Enunciado.md
+
+- slug: 2024-2-pre-examen
+  tipo: Examen
+  titulo: "Pre-examen, segundo cuatrimestre 2024"
+  cursadas: [2024-2]
+  temas: [marcos de referencia, Mercator, conformidad, equivalencia, geodésicas]
+  fuente: examenes/2024-2-pre-examen/consigna.md
+
+- slug: 2025-1-parcial
+  tipo: Examen
+  titulo: "Parcial, primer cuatrimestre 2025"
+  cursadas: [2025-1]
+  temas: [cartas, conformidad, Mercator, equivalencia, geodésicas]
+  fuente: examenes/2025-1-parcial/consigna.md
+  otras_fuentes: [examenes/2025-1-parcial/consigna.tex]
+
+- slug: 2020-2-final
+  tipo: Examen
+  titulo: "Final, 6/4/2021"
+  cursadas: [2020-2]
+  temas: [proyecciones, elipsoide, cartografía temática]
+  fuente: examenes/finales/2020-2-final/Final.md
+
+- slug: finales-opcion-multiple
+  tipo: Examen
+  titulo: "Finales: preguntas de opción múltiple (2020–2021)"
+  cursadas: [2020-2, 2021-1]
+  temas: [coordenadas curvilíneas, proyecciones, conformidad, equivalencia, Gauss-Krüger, Mercator, elipsoide]
+  fuente: examenes/finales/preguntas-final.txt
+  otras_fuentes: [examenes/finales/2020-2-final2.txt, examenes/finales/2021-1-final1.txt, examenes/finales/2020-2-finals/, examenes/finales/preguntas.pdf]
