@@ -1,0 +1,54 @@
+---
+title: Parcial, primera oportunidad, segundo cuatrimestre 2017
+tipo: Examen
+cursadas:
+- 2017-2
+categories:
+- conformidad
+- Gauss-Krüger
+- equivalencia
+- proyecciones cónicas
+- equidistancia
+fuentes:
+- guias/2017-2019/parcial.md
+---
+
+## Ejercicio 1
+
+Responda y justifique:
+
+- ¿Puede una carta conforme de la tierra completa representarse sobre un plano de dimensiones finitas?
+
+- En la construcción de la proyección de Gauss-Krüger para el elipsoide se hace un desarrollo en serie sobre una variable. ¿Cómo se construye esta variable y en que forma esto garantiza que el resultado sea conforme?
+
+## Ejercicio 2
+
+Demuestre que la siguiente proyección es Equivalente:
+
+$$
+x = \sqrt{3\pi} \, \sen\left(\frac{\varphi}{3}\right)
+$$
+
+$$
+y = \sqrt{\frac{3}{\pi}} \, \left(2\, \cos\left(\frac{2\varphi}{3}\right)-1\right)\lambda
+$$
+
+AYUDA: Tenga en cuenta que:
+
+$\cos(2a) = 2 \cos^2(a)-1$
+
+$\cos(3a) = 4 \cos^3(a) - 3 \cos(a)$
+
+## Ejercicio 3
+
+Dada la representación siguiente, y teniendo en cuenta que las proyecciones utilizadas son cónicas tangentes equidistantes según los meridianos, y que el limite entre la parte norte y sur está en el paralelo 13ºN calcule:
+
+- El/Los paralelos de tangencia utilizados en la representación.
+
+- La deformación de área máxima en la representación.
+
+![](../../guias/2017-2019-guia/figuras/ej08){width=55%}
+
+::: {.nota titulo="de la migración"}
+Estos ejercicios están también en la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd) (ejercicios 6, 7, 8), de donde se tomó el texto revisado.
+:::

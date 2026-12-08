@@ -1,0 +1,96 @@
+---
+title: Primer recuperatorio, primer cuatrimestre 2017
+tipo: Examen
+cursadas:
+- 2017-1
+categories:
+- proyecciones cónicas
+- Gauss-Krüger
+- deformación
+- equivalencia
+- Hammer
+fuentes:
+- guias/2017-2019/enunciado.md
+---
+
+## Ejercicio 1
+
+Explique con fundamento matemático por qué en la proyección cónica tangente equidistante el polo nunca puede quedar representado como un punto (para $180 < \delta_0 > 0$).
+
+## Ejercicio 2
+
+Encuentre (basando sus cálculos en el caso esférico):
+
+- Cuál es la deformación máxima dentro de una faja en la proyección Gauss-Krüger tal como se la usa en Argentina (tomando en cuenta la faja completa entre ambos polos).
+
+- Cuál es la deformación neta sobre una línea que cruza la faja completa en forma perpendicular al meridiano central a la latitud del ecuador.
+
+## Ejercicio 3
+
+Demuestre que, si la transformación:
+
+$$
+y = f(\lambda,\varphi) \qquad x = g(\lambda,\varphi)
+$$
+
+Es una proyección equivalente, entonces:
+
+$$
+y = 2\,f(\frac{\lambda}{2},\varphi) \qquad x = g(\frac{\lambda}{2},\varphi)
+$$
+
+También lo es.
+
+## Ejercicio 4
+
+Para las siguientes proyecciones marque cuál afirmación es correcta.
+
+**Primera proyección:** ¿cuáles son sus ecuaciones?
+
+![](../../guias/2017-2019-guia/figuras/ej05-a){width=70%}
+
+$$
+y=\frac{2\lambda}{\sqrt{\pi}}\, \sen(\delta) \cos^2\left(\frac{\pi}{4}-\frac{\delta}{2}\right) \qquad x=\sqrt{\pi}\, \tan\left(\frac{\pi}{4}-\frac{\delta}{2}\right)
+$$
+
+**(a)**
+
+$$
+y = \lambda \, \left[ \left( \frac{\pi}{2} \right)^2 - \varphi^2 \right] \qquad x = \varphi
+$$
+
+**(b)**
+
+$$
+y = \frac{ 2 \sqrt{2} \, \cos(\varphi) \, \sen(\frac{\lambda}{2})}{\sqrt{1+ \cos(\varphi) \, \cos(\lambda/2)}} \qquad x = \frac{ 2 \sqrt{2} \, \sen(\varphi) }{\sqrt{1+ \cos(\varphi) \, \cos(\lambda/2)}}
+$$
+
+**(c)**
+
+::: {.correccion}
+En (c), la $x$ de la proyección de Hammer lleva $\sqrt2$, no $2\sqrt2$ (comparar con los ejercicios 52 y 53 de la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd)); quedó como en el original.
+:::
+
+**Segunda proyección:**
+
+![](../../guias/2017-2019-guia/figuras/ej05-b){width=50%}
+
+- La proyección es azimutal conforme.
+
+- La proyección es azimutal equidistante según la dirección radial.
+
+- La proyección es azimutal equivalente.
+
+**Tercera proyección:**
+
+![](../../guias/2017-2019-guia/figuras/ej05-c){width=70%}
+
+- $\frac{\partial x}{\partial\varphi} = 0$
+
+- $\frac{\partial y}{\partial\varphi} = 0$
+
+- $\frac{\partial y}{\partial\lambda} \neq 0$
+
+::: {.nota titulo="de la migración"}
+Estos ejercicios están también en la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd) (ejercicios 2, 3, 4, 5), de donde se tomó el texto revisado.
+:::
