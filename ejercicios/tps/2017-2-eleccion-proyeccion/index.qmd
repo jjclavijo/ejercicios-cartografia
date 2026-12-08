@@ -1,0 +1,38 @@
+---
+title: Elección de una proyección para un país
+tipo: TP
+cursadas:
+- 2017-2
+categories:
+- deformación
+- elección de proyección
+- proyecciones cónicas
+- proyecciones azimutales
+datos:
+- fronteras de los países de Natural Earth 1:50 000 000
+- una por archivo (carpeta Paises)
+fuentes:
+- tps/2017-2/4-eleccion/2017.02.TP4-proyecciones.md
+---
+
+## A partir de una retícula de meridianos y paralelos represente:
+
+1. Para una proyección cónica conforme tangente: una carta donde se represente en escala de color la deformación lineal máxima sobre cada celda de la grilla.
+2. Para una proyección azimutal equidistante: una carta donde se represente en escala de color la deformación de área neta en cada celda de la grilla.
+3. Para una proyección cilíndrica equivalente: la relación entre los módulos de deformación mínimo y máximo, en escala de color.
+
+## Tome el territorio nacional de un país a su elección
+
+y busque una proyección que considere adecuada para representar este territorio.
+
+4. Detalle y justifique brevemente su elección con respecto a los siguientes parámetros:
+    - tipo de proyección según la figura auxiliar y su orientación;
+    - tipo de proyección según la deformación;
+    - punto o línea de tangencia o secancia de la proyección.
+5. Realice una representación de la frontera del país y sus ciudades más importantes utilizando la proyección elegida, incluyendo marco, grilla y escala.
+6. Calcule el punto de mayor deformación de su representación y los valores de la misma.
+7. Describa una metodología que utilizaría para optimizar los parámetros de su proyección según algún criterio que mejore sus resultados.
+
+::: {.nota titulo="de la migración"}
+Con el enunciado se daban las fronteras de cada país de [Natural Earth](https://www.naturalearthdata.com) (`ne_50m_admin_0_countries`), un archivo de texto por país.
+:::

@@ -1,0 +1,40 @@
+---
+title: Repaso de álgebra vectorial y trigonometría esférica
+tipo: TP
+cursadas:
+- 2016-2
+categories:
+- álgebra lineal
+- trigonometría esférica
+- coordenadas esféricas
+- proyecciones geométricas
+- cambio de base
+fuentes:
+- tps/2016-2/1-repaso-algebra/TP1.odt
+---
+
+1. Dados los planos $\alpha: x-y+z=1$ y $\beta: x+2y-z=-1$, hallar la expresión de la recta que es intersección de ambos planos, y calcular el ángulo entre los planos $\alpha$ y $\beta$.
+2. Construir una base ortonormal de $\mathbb{R}^3$ que no sea la canónica ni paralela a ella.
+3. Calcular una transformación entre la base construida y la canónica.
+4. Expresar los puntos $(1, 3, 2)$ y $(2, 3, 4)$ en dicha base.
+5. Construir una transformación biunívoca que tenga como dominio una esfera en $\mathbb{R}^3$ de radio 1 y como imagen un cono en $\mathbb{R}^3$, con vértice en $(0;\ 0;\ 1{,}5)$ y tangente a la esfera antes mencionada.
+   Escribir las expresiones correspondientes.
+6. Resolver el triángulo esférico cuyos vértices están en las coordenadas
+   $A: \varphi = -20°, \lambda = -40°$;
+   $B: \varphi = -35°, \lambda = 45°$;
+   $C: \varphi = 60°, \lambda = 65°$.
+
+   ![Nomenclatura de un triángulo esférico.](figuras/triangulo-esferico.png){width=40%}
+
+7. Hallar las coordenadas esféricas del punto $D$ tal que este sea el punto medio del lado $AB$ del ejercicio 6.
+8. Dada la esfera $\alpha$ en $\mathbb{R}^3$ centrada en el origen y con radio 10, y el cilindro circular $\beta$, centrado en el origen, con radio 10 y eje en la dirección $(1,1,1)$:
+   a. Encuentre las coordenadas que resultan de proyectar los siguientes puntos $(\varphi, \lambda)$ sobre el cilindro, utilizando como centro el origen de coordenadas: $(35°, 31°)$, $(-23°, 37°)$, $(42°, -59°)$, $(85°, -123°)$, $(73°, 132°)$.
+   b. Halle una parametrización de $\beta$ que permita expresar los puntos calculados en a) en función de dos parámetros ($v$ y $u$), de manera que el sistema de coordenadas $\{v,u\}$ constituya el desarrollo del cilindro sobre el plano $\mathbb{R}^2$.
+
+::: {.correccion}
+El ejercicio 7 del original dice «del lado AB del ejercicio 16» (numeración del [TP de 2016-1](../2016-1-repaso-algebra/index.qmd)); acá es el 6.
+:::
+
+::: {.nota titulo="de la migración"}
+Es una versión reducida del [TP 1 de 2016-1](../2016-1-repaso-algebra/index.qmd), que tiene las resoluciones; el ejercicio 8 está allí con la resolución del cilindro inclinado.
+:::

@@ -1,0 +1,57 @@
+---
+title: 'Marcos de referencia: Campo Inchauspe 69 contra WGS84'
+tipo: TP
+cursadas:
+- 2025-2
+categories:
+- marcos de referencia
+- datum
+- Gauss-Krüger
+- cartas IGM
+- modelos de elevación
+- transformación de coordenadas
+- QGIS
+datos:
+- carta IGN 4572-12 «Estancia Shaman» escaneada
+- MDE de la zona
+fuentes:
+- tps/2025-2/enunciado.tex
+- tps/2025-2/Consigna_MR.pdf
+- tps/2025-2/Consigna_TP_MARCOS_DE_REFERENCIA.pdf
+- tps/2025-2/Marcos.txt
+resources:
+- archivos/*
+---
+
+El objetivo de este trabajo es comprender cómo se expresa un marco de referencia en uso.
+Esto es esencial para entender la importancia de tener en cuenta el marco de referencia al trabajar con coordenadas y productos cartográficos.
+
+La propuesta para lograrlo es explorar la diferencia entre los marcos de referencia Campo Inchauspe 69 (CI 69) y WGS84.
+Vamos a hacerlo usando QGIS y una planilla para convertir coordenadas entre Gauss-Krüger, latitud y longitud, y $XYZ$ cartesianas.
+
+Se necesita primero comprender el concepto de marco de referencia y su relación esencial con un conjunto de puntos con coordenadas conocidas.
+
+Se trabajará con cartas topográficas del IGN (Instituto Geográfico Nacional), cuyo marco de referencia es CI 69, y modelos de elevación (MDE), cuyo marco de referencia es WGS84.
+
+![Los pasos para compatibilizar: de Gauss-Krüger a latitud y longitud y a $XYZ$, en cada elipsoide, para comparar los dos marcos en un mismo $\mathbb{R}^3$.](figuras/pasos-compatibilizacion.jpg)
+
+## Consignas
+
+1. Elija una carta y sus respectivos MDE.
+   Obtenga coordenadas de al menos 3 puntos homólogos (un mismo punto reconocido en el MDE y la carta).
+   Es probable que facilite la tarea proyectar el MDE a Gauss-Krüger en QGIS (en la faja correspondiente) y generar curvas de nivel, que luego permitirán reconocer puntos homólogos comparando las curvas generadas con las de la carta topográfica.
+2. Calcule una transformación en $\mathbb{R}^2$ para llevar las coordenadas Gauss-Krüger de la carta topográfica a las coordenadas Gauss-Krüger del MDE.
+3. Encuentre el vector espacial entre los centroides de los conjuntos de puntos.
+   ¿Piensa que coincide con el vector entre los orígenes de los marcos de referencia?
+4. Compare los resultados obtenidos en los puntos 2 y 3 con los obtenidos por sus compañeros.
+   ¿Son similares o diferentes? ¿Por qué? ¿Permite esto contestar mejor la pregunta anterior?
+5. Responda: ¿son los datos suficientemente precisos para estimar si hay rotación entre los marcos de referencia?
+
+::: {.resolucion titulo="un punto, de punta a punta"}
+Un punto de la carta 4572-12 en Gauss-Krüger faja 1 sobre el elipsoide Internacional ([`un_punto.csv`](archivos/un_punto.csv)), pasado a latitud y longitud ([`un_punto_en_ll.csv`](archivos/un_punto_en_ll.csv)) y a coordenadas cartesianas ([`un_punto_en_Geocentricas.csv`](archivos/un_punto_en_Geocentricas.csv)), junto con su homólogo en WGS84 ([`el_otro_punto_en_geocentricas.csv`](archivos/el_otro_punto_en_geocentricas.csv)).
+El cuaderno de marimo [`conversion.py`](archivos/conversion.py) define los sistemas con `pyproj` y hace la conversión de Gauss-Krüger a cartesianas.
+:::
+
+::: {.nota titulo="de la migración"}
+Hay dos borradores anteriores de esta consigna (pedían al menos dos cartas y el vector entre los orígenes de los marcos); se tomó la versión final.
+:::

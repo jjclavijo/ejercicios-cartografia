@@ -1,0 +1,34 @@
+---
+title: 'Inundaciones: imágenes Landsat y ASTER, SRTM y curvas de nivel'
+tipo: Actividad
+cursadas:
+- 2016-1
+categories:
+- SIG
+- imágenes satelitales
+- modelos de elevación
+- QGIS
+datos:
+- Landsat 8 LC82270832015338 y LC82270832016117
+- ASTER L1T (enero de 2015 y 2016)
+- SRTM de la zona
+- capas de OpenStreetMap
+fuentes:
+- tps/2016-1/ejclase-cuencas-de-inundacion/proy.qgs
+resources:
+- archivos/*
+---
+
+::: {.pendiente titulo="no está el enunciado"}
+Ejercicio de clase de 2016-1 del que solo quedó el proyecto de QGIS ([`proy.qgs`](archivos/proy.qgs)); falta escribir la consigna.
+:::
+
+El proyecto reúne, para una misma zona:
+
+- dos imágenes Landsat 8 (path 227, row 83) de diciembre de 2015 y abril de 2016;
+- cuatro escenas ASTER L1T de enero de 2015 y enero de 2016;
+- un modelo de elevación SRTM;
+- curvas de nivel derivadas y un polígono de la zona;
+- rutas, vías férreas y cursos de agua de OpenStreetMap.
+
+[`gdalcopyproj.py`](archivos/gdalcopyproj.py) (de las utilidades de GDAL) copia la georreferenciación de un raster a otro: sirve cuando una imagen se procesó con un programa que la pierde.

@@ -1,0 +1,54 @@
+---
+title: 'Cartografía matemática: ejercicio integrador'
+tipo: TP
+cursadas:
+- 2020-2
+categories:
+- proyecciones equidistantes
+- proyecciones polinómicas
+- Mercator
+- variable compleja
+- conformidad
+- elipses de Tissot
+- Python
+fuentes:
+- tps/2020-2/4/70.15-2020-2-Enunciado-TP4.pdf
+- tps/2020-2/4/poster2.tex
+resources:
+- archivos/*
+---
+
+## Enunciado general
+
+Para el caso planteado, desarrolle las ecuaciones del sistema de representación y elabore un informe que debe contar al menos con la siguiente información:
+
+- desarrollo de la proyección, especificando qué sistemas de coordenadas se usaron en pasos intermedios;
+- criterio utilizado en la elección de parámetros;
+- análisis de la deformación de la proyección, incluyendo las direcciones fundamentales;
+- una región geográfica representada, junto con las elipses de Tissot para la zona;
+- qué extensión geográfica puede representar sin sobrepasar una deformación del 5 % en ningún sentido.
+
+## Casos
+
+::: {layout-ncol=2}
+![1. Proyección equidistante respecto a dos puntos.](figuras/dospuntos.png)
+
+![2. Proyección basada en dos polinomios de grado 3, con términos cruzados no nulos, aplicados a $\varphi,\lambda$.](figuras/polinomica.png)
+
+![3. Proyección basada en la transformación de la proyección de Mercator con una función de variable compleja (no lineal).](figuras/mercator.png)
+
+![4. Proyección basada en dos familias de curvas (no polinómicas) que se intersecan: partiendo de las ecuaciones paramétricas de las familias, se asignan unas a los paralelos y otras a los meridianos.](figuras/parametricas.png)
+:::
+
+## Pautas para el trabajo
+
+- Para la elaboración del informe, revisar el documento de pautas (en los apuntes de la materia).
+- Planilla de ejemplo de proyección polinómica: [`30_Ejemplo-Polinomica.xlsx`](archivos/30_Ejemplo-Polinomica.xlsx).
+- Cuaderno de ejemplo de Mercator transformada: [`mercator_mod.ipynb`](archivos/mercator_mod.ipynb).
+- Cuaderno de ejemplo de la proyección equidistante a dos puntos: [`2point.ipynb`](archivos/2point.ipynb).
+- Líneas de costa para los cuadernos: [`costas.csv`](archivos/costas.csv), [`2costas.csv`](archivos/2costas.csv), [`3costas.csv`](archivos/3costas.csv).
+
+::: {.nota titulo="de la migración"}
+Las figuras son esquemas dibujados por el docente para cada caso.
+El enunciado ofrecía también un informe de ejemplo para el caso 4 (resuelve el [TP de paralelos parabólicos de 2019-2](../2019-2-paralelos-parabolicos/index.qmd)); no se publica porque es un trabajo de alumnos.
+:::

@@ -1,0 +1,28 @@
+---
+title: Proyección estereográfica de Braun
+tipo: TP
+cursadas:
+- 2018-1
+categories:
+- proyecciones geométricas
+- proyecciones cilíndricas
+- Braun
+- planillas
+fuentes:
+- tps/2018-1/1-braun/2018.1.01.braun.org
+---
+
+## Definición
+
+La proyección estereográfica de Braun se construye proyectando los puntos de la superficie de la Tierra sobre un cilindro tangente a la misma en el ecuador, utilizando como punto de proyección, en cada caso, el punto ubicado sobre el ecuador en el meridiano opuesto al punto a proyectar.
+
+## Enunciado
+
+- Construya una planilla de cálculo que compute la proyección definida.
+- Aplique la transformación a una grilla de paralelos y meridianos y a las líneas de costa provistas, generando una representación gráfica.
+- Responda: ¿qué sucede si se acerca el punto de proyección hacia el centro de la Tierra hasta llegar a mitad de camino?
+- Represente la comparación entre la proyección resultante y la propuesta originalmente, superponiendo una grilla de paralelos y meridianos proyectada en cada una de ellas.
+
+::: {.nota titulo="ver también"}
+El tutorial de comparación Mercator–Braun usa esta proyección.
+:::

@@ -1,0 +1,29 @@
+---
+title: Análisis de la carta temática
+tipo: TP
+cursadas:
+- 2017-2
+categories:
+- cartografía temática
+- variables visuales
+- semiología gráfica
+fuentes:
+- tps/2017-2/6-carta-cuestionario/TP6.md
+---
+
+En base al trabajo que realizó en preparación a su carta temática, responda las siguientes preguntas:
+
+1. Identifique en su carta invariante y componentes.
+2. ¿Cuál es el nivel de organización de las variables representadas?
+3. Analice qué tan bien responde su carta a las preguntas pertinentes:
+    - ¿Qué fenómeno se da en determinado lugar?
+    - Determinado fenómeno, ¿en qué lugar está?
+    - ¿Cuál es la configuración general del fenómeno?
+4. ¿Cómo relaciona su respuesta anterior con el tipo de dato y el tipo de simbología elegida?
+5. ¿Cuáles son las variables visuales que utilizó en su carta?
+6. ¿Cuál es la actitud o actitudes perceptivas que su carta induce?
+7. ¿Cómo se relacionan sus respuestas 5 y 6?
+
+::: {.nota titulo="de la migración"}
+Es la continuación de la [selección de datos](../2017-2-datos-carta-tematica/index.qmd).
+:::

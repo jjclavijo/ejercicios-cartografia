@@ -1,0 +1,42 @@
+---
+title: Selección de datos para una carta temática
+tipo: TP
+cursadas:
+- 2017-2
+categories:
+- cartografía temática
+- datos geográficos
+fuentes:
+- tps/2017-2/5-datos-cuestionario/2017.02.TP5-Datos.md
+---
+
+En base al tema que haya elegido para su carta temática, realice una recopilación de datos y conteste el siguiente cuestionario:
+
+1. General:
+    - ¿Cuál es el tema que eligió para su carta?
+    - ¿Cuál es la hipótesis de su trabajo?
+    - ¿Cuál es el alcance geográfico de su trabajo?
+2. Sobre el tipo de datos:
+    - ¿Qué tipo de datos encontró para su carta? (archivos vectoriales, raster, valores tabulados, etc.)
+    - ¿Cuáles son las fuentes consultadas?
+    - ¿Los datos hallados tienen referencia geográfica explícita?
+    - ¿Cuenta con la información necesaria para proveer de ubicación a todos sus datos?
+    - ¿Sus datos son puntuales? ¿Representan elementos que se distribuyen a lo largo de una trayectoria? ¿Corresponden a un valor general dado sobre un área?
+3. Sobre el contenido de los datos:
+    - ¿Sus datos se distribuyen en forma homogénea sobre el espacio geográfico?
+    - ¿Tiene su información extremos o casos inusuales en el espacio de valores?
+    - ¿Su información representa magnitudes definidas o es de tipo cualitativo?
+    - ¿Tienen sus datos un orden natural?
+4. Sobre la representación:
+    - ¿Qué proyección y escala cree que son adecuadas para su trabajo?
+    - ¿Cuál cree que es un tamaño adecuado para la salida gráfica?
+    - Para la escala propuesta, ¿representan sus datos una muestra significativa del espacio geográfico?
+    - ¿Existen valores que sea necesario destacar en una representación auxiliar a causa de las características particulares de su información?
+5. Sobre el procesamiento: ¿piensa que su información necesita alguno de los siguientes tipos de preparación? ¿Por qué?
+
+   | | | |
+   |---|---|---|
+   | Filtrado | Generalización o resumen | Digitalización o vectorización |
+   | Interpolación | Remuestreo | Reescalado o ecualización |
+
+Si es de utilidad, acompañe sus respuestas con ejemplos, citas a las fuentes de los datos y gráficos simples elaborados a partir de la información con la que ya cuenta.
