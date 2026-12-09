@@ -678,3 +678,11 @@
   nota: "Autor: Tomás Giordano (ayudante)."
   adjuntos: ["../clases/ejemplos/semaforos/Semaforos por comuna.qgz"]
   datos: [semaforos.gpkg, Calles.gpkg, calles_y_semaforos.gpkg, Comunas.gpkg, Cuadricula.gpkg]
+
+- slug: hammer-desde-azimutal-equivalente
+  tipo: Ejemplo
+  titulo: "De la azimutal equivalente a Hammer: comprobar la equivalencia con el jacobiano"
+  cursadas: []
+  temas: [equivalencia, jacobiano, proyecciones azimutales, Hammer, Python]
+  fuente: "../clases/ejemplos/practicos/Argentina Optima/jacob/ejemplo.md"
+  otras_fuentes: ["../clases/ejemplos/practicos/Argentina Optima/jacob/Untitled.ipynb", "../clases/ejemplos/practicos/Argentina Optima/jacob/Untitled1.ipynb"]
