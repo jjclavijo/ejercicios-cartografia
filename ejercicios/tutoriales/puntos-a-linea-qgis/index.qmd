@@ -1,5 +1,6 @@
 ---
 title: De una planilla de puntos a líneas en QGIS
+author: Mariano Harguinteguy
 tipo: Tutorial
 cursadas:
 - 2019-1

@@ -1,0 +1,92 @@
+---
+title: 'Datos cartográficos: ¿cuánto pesa un mapa?'
+tipo: Ejemplo
+cursadas:
+- 2025-2
+- 2026-1
+categories:
+- datos geográficos
+- grillas
+- datos vectoriales
+- escala
+- OpenStreetMap
+- topología
+fuentes:
+- ../clases/ejemplos/concurso-argentina-cuadritos/Concurso_CARTO.md
+- campus, sección «Ejercicios y ejemplos de clase» (Ejercicio 3)
+---
+
+::: {.nota titulo="de la migración"}
+El texto es el guion de una clase (la carpeta original se llama `concurso-argentina-cuadritos`; en el campus la clase es «Partir la tierra en cuadritos», 2025-2, y «Datos cartográficos», 2026-1).
+Se corrigieron erratas de tipeo y se sacaron de la consulta de Overpass los comentarios que agrega su autocorrección; el contenido es el del original.
+El guion termina en el título «Primer ejercicio: ¿cuánto pesa?»: el enunciado que va debajo es el del campus.
+:::
+
+## Datos cartográficos
+
+Hablar de «datos» puede sonar genérico: cuando digo datos me voy a estar refiriendo a la información espacial a partir de la cual se construye una carta.
+
+También hay información no espacial pero asociada al espacio que tenemos que tratar en la materia (población, comercio, etc.), pero el tema que presento ahora se refiere solo a la información que vaya a definir la geometría del mapa: todo lo que tiene coordenadas.
+
+Para analizar esto, desde el punto de vista del SIG se suele empezar por categorizar la información en «raster» o «vectorial», pero como estamos en cartografía, y quiero centrarme en el producto y no en el procesamiento de datos, voy a hablar de datos continuos y datos discretos.
+
+Si un dato cartográfico viene dado en forma tal que para cada punto de la zona de trabajo puedo consultar «¿qué tipo de objeto hay en esta posición?», se trata de un dato continuo.
+
+Normalmente esta característica la cumplen los datos que vienen en grillas, como una imagen.
+
+No es esta la única fuente de datos continuos: también existen las redes de triángulos irregulares, las curvas de nivel, en cierto sentido, y las teselas vectoriales (*vector tiles*).
+
+Le llamo continuo porque llena el espacio.
+
+Si nos centramos en las grillas, vemos que tienen un sistema de coordenadas implícito, donde el número de fila y columna nos da una posición dentro de la imagen, y una transformación afín nos relaciona esto con algún sistema de representación cartográfico.
+
+Si un dato cartográfico viene dado de forma que solo en algunos puntos se especifica que «hay algo», se trata de un dato discreto.
+
+Estos datos se construyen a partir de coordenadas.
+Normalmente se los separa en puntos, líneas o polígonos.
+Para nosotros son principalmente listas de coordenadas con alguna instrucción agregada.
+
+## El problema de la escala
+
+El trabajo que voy a presentar ahora trata sobre mirar a los datos desde el punto de vista del producto final, y preguntarse cuáles son los datos adecuados para una situación concreta.
+
+¿Qué precisión geográfica tiene una grilla?
+¿Qué precisión geográfica tiene una representación discreta?
+
+En el caso de la grilla podemos pensar que el tamaño de la celda nos da la resolución, y en base a eso podemos calcular una escala de trabajo.
+Sin embargo, esto depende del origen de la grilla (puede estar suavizada) y de las necesidades de la carta (puede ser suficiente con suavizarla para tener la información que necesito).
+
+En el caso de la representación discreta podríamos mirar distintas cosas, por ejemplo la precisión con que se almacenan las coordenadas o la cantidad de puntos por unidad de distancia que definen la geometría; pero también la cantidad adecuada de puntos depende de qué sea lo que se está representando.
+
+Como ejemplo de esto puedo poner las líneas de alta tensión, que son mayormente rectas, comparadas con los arroyos.
+
+## Ejemplo para hacer
+
+Como ejemplo de datos discretos me gusta mostrar algo partiendo de OpenStreetMap, porque me permite ilustrar el concepto de topología del dato, algo que distingue también a los dos tipos de dato mencionados.
+
+Para el ejemplo usamos <https://overpass-turbo.eu/>, con esta consulta (las líneas de alta tensión de Argentina):
+
+```
+[out:xml][timeout:25];
+// fetch area "Argentina" to search in
+{{geocodeArea:Argentina}}->.searchArea;
+// gather results
+nwr["route"="power"](area.searchArea);
+
+// print results
+(._;>;); out meta;
+```
+
+## Primer ejercicio: ¿cuánto «pesa»?
+
+Si tuviera que hacer un mapa de Argentina que entre en una hoja A4, ¿cómo haría para calcular si el archivo del mapa pesa más guardado como grilla (imagen) o como dato discreto (vectorial, tipo CAD)?
+
+Tenga en cuenta que en el archivo de grilla lo importante es calcular la resolución y cómo se almacenan los colores, pero las coordenadas quedan implícitas.
+En cambio, en el archivo vectorial cada elemento es una sucesión de coordenadas.
+
+Piense en las precisiones de los números a utilizar y en la cantidad de puntos que necesita para cada línea.
+Considere que el mapa tiene que tener límites políticos, ríos y rutas.
+
+::: {.pendiente titulo="resolución"}
+No hay una resolución escrita del ejercicio en el material.
+:::

@@ -1,7 +1,8 @@
 # Manifiesto de la migración desde cartografia-material (carpeta ejercicios/).
 # Lo lee herramientas/migrar.py. Una entrada por ejercicio:
 #   slug: carpeta destino (ejercicios/<tipo>/<slug>/)
-#   tipo: TP | Examen | Guía | Tutorial | Actividad
+#   tipo: TP | Examen | Guía | Tutorial | Actividad | Ejemplo
+#   (los ejemplos de clase están en clases/ejemplos/ del material: se nombran con ../clases/ejemplos/)
 #   fuente: archivo principal (org, md, tex o pdf), relativo a ejercicios/ del material
 #   otras_fuentes: versiones descartadas o complementarias (solo se anotan)
 #   adjuntos: patrones (glob) de archivos que se copian a archivos/
@@ -621,3 +622,59 @@
   cursadas: []
   temas: [metodología, loxodrómica, líneas estándar, proyecciones]
   fuente: metodologia/Ejemplo.Ej1.pdf
+
+# ------------------------------------------------------------------ ejemplos de clase
+- slug: 2025-2-datos-cuanto-pesa
+  tipo: Ejemplo
+  titulo: "Datos cartográficos: ¿cuánto pesa un mapa?"
+  cursadas: [2025-2, 2026-1]
+  temas: [datos geográficos, grillas, datos vectoriales, escala, OpenStreetMap, topología]
+  fuente: ../clases/ejemplos/concurso-argentina-cuadritos/Concurso_CARTO.md
+
+- slug: argentina-mercator-oblicua-optima
+  tipo: Ejemplo
+  titulo: "Argentina óptima: el polo de una Mercator oblicua que menos deforma"
+  cursadas: []
+  temas: [Mercator, proyecciones oblicuas, deformación, optimización, Python]
+  adjuntos: ["../clases/ejemplos/practicos/Argentina Optima/Argentina-opt.ipynb", "../clases/ejemplos/practicos/Argentina Optima/puntos+mod.csv"]
+  datos: [PROVINCIAS.zip (IGN, SIG 250), Puntos.shp (puntos de prueba sobre Argentina)]
+
+- slug: ortodromica-fuerza-bruta
+  tipo: Ejemplo
+  titulo: "Ortodrómica por fuerza bruta: de París a Buenos Aires"
+  cursadas: []
+  temas: [ortodrómica, geodésica, coordenadas geocéntricas, PROJ, Python, proyecciones azimutales]
+  adjuntos: ["../clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/Ortodrómicas.ipynb", "../clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/*.csv", "../clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/*.kml", "../clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/*.qgs"]
+  datos: [ortodromBsAs, ortodromPar, Loxodroma, LoxodromaPosta, LoxodromPcific (shp), Lineas Caracteristicas.kmz, antartica.shp]
+
+- slug: 2014-2-posgar94-posgar07-ramsac
+  tipo: Ejemplo
+  titulo: "POSGAR 94 y POSGAR 07 en seis estaciones RAMSAC"
+  cursadas: [2014-2]
+  temas: [marcos de referencia, POSGAR, RAMSAC, coordenadas geocéntricas, transformaciones]
+  adjuntos: ["../clases/ejemplos/practicos/Posgar 94-07 con RAMSAC/*"]
+
+- slug: lugares-mencionados-la-nacion
+  tipo: Ejemplo
+  titulo: "Lugares mencionados en La Nación: un mapa temático de menciones"
+  cursadas: []
+  temas: [cartografía temática, coropletas, símbolos proporcionales, agregación, QGIS, datos de la web]
+  adjuntos: ["../clases/ejemplos/practicos/Federal/*.csv", "../clases/ejemplos/practicos/Federal/*.txt", "../clases/ejemplos/practicos/Federal/*.qml", "../clases/ejemplos/practicos/Federal/federal.qgs", "../clases/ejemplos/practicos/Federal/Definitivo/ejemplo Grano.qgs"]
+  datos: [005_Centros_Poblados (IGN), provincias y departamentos (IGN), continental_GK, Poblados_mencion, ne_10m_graticules_1 y ne_10m_populated_places (Natural Earth)]
+
+- slug: 2020-1-minerales-y-sismos
+  tipo: Ejemplo
+  titulo: "Símbolos puntuales en cartas temáticas: minerales y sismos"
+  cursadas: [2020-1]
+  temas: [cartografía temática, símbolos puntuales, georreferenciación, QGIS, proyecciones azimutales]
+  adjuntos: ["../clases/ejemplos/tematica-minerales/Minerales.qgz"]
+  datos: [carta-minerales_modificado.tif (carta escaneada georreferenciada), Límites_interdepartamentales_o_de_partidos.shp (IGN)]
+
+- slug: 2025-2-semaforos-por-comuna
+  tipo: Ejemplo
+  titulo: "Semáforos de la Ciudad de Buenos Aires: contar datos de OpenStreetMap en una cuadrícula"
+  cursadas: [2025-2]
+  temas: [datos geográficos, OpenStreetMap, QGIS, cartografía temática, coropletas, agregación]
+  nota: "Autor: Tomás Giordano (ayudante)."
+  adjuntos: ["../clases/ejemplos/semaforos/Semaforos por comuna.qgz"]
+  datos: [semaforos.gpkg, Calles.gpkg, calles_y_semaforos.gpkg, Comunas.gpkg, Cuadricula.gpkg]

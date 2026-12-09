@@ -1,0 +1,57 @@
+---
+title: 'Lugares mencionados en La Nación: un mapa temático de menciones'
+tipo: Ejemplo
+cursadas: []
+categories:
+- cartografía temática
+- coropletas
+- símbolos proporcionales
+- agregación
+- QGIS
+- datos de la web
+datos:
+- 005_Centros_Poblados (IGN)
+- provincias y departamentos (IGN)
+- continental_GK, Poblados_mencion (capas armadas para el ejemplo)
+- ne_10m_graticules_1, ne_10m_populated_places (Natural Earth)
+fuentes:
+- ../clases/ejemplos/practicos/Federal/
+- repo recursos-tematica, carpeta Federal
+resources:
+- archivos/*
+---
+
+::: {.nota titulo="de la migración"}
+El original son los archivos de trabajo y el mapa terminado, sin texto: la descripción de esta página es de la migración.
+Las cantidades de menciones son las que daba el buscador del sitio del diario cuando se armó el ejemplo; no se copió ningún texto del diario.
+:::
+
+## La pregunta
+
+¿Qué lugares del país aparecen en las noticias de un diario nacional, y cuánto?
+¿Se parece eso a dónde vive la gente?
+
+El ejemplo arma un mapa temático que cruza tres variables con tres recursos gráficos distintos: la cantidad de menciones de cada localidad, la población de cada departamento y la cantidad de menciones de cada provincia.
+
+![El mapa terminado: población por departamento (coropleta), menciones por localidad (círculos proporcionales) y menciones por provincia (grosor del borde y mapa chico). Proyección Gauss-Krüger con un solo meridiano central para todo el territorio continental.](figuras/mapa-menciones.png){#fig-mapa width=85%}
+
+## Cómo se armó
+
+1. [`Ciudades.csv`](archivos/Ciudades.csv): 896 localidades (por las capas del proyecto, probablemente de los centros poblados del IGN), con el nombre preparado para usarlo en una dirección web; [`Ciudades+p.csv`](archivos/Ciudades+p.csv) agrega la provincia, para distinguir localidades con el mismo nombre.
+2. Cada nombre se buscó en el buscador del sitio del diario y se guardó la línea con la cantidad de resultados ([`salida.txt`](archivos/salida.txt) y [`salida+P.txt`](archivos/salida+P.txt); las versiones con `B` son las mismas listas ya limpias).
+3. [`pegados.txt`](archivos/pegados.txt) junta, para cada localidad, los resultados sin y con la provincia.
+4. [`poblacion.txt`](archivos/poblacion.txt): población de 527 localidades (según el mapa, del censo 2010 del INDEC).
+5. [`menciones.csv`](archivos/menciones.csv): menciones totales por provincia.
+6. En QGIS ([`federal.qgs`](archivos/federal.qgs)) se unieron las tablas a las capas, se proyectó todo a una Gauss-Krüger única (`continental_GK`) y se simbolizó con los estilos [`simbolos_menc.qml`](archivos/simbolos_menc.qml) y [`provisorios.qml`](archivos/provisorios.qml).
+   [`ejemplo Grano.qgs`](archivos/ejemplo%20Grano.qgs) tiene una sola capa (`continental_GK`) simbolizada por la cantidad de menciones.
+
+Las capas geográficas no están en el repo: están listadas arriba, en `datos`.
+
+## Para pensar
+
+- Buscar «Catriel» y buscar «Catriel Río Negro» da cantidades muy distintas (461 y 94 resultados): ¿cuál de las dos mide mejor lo que se quiere mapear?
+  ¿Qué pasa con localidades que se llaman igual que una persona o que otra localidad?
+- La misma cantidad de menciones por provincia se muestra dos veces, con el grosor del borde y con el mapa chico: ¿cuál se lee mejor y por qué?
+- ¿Tiene sentido mostrar menciones totales por provincia, o habría que dividir por algo?
+  ¿Por qué con la población se usa una coropleta y con las menciones de cada localidad, círculos?
+- ¿Qué cambia si la misma información se agrega por localidad, por departamento o por provincia (el «grano» del dato)?

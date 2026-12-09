@@ -1,5 +1,6 @@
 ---
 title: 'Conversiones con cs2cs: de Gauss-Krüger a un sistema local'
+author: Mariano Harguinteguy
 tipo: Tutorial
 cursadas: [2020-1]
 categories:

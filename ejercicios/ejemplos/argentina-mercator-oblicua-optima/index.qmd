@@ -1,0 +1,68 @@
+---
+title: 'Argentina óptima: el polo de una Mercator oblicua que menos deforma'
+tipo: Ejemplo
+cursadas: []
+categories:
+- Mercator
+- proyecciones oblicuas
+- deformación
+- optimización
+- Python
+datos:
+- PROVINCIAS.zip (IGN, SIG 250)
+- Puntos.shp (puntos de prueba sobre Argentina)
+fuentes:
+- ../clases/ejemplos/practicos/Argentina Optima/Argentina-opt.ipynb
+- ../clases/ejemplos/practicos/Argentina Optima/puntos+mod.csv
+resources:
+- archivos/*
+---
+
+::: {.nota titulo="de la migración"}
+El original es solo un notebook, sin texto: la descripción de esta página es de la migración, hecha leyendo el código y sus salidas.
+No tiene fecha; usa Python 3 con `%pylab`, GDAL/OGR, GeoPandas, SciPy y Basemap.
+:::
+
+## La idea
+
+Una Mercator normal deforma poco cerca del ecuador y mucho cerca de los polos.
+Si se rota la esfera para que el «ecuador» de la proyección pase por la zona a representar, la Mercator oblicua que resulta deforma poco ahí.
+La pregunta del ejemplo es dónde poner el polo de esa rotación (el *falso polo*) para que la deformación sobre Argentina sea la menor posible.
+
+## Qué hace el notebook
+
+[`Argentina-opt.ipynb`](archivos/Argentina-opt.ipynb) define, sobre la esfera de radio 6 400 000 m:
+
+- `ll2xyz` y `xyz2ll`: de latitud y longitud a cartesianas y vuelta;
+- `falso_polo(latp, lonp)`: las coordenadas de un punto respecto de un polo nuevo; la latitud nueva es 90° menos el ángulo entre el punto y el eje del polo, y la longitud nueva se mide alrededor de ese eje desde un origen perpendicular a él;
+- `mercator`: la Mercator normal y su módulo de deformación lineal $k$ en cada punto (calculado numéricamente, moviendo el punto un metro);
+- `testdef.test_polo(lat, lon, modo)`: para un falso polo dado, la deformación sobre los puntos de prueba, como suma de $(k-1)^2$ (`modo='sq'`) o como máximo de $|k-1|$ (`modo='max'`).
+
+Los puntos de prueba salen de `Puntos.shp`, que no está en el material: son 1652 puntos sobre el territorio, de latitud −22,2° a −89,2° (incluyen el sector antártico) y longitud −73,9° a −25,5°.
+Sus coordenadas, con el $k$ de la Mercator normal en cada uno, están en [`puntos+mod.csv`](archivos/puntos+mod.csv).
+
+Después recorre una grilla de posiciones del falso polo, dibuja la función objetivo y busca el mínimo con `scipy.optimize.minimize` (Nelder-Mead), partiendo de (−20°, 50°).
+
+## Resultado
+
+Las salidas guardadas en el notebook dan:
+
+| criterio | latitud del falso polo | longitud del falso polo | valor |
+|---|---|---|---|
+| suma de $(k-1)^2$ | 4,41° | 23,46° | 0,0303 |
+| máximo de $\lvert k-1\rvert$ | 9,84° | 23,29° | 0,0210 |
+
+Con el segundo polo, en todos los puntos $1 \le k \le 1{,}021$: la deformación lineal no pasa del 2,1 %.
+Con la Mercator normal, en los mismos puntos, $k$ va de 1,08 a más de 70 (por los puntos cercanos al polo sur).
+
+![Máximo de $|k-1|$ sobre los puntos de prueba según dónde esté el falso polo, en la zona donde el notebook busca el mínimo, y los dos mínimos.](figuras/polo-optimo){#fig-polo width=70%}
+
+::: {.nota titulo="de la migración"}
+La figura se rehízo con las funciones del notebook y los puntos de `puntos+mod.csv`, que reproducen los dos mínimos de la tabla.
+:::
+
+## Para pensar
+
+- El falso polo óptimo queda cerca del ecuador: ¿qué tipo de Mercator es, entonces, la que mejor representa al territorio con el sector antártico?
+- ¿Por qué los dos criterios dan polos distintos, y cuál conviene para una carta?
+- El notebook no optimiza el factor de escala $k_0$ (hay un `test_k`, pero no se usa). ¿Cuánto bajaría el máximo de $|k-1|$ si se lo eligiera también?

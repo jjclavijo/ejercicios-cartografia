@@ -1,5 +1,6 @@
 ---
 title: Proyección de Braun con centro variable y comparación con Mercator
+author: Mariano Harguinteguy
 tipo: Tutorial
 cursadas:
 - 2019-1

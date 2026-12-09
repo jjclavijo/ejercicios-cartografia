@@ -1,0 +1,21 @@
+---
+title: "Ejemplos de clase"
+listing:
+  contents: "ejercicios/ejemplos/*/index.qmd"
+  type: table
+  fields: [title, author, cursadas, categories]
+  field-display-names:
+    title: "Ejemplo"
+    author: "Autor"
+    cursadas: "Cursadas"
+    categories: "Temas"
+  sort: "title"
+  sort-ui: [title, cursadas]
+  filter-ui: true
+  categories: true
+  page-size: 100
+---
+
+Lo que se muestra o se arma en clase para ilustrar un tema: notebooks, proyectos de QGIS, cálculos y mapas terminados.
+No son ejercicios para entregar, pero casi todos dejan preguntas para pensar.
+Muchos vienen de archivos de trabajo sin texto: la descripción de cada página es de la migración y lo dice.

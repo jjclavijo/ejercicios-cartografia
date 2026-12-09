@@ -1,6 +1,9 @@
 # Convenciones del repo (para agentes y colaboradores)
 
-- Un ejercicio por carpeta: `ejercicios/<tipo>/<cursada>-<nombre>/index.qmd`, con `<tipo>` = `tps`, `examenes`, `guias`, `tutoriales` o `actividades`.
+- Un ejercicio por carpeta: `ejercicios/<tipo>/<cursada>-<nombre>/index.qmd`, con `<tipo>` = `tps`, `examenes`, `guias`, `tutoriales`, `actividades` o `ejemplos`.
+  Si no se sabe la cursada, la carpeta va sin el prefijo y `cursadas: []`.
+  Los ejemplos de clase (`ejemplos`) están en la tabla de la portada y además tienen su página.
+- Si el autor no es el docente a cargo (p. ej. un ayudante), va en `author:`.
   Si el mismo ejercicio se usó en varias cursadas va una sola vez, con todas en `cursadas:`.
 - Encabezado: `title`, `tipo`, `cursadas`, `categories` (temas, para filtrar), `fuentes` (rutas en el repo privado `cartografia-material`), y `resources: [archivos/*]` si hay adjuntos.
 - Una oración por línea. Párrafo nuevo = línea en blanco.

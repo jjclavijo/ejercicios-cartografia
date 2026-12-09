@@ -1,0 +1,57 @@
+---
+title: 'Ortodrómica por fuerza bruta: de París a Buenos Aires'
+tipo: Ejemplo
+cursadas: []
+categories:
+- ortodrómica
+- geodésica
+- coordenadas geocéntricas
+- PROJ
+- Python
+- proyecciones azimutales
+datos:
+- ortodromBsAs, ortodromPar, Loxodroma, LoxodromaPosta, LoxodromPcific (shp)
+- Lineas Caracteristicas.kmz
+- antartica.shp
+fuentes:
+- ../clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/Ortodrómicas.ipynb
+resources:
+- archivos/*
+---
+
+::: {.nota titulo="de la migración"}
+El original es un borrador: un notebook sin texto (Python 2, formato de notebook viejo) y los proyectos de QGIS donde se miraron los resultados.
+La descripción de esta página es de la migración, hecha leyendo el código y sus salidas.
+Para correrlo hoy hay que pasar los `print` a Python 3 y tener `cs2cs` (PROJ) instalado.
+:::
+
+## La idea
+
+La ortodrómica entre dos puntos es la línea más corta sobre la superficie.
+En vez de usar fórmulas, el ejemplo la aproxima «por fuerza bruta»: toma el segmento recto que une los dos puntos atravesando la Tierra y, para cada punto de ese segmento, busca el punto de la superficie más cercano.
+Después comprueba el resultado con una proyección azimutal centrada en uno de los extremos, donde las ortodrómicas que pasan por el centro se ven rectas.
+
+## Qué hace el notebook
+
+1. Lee [`puntos.csv`](archivos/puntos.csv): Buenos Aires, París y Pionyang, en latitud y longitud.
+2. Pasa los tres puntos a coordenadas geocéntricas $X, Y, Z$ con `cs2cs` (de `+proj=latlong +datum=WGS84` a `+proj=geocent +datum=WGS84`).
+3. Divide el segmento París–Buenos Aires en 200 puntos (interpolación lineal en $X, Y, Z$).
+4. Para cada uno, busca con `scipy.optimize.minimize` (método de Powell) la latitud y longitud, con altura cero, cuyo punto geocéntrico está más cerca; arranca de la interpolación lineal en latitud y longitud.
+5. Proyecta los 200 puntos en una estereográfica centrada en París y mide cuánto se apartan de la recta que une los extremos; guarda el resultado en [`ptos_aeqd.csv`](archivos/ptos_aeqd.csv).
+
+La última celda intentaba hacer lo mismo con la costa de la Antártida y quedó sin terminar.
+
+Los `.kml` y los proyectos de QGIS ([`ortodromica.qgs`](archivos/ortodromica.qgs), [`loxo-ortodromicas.qgs`](archivos/loxo-ortodromicas.qgs)) son las líneas que se dibujaron para comparar ortodrómicas y loxodrómicas; las capas `.shp` que usan no están en el repo.
+
+::: {.nota titulo="de la migración"}
+En el notebook la proyección de control se llama `aeqdist`, como si fuera la azimutal equidistante, pero la definición es `+proj=stere` (estereográfica).
+Para la comprobación da igual: en cualquier azimutal centrada en París las ortodrómicas que pasan por París se ven rectas, al menos sobre la esfera.
+:::
+
+## Para pensar
+
+- Sobre el elipsoide, ¿la curva que se obtiene es la geodésica, la sección normal, u otra cosa?
+- ¿Por qué, en una proyección azimutal, una ortodrómica que pasa por el centro es una recta?
+- ¿Qué pasaría con el método si los dos puntos fueran casi antípodas?
+
+El cálculo de ortodrómicas y loxodrómicas con fórmulas está en el tutorial de [la loxodrómica en Mercator](../../tutoriales/loxodromica-en-mercator/index.qmd).

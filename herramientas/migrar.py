@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent
-TIPOS = {"TP": "tps", "Examen": "examenes", "Guía": "guias", "Tutorial": "tutoriales", "Actividad": "actividades"}
+TIPOS = {"TP": "tps", "Examen": "examenes", "Guía": "guias", "Tutorial": "tutoriales", "Actividad": "actividades", "Ejemplo": "ejemplos"}
 FORMATOS = {".org": "org", ".md": "markdown", ".mkdwn": "markdown", ".mkdn": "markdown",
             ".mdown": "markdown", ".tex": "latex", ".txt": "markdown"}
 OFIMATICA = {".docx", ".odt"}
