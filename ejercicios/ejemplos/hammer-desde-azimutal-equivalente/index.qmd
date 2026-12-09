@@ -1,0 +1,91 @@
+---
+title: 'De la azimutal equivalente a Hammer: comprobar la equivalencia con el jacobiano'
+tipo: Ejemplo
+cursadas: []
+categories:
+- equivalencia
+- jacobiano
+- proyecciones azimutales
+- Hammer
+- Python
+fuentes:
+- ../clases/ejemplos/practicos/Argentina Optima/jacob/ejemplo.md
+- ../clases/ejemplos/practicos/Argentina Optima/jacob/Untitled.ipynb
+- ../clases/ejemplos/practicos/Argentina Optima/jacob/Untitled1.ipynb
+resources:
+- archivos/*
+---
+
+::: {.nota titulo="de la migración"}
+El original estaba en una carpeta `jacob` (de *jacobiano*) dentro del ejemplo de Argentina óptima.
+Tiene un enunciado corto (`ejemplo.md`, con su `.tex` y su PDF) y dos notebooks de SymPy sin texto, que acá se renombraron: [`jacobianos-hammer.ipynb`](archivos/jacobianos-hammer.ipynb) y [`integrales-de-area.ipynb`](archivos/integrales-de-area.ipynb).
+Lo que dice cada notebook es de la migración, hecho leyendo el código y sus salidas.
+:::
+
+## La idea
+
+La proyección de Hammer se arma a partir de la azimutal equivalente de Lambert centrada en un punto del ecuador (la versión ecuatorial): se aplica a la mitad de la longitud, $\lambda/2$, y después se duplica una de las coordenadas planas.
+El hemisferio que la azimutal representa en un círculo pasa a cubrir la esfera entera, en una elipse.
+La pregunta es si la proyección que resulta sigue siendo equivalente.
+
+## El enunciado
+
+Tenemos que demostrar lo siguiente:
+
+$$
+\int_{\varphi_1}^{\varphi_2} \int_{\lambda_1}^{\lambda_2} dp \, dm = \int_{\varphi_1}^{\varphi_2} \int_{\frac{\lambda_1}{2}}^{\frac{\lambda_2}{2}} d(2x) \, dy
+$$
+
+Lo cual se puede dividir en:
+
+$$
+\int_{\varphi_1}^{\varphi_2} \int_{\lambda_1}^{\lambda_2} dp \, dm = 2 \int_{\varphi_1}^{\varphi_2} \int_{\frac{\lambda_1}{2}}^{\frac{\lambda_2}{2}} dp \, dm
+$$
+
+y
+
+$$
+\int_{R} \int d(2x) \, dy = 2 \int_{R} \int dx \, dy
+$$
+
+Luego aplicarlo al caso puntual, explicando que con esto basta para que se conserve la equivalencia.
+
+::: {.correccion}
+El original dice «para que se conserve la equidistancia»: lo que se demuestra con estas integrales de área es la equivalencia.
+:::
+
+## Los notebooks
+
+[`integrales-de-area.ipynb`](archivos/integrales-de-area.ipynb) calcula con SymPy el área de un trapecio esférico, $\int\int R\cos\varphi \cdot R \; d\lambda\, d\varphi$, entre $\lambda_1$ y $\lambda_2$ y entre $\lambda_1/2$ y $\lambda_2/2$: la segunda es la mitad de la primera.
+Es la primera igualdad del enunciado.
+
+[`jacobianos-hammer.ipynb`](archivos/jacobianos-hammer.ipynb) escribe la azimutal equivalente ecuatorial (sobre la esfera de radio 1)
+
+$$
+x_1 = \sqrt{\frac{2}{1+\cos\varphi\cos\lambda}}\,\sin\varphi, \qquad
+y_1 = \sqrt{\frac{2}{1+\cos\varphi\cos\lambda}}\,\cos\varphi\sin\lambda,
+$$
+
+y la versión con la mitad de la longitud y una coordenada duplicada,
+
+$$
+x_2 = 2\sqrt{\frac{2}{1+\cos\varphi\cos\frac{\lambda}{2}}}\,\sin\varphi, \qquad
+y_2 = \sqrt{\frac{2}{1+\cos\varphi\cos\frac{\lambda}{2}}}\,\cos\varphi\sin\frac{\lambda}{2}.
+$$
+
+Calcula los dos jacobianos $\dfrac{\partial x}{\partial\varphi}\dfrac{\partial y}{\partial\lambda} - \dfrac{\partial y}{\partial\varphi}\dfrac{\partial x}{\partial\lambda}$, los compara en un punto ($\varphi = 0{,}34$, $\lambda = 1{,}23$: los dos dan 0,94275) y simplifica el segundo a $\cos\varphi$.
+Que el jacobiano sea $\cos\varphi$, igual al elemento de área de la esfera de radio 1, es lo que dice que la proyección es equivalente.
+
+::: {.nota titulo="de la migración"}
+Con estas fórmulas, $x$ es la coordenada a lo largo del meridiano central y $y$ la del ecuador; el notebook duplica $x$.
+La proyección de Hammer duplica la otra, la del ecuador, y por eso la elipse es el doble de ancha que de alta.
+Para la equivalencia da lo mismo: duplicar cualquiera de las dos multiplica el área por 2, que compensa la mitad que sale de usar $\lambda/2$.
+Verificado con SymPy: los dos jacobianos dan $\cos\varphi$.
+:::
+
+## Para pensar
+
+- ¿Por qué alcanza con comparar los jacobianos punto a punto para asegurar que se conservan las áreas de cualquier región?
+- Si en vez de $\lambda/2$ y duplicar se usara $\lambda/3$ y triplicar, ¿la proyección seguiría siendo equivalente?
+  ¿Qué forma tendría el borde?
+- La azimutal equivalente no es conforme. ¿La proyección de Hammer deforma los ángulos más o menos que la azimutal, en el centro y en los bordes?
