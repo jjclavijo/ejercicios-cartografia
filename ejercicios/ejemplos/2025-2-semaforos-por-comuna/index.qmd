@@ -1,0 +1,63 @@
+---
+title: 'Semáforos de la Ciudad de Buenos Aires: contar datos de OpenStreetMap en una cuadrícula'
+author: Tomás Giordano
+tipo: Ejemplo
+cursadas:
+- 2025-2
+categories:
+- datos geográficos
+- OpenStreetMap
+- QGIS
+- cartografía temática
+- coropletas
+- agregación
+datos:
+- semaforos.gpkg (nodos highway=traffic_signals de OpenStreetMap)
+- Calles.gpkg, calles_y_semaforos.gpkg (calles de OpenStreetMap)
+- Comunas.gpkg (comunas de la Ciudad de Buenos Aires)
+- Cuadricula.gpkg (cuadrícula de 1 km con la cantidad de semáforos)
+fuentes:
+- ../clases/ejemplos/semaforos/
+resources:
+- archivos/*
+---
+
+::: {.nota titulo="de la migración"}
+El ejemplo lo armó Tomás Giordano, ayudante de la materia, en septiembre de 2025.
+El original es la carta en PDF, el proyecto de QGIS y dos capturas, sin texto: la descripción de esta página es de la migración.
+Las capturas se recortaron para sacar la barra del navegador.
+:::
+
+## La idea
+
+OpenStreetMap guarda cada semáforo como un punto (un *nodo*) con la etiqueta `highway=traffic_signals`.
+El ejemplo descarga esos puntos para la Ciudad de Buenos Aires, los cuenta en una cuadrícula regular de 1 km de lado y hace una carta temática con el resultado.
+
+## Cómo es un semáforo en OpenStreetMap
+
+En [openstreetmap.org](https://www.openstreetmap.org/), la herramienta «Consultar elementos» (el botón con la flecha y el signo de pregunta) muestra qué hay cerca del punto donde se hace clic.
+
+![Consultar elementos en una esquina: el primero de la lista es el semáforo. © colaboradores de OpenStreetMap.](figuras/osm-consultar-elementos.png){#fig-consultar width=95%}
+
+El semáforo es un nodo con una sola etiqueta, `highway=traffic_signals`, que forma parte de las dos calles que se cruzan.
+
+![El nodo del semáforo: sus etiquetas, las vías de las que forma parte, quién lo editó y cuándo. © colaboradores de OpenStreetMap.](figuras/osm-nodo-semaforo.png){#fig-nodo width=70%}
+
+## Cómo se armó
+
+1. Con el complemento QuickOSM de QGIS se bajaron los nodos con `highway=traffic_signals` y las calles de la Ciudad.
+2. Se armó una cuadrícula regular de 1 km de lado y se contó cuántos semáforos caen en cada celda.
+3. Todo se proyectó en el sistema oficial de la Ciudad, «POSGAR 2007 / CABA 2019» (EPSG:9498, una transversa de Mercator local).
+4. La carta muestra la cantidad por celda en cinco clases, con las calles y los límites de las comunas encima.
+
+El proyecto es [`Semaforos por comuna.qgz`](archivos/Semaforos%20por%20comuna.qgz); las capas no están en el repo (ver `datos`).
+
+![La carta terminada ([PDF](archivos/carta-semaforos.pdf)).](figuras/carta-semaforos.png){#fig-carta width=95%}
+
+## Para pensar
+
+- ¿Qué se está mapeando en realidad, los semáforos de la Ciudad o los semáforos que alguien cargó en OpenStreetMap?
+  ¿Cómo se podría saber si faltan?
+- Una celda de 1 km corta comunas y barrios: ¿cambiaría la lectura contar por comuna o con celdas de 500 m?
+- Con las clases elegidas, ¿qué celdas se distinguen bien y cuáles quedan todas iguales?
+- ¿Qué tiene que ver esto con el ejemplo de [¿cuánto pesa un mapa?](../2025-2-datos-cuanto-pesa/index.qmd): un dato discreto (puntos) convertido en uno continuo (grilla)?

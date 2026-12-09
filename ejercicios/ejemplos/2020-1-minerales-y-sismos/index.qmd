@@ -20,6 +20,7 @@ resources:
 
 ::: {.nota titulo="de la migración"}
 El original son dos imágenes y un proyecto de QGIS, sin texto: la descripción de esta página es de la migración.
+La carta de minerales es de una guía del IGN; la de sismos y estaciones GNSS es de la cátedra.
 :::
 
 ## Una carta de minerales
@@ -27,8 +28,10 @@ El original son dos imágenes y un proyecto de QGIS, sin texto: la descripción 
 La primera carta del ejemplo es una carta temática impresa de yacimientos minerales del oeste de Córdoba (la zona de Cruz del Eje, San Carlos y Salsacate), escaneada.
 Cada mineral tiene su símbolo puntual (oro en vetas, mica, wolframio, manganeso, berilo, cuarzo y una veintena más), sobre una base con límites políticos o censales, caminos, ferrocarril y localidades.
 
-::: {.pendiente titulo="fuente de la carta"}
-La carta es de otro autor y no se reproduce acá: falta la referencia (autor, publicación y año) para citarla.
+![Carta de minerales del oeste de Córdoba, de una guía del Instituto Geográfico Nacional.](figuras/carta-minerales.png){#fig-minerales width=80%}
+
+::: {.pendiente titulo="referencia de la carta"}
+La carta sale de una guía del IGN que se puede usar libremente; falta el título y el año de la guía para citarla completa.
 :::
 
 En [`Minerales.qgz`](archivos/Minerales.qgz) la carta escaneada está georreferenciada (`carta-minerales_modificado.tif`) y superpuesta a los límites departamentales del IGN, para ver cuánto coincide la base de la carta con una cartografía actual.

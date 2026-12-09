@@ -669,3 +669,12 @@
   temas: [cartografía temática, símbolos puntuales, georreferenciación, QGIS, proyecciones azimutales]
   adjuntos: ["../clases/ejemplos/tematica-minerales/Minerales.qgz"]
   datos: [carta-minerales_modificado.tif (carta escaneada georreferenciada), Límites_interdepartamentales_o_de_partidos.shp (IGN)]
+
+- slug: 2025-2-semaforos-por-comuna
+  tipo: Ejemplo
+  titulo: "Semáforos de la Ciudad de Buenos Aires: contar datos de OpenStreetMap en una cuadrícula"
+  cursadas: [2025-2]
+  temas: [datos geográficos, OpenStreetMap, QGIS, cartografía temática, coropletas, agregación]
+  nota: "Autor: Tomás Giordano (ayudante)."
+  adjuntos: ["../clases/ejemplos/semaforos/Semaforos por comuna.qgz"]
+  datos: [semaforos.gpkg, Calles.gpkg, calles_y_semaforos.gpkg, Comunas.gpkg, Cuadricula.gpkg]

@@ -3,9 +3,10 @@ title: "Ejemplos de clase"
 listing:
   contents: "ejercicios/ejemplos/*/index.qmd"
   type: table
-  fields: [title, cursadas, categories]
+  fields: [title, author, cursadas, categories]
   field-display-names:
     title: "Ejemplo"
+    author: "Autor"
     cursadas: "Cursadas"
     categories: "Temas"
   sort: "title"
