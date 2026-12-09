@@ -1,0 +1,63 @@
+---
+title: 'Primeros pasos con Python (Anaconda): cs2cs, ogr y GeoPandas desde un cuaderno'
+tipo: Tutorial
+cursadas:
+- 2020-1
+categories:
+- Python
+- PROJ
+- GDAL/OGR
+datos:
+- provincias del IGN (shapefile)
+fuentes:
+- tutoriales/anaconda/Tutor-Anaconda1/Primero.ipynb
+resources:
+- archivos/*
+---
+
+Un primer recorrido por un cuaderno de Jupyter en Anaconda, usado en la cursada 2020-1: ejecutar código de Python, llamar a las herramientas de PROJ y GDAL desde el cuaderno, y abrir una capa con GeoPandas.
+
+El cuaderno completo, con las salidas, es [`Primero.ipynb`](archivos/Primero.ipynb).
+
+## El cuaderno
+
+- Una celda de código se ejecuta con Mayúsculas + Enter: `print("hola mundo")`.
+- Con `#` se escriben comentarios; con `!` se ejecutan órdenes de la consola (en Windows, `cmd.exe`, no PowerShell), fuera de Python: `!dir`, `!cs2cs`.
+- Una celda Markdown no es código, pero permite dar formato: listas, títulos y fórmulas como $\frac{x}{y}=\sqrt{2}$.
+
+## PROJ y GDAL desde el cuaderno
+
+Convertir los puntos de [`Puntos.txt`](archivos/Puntos.txt) de latitud y longitud a Mercator:
+
+```
+!cs2cs +proj=longlat +datum=WGS84 +to +proj=merc < Puntos.txt
+```
+
+Ver la información de una capa y exportarla a DXF (`-nlt MULTILINESTRING` evita que los polígonos se representen como rellenos, como indica la [documentación del driver DXF](https://gdal.org/drivers/vector/dxf.html)):
+
+```
+!ogrinfo datos/provincia.shp
+!ogr2ogr -f DXF provincias.dxf datos/provincia.shp -nlt MULTILINESTRING
+!ogr2ogr --long-usage
+```
+
+## GeoPandas
+
+Instalamos GeoPandas y abrimos en Python la capa de provincias, para ver cómo funciona el cuaderno cuando se trabaja en Python:
+
+```python
+!conda install -y -c conda-forge geopandas matplotlib descartes
+import geopandas
+provs = geopandas.read_file('datos/provincia.shp')
+provs[provs.nam == "La Pampa"].plot()
+provs.plot()
+```
+
+`conda install` se puede correr directamente con `!`: la desventaja es que no se ve la salida hasta que termina; la ventaja es que queda registrado en el cuaderno lo que hicimos.
+
+## Ejercicio
+
+Una vez recorrido el tutorial y familiarizado con los ejemplos:
+
+1. Use `provs[provs.nam == "..."].to_file(...)` de GeoPandas para exportar una sola provincia a un archivo.
+   En el [manual de GeoPandas](https://geopandas.org/) se pueden ver otras formas de hacerlo.

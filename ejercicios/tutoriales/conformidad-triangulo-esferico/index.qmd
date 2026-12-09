@@ -1,0 +1,84 @@
+---
+title: Comprobar la conformidad con un triángulo esférico
+tipo: Tutorial
+cursadas: []
+categories:
+- conformidad
+- trigonometría esférica
+- Mercator
+- planillas
+- GeoGebra
+fuentes:
+- tutoriales/ortodromica-loxodromica/ODRM/tutor1.md
+- tutoriales/ortodromica-loxodromica/ODRM/tut.pdf
+- tutoriales/ortodromica-loxodromica/ODRM/tutorial Conformidad.pdf
+resources:
+- archivos/*
+---
+
+Cómo comprobar numéricamente si una proyección conserva los ángulos: se calculan puntos cercanos a los vértices de un triángulo esférico, sobre sus lados, y se comparan los ángulos en la esfera con los que se miden en la proyección.
+
+Se parte de un triángulo esférico con vértices $p_1$, $p_2$ y $p_3$.
+
+::: {layout-ncol=2}
+![Vértices.](figuras/Puntos.png)
+
+![Triángulo a analizar.](figuras/TrianguloA.png)
+:::
+
+Para cada lado se plantea el triángulo polar auxiliar (el que forma ese lado con el polo).
+
+![Triángulos polares de cada lado.](figuras/Auxiliares.png)
+
+Se comienza resolviendo este triángulo; con el teorema del coseno tenemos, por ejemplo, para el lado $\overline{13}$:
+
+$$
+\cos(\overline{13}) = \cos (90°-\varphi_1) \cos (90°-\varphi_3) + \sen (90°-\varphi_1) \sen (90°-\varphi_3) \cos (\Delta\lambda)
+$$
+
+y con el teorema del seno se obtiene $\xi$:
+
+$$
+\sen \xi = \frac{\sen ( \Delta\lambda)}{\sen (\overline{13})}\, \sen (90°-\varphi_3)
+$$
+
+Para cada lado se construyen triángulos auxiliares para hallar puntos cercanos a los vértices, de la siguiente manera:
+
+![Triángulos auxiliares.](figuras/PrimerLadoyAux.png){width=60%}
+
+Allí se opera nuevamente con el teorema del coseno (para los ángulos) para obtener $\kappa$; se obtendrá tanto para el vértice cercano a $p_1$ como para el cercano a $p_3$:
+
+$$
+\cos \kappa = - \cos (\Delta\lambda) \cos (\xi)+ \sen (\Delta\lambda) \sen (\xi) \cos (90°-\varphi_1)
+$$
+
+Finalmente se obtiene la colatitud del punto auxiliar con el teorema del seno:
+
+$$
+\sen (90°-\varphi_?) = \frac{ \sen (90°-\varphi_1) }{ \sen (\kappa) }\, \sen (\xi)
+$$
+
+La longitud fue fijada en la construcción del triángulo, y es $\lambda_? = \lambda_1 + \Delta\lambda$.
+
+Una vez construidos todos los triángulos se obtienen las coordenadas geográficas de los puntos auxiliares:
+
+![Puntos auxiliares hallados.](figuras/TodosAux.png){width=60%}
+
+Luego, utilizando una proyección conforme, se calculan las coordenadas planas de los puntos; por ejemplo, en la proyección de Mercator:
+
+$$
+y=R(\lambda - \lambda_0)
+\qquad
+x= R\ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]
+$$
+
+Finalmente se comprueba si en cada grupo de puntos se conservan los ángulos del triángulo esférico.
+Estos últimos pueden calcularse restando los ángulos $\xi$ calculados para los distintos triángulos auxiliares.
+
+::: {.resolucion}
+La planilla [`Resuelto.xlsx`](archivos/Resuelto.xlsx) tiene el ejercicio resuelto, y [`Ortodromas+conf.ggb`](archivos/Ortodromas+conf.ggb), la construcción en GeoGebra.
+:::
+
+::: {.correccion}
+El original dice que el lado se obtiene «utilizando el teorema del seno»; la fórmula es la del teorema del coseno.
+:::

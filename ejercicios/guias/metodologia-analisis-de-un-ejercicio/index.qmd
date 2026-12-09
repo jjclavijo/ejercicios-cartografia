@@ -1,0 +1,65 @@
+---
+title: 'Cómo encarar un ejercicio: un ejemplo de análisis'
+tipo: Guía
+cursadas: []
+categories:
+- metodología
+- loxodrómica
+- líneas estándar
+- proyecciones
+fuentes:
+- metodologia/Ejemplo.Ej1.pdf
+---
+
+Un ejemplo, escrito a mano por el docente, de cómo ordenar el análisis de un ejercicio antes de empezar a resolverlo: separar lo que el enunciado da, lo que pide, lo que ya se sabe que es equivalente y las intuiciones que pueden servir.
+
+El ejercicio es de un parcial de 2023: demostrar que en una proyección dada las loxodrómicas que pasan por un punto se representan como rectas y son líneas estándar.
+
+## El enunciado dice (lo que tengo)
+
+$$
+x = \frac{R(\varphi-\varphi_0)(\lambda-\lambda_0)}{\ln\tan\left(\frac{\pi}{4}-\frac{\varphi}{2}\right)-\ln\tan\left(\frac{\pi}{2}+\frac{\varphi_0}{2}\right)}
+\qquad
+y = R(\varphi-\varphi_0)
+$$
+
+- $\gamma: \{\varphi_\gamma;\lambda_\gamma\}$ es loxodrómica si
+  $$
+  \frac{\underline{t}\cdot\underline{\lambda}}{\|\underline{t}\|\,\|\underline{\lambda}\|} = \text{cte} \qquad (1)
+  $$
+  siendo $t$ un parámetro para $\varphi_\gamma(t)$, $\lambda_\gamma(t)$.
+- $\gamma^*$: las $\gamma$ que nos interesan tienen $\varphi_\gamma(t)=\varphi_0$, $\lambda_\gamma(t)=\lambda_0$ para algún $t$, que puede ser $t=0$ si queremos.
+
+## El enunciado pide (a dónde necesito llegar)
+
+- $\forall\, \gamma^*_i$, $\hat\gamma$ es recta: hay que demostrarlo.
+- $\dfrac{\|\hat{\underline{t}}\|}{\|\underline{t}\|} = 1$ ($\gamma$ es una línea estándar).
+
+## Equivalencias (cosas que sé)
+
+- $\hat\gamma(t)$ es recta si $\hat{\underline{t}}$ tiene siempre la misma dirección.
+- En cartesianas, la dirección es la relación entre las componentes: $\dfrac{\hat{\underline{t}}\cdot\underline{e}_x}{\hat{\underline{t}}\cdot\underline{e}_y}$.
+- $\|\underline{\lambda}\| = R\cos\varphi$; puedo calcular $\dfrac{\partial x}{\partial\varphi}$, $\dfrac{\partial x}{\partial\lambda}$, …
+- Si $\hat\gamma$ es recta, en cartesianas se puede expresar $\hat\gamma: \{t'a_x;\ t'a_y\}$, con $a_x$, $a_y$ constantes.
+
+## Intuiciones (cosas que veo, y cosas que pienso que pueden ayudar)
+
+- $y$ solo depende de $\varphi$: los paralelos son rectos.
+- La parte de $x$ que depende de $\varphi$ se achica al alejarse de $\varphi_0$: los meridianos son curvos.
+- Podría mostrar que $\hat\gamma$ [definido recto]{.dudoso} es $\gamma^*$.
+- Si $\hat{\underline{t}}' = a_x\,\underline{e}_x + a_y\,\underline{e}_y$, puedo hallar $\underline{t}'$ con la regla de la cadena.
+- Podría parametrizar $\gamma$ cumpliendo la condición (1), que se reduce a
+  $$
+  \frac{\dfrac{\partial\varphi_\gamma}{\partial t}}{\sqrt{\left(\dfrac{\partial\varphi_\gamma}{\partial t}\right)^2+\left(\dfrac{\partial\lambda_\gamma}{\partial t}\right)^2}\, R\cos\varphi} = \text{cte} .
+  $$
+
+![La hoja original.](figuras/hoja.jpg)
+
+::: {.nota titulo="de la migración"}
+Transcripto de la hoja escaneada; dos renglones tachados en el original no se transcribieron.
+El enunciado del parcial de 2023 no está en el material.
+:::
+
+::: {.correccion}
+En el denominador de $x$, el segundo término se lee $\ln\tan\left(\frac{\pi}{2}+\frac{\varphi_0}{2}\right)$; por simetría con el primero, probablemente sea $\frac{\pi}{4}$.
+:::

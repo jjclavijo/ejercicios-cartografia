@@ -1,0 +1,58 @@
+---
+title: Coordenadas de polígonos a texto plano con ogr2ogr
+tipo: Tutorial
+cursadas: []
+categories:
+- GDAL/OGR
+- SIG
+- formatos vectoriales
+fuentes:
+- tutoriales/list-features/tutor-lf.org
+- tutoriales/list-features/tutor-list-features.tex
+- tutoriales/Listar-Objetos/
+---
+
+Cómo extraer a texto plano las coordenadas de los polígonos de una capa, para trabajarlas después en una planilla.
+
+Partiremos de un archivo shapefile; en este caso, la capa de provincias del IGN.
+
+Recomendamos guardar el archivo en un lugar cuya [ruta](https://es.wikipedia.org/wiki/Ruta_(inform%C3%A1tica)) podamos recordar fácilmente.
+Si no la recordamos, desde el explorador de archivos, con el botón derecho sobre el archivo, se puede abrir la ventana de propiedades y ver la ruta, como se muestra en la figura.
+
+![Cómo hallar la ruta de un archivo.](figuras/listfeat1.png){width=80%}
+
+Para hacer la conversión debemos abrir la consola de OSGeo4W desde el menú de inicio (*Inicio → Buscar → osgeo* es la forma más rápida de hallarla).
+
+Luego debemos ubicarnos en el directorio en que se encuentra el archivo: primero cambiamos a la unidad en la que se encuentra (la primera letra de la ruta) escribiendo, por ejemplo, `C:` o `E:`, y después con el comando `cd` accedemos a la carpeta.
+
+![Cómo acceder a una carpeta en la consola.](figuras/listfeat2.png){width=80%}
+
+Finalmente, para convertir el archivo usamos el siguiente comando:
+
+```
+ogr2ogr -f gmt provincias.gmt -simplify 0.001 provincias.shp
+```
+
+donde `provincias.gmt` es el nombre del archivo de salida, y `-simplify 0.001` elimina puntos intermedios de los polígonos hasta alcanzar una distancia mínima de 0,001 grados entre puntos consecutivos (recordemos que la capa está expresada en latitud y longitud).
+
+El archivo resultante tiene la siguiente forma:
+
+```
+# @VGMT1.0 @GPOLYGON
+# @R-74/-25/-90.000000029/-21.781134794
+# @Je4326
+# @Jp"+proj=longlat +datum=WGS84 +no_defs "
+# @Jw"GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\", ... ]]"
+# @NFNA|GNA|NAM|SAG|IN1
+# @Tstring|string|string|string|string
+# FEATURE_DATA
+>
+# @D"Ciudad Autónoma de Buenos Aires"|"Ciudad Autónoma"|"Ciudad Autónoma de Buenos Aires"|IGN|02
+# @P
+-58.3418873969999 -34.6310967169999 0
+-58.349674379 -34.634169093 0
+-58.357050708 -34.639403907 0
+...
+```
+
+Allí podemos ubicar fácilmente la información que queremos y pasarla a una planilla: cada polígono empieza con una línea `>`, seguida de sus atributos (`# @D`) y de las coordenadas, una por línea (longitud, latitud, altura).

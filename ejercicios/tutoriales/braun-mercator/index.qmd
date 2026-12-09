@@ -1,0 +1,110 @@
+---
+title: Proyección de Braun con centro variable y comparación con Mercator
+tipo: Tutorial
+cursadas:
+- 2019-1
+categories:
+- Braun
+- Mercator
+- proyecciones geométricas
+- proyecciones cilíndricas
+- planillas
+fuentes:
+- tutoriales/Braun/Tutorial-Clase2.pdf
+resources:
+- archivos/*
+---
+
+## Proyección de Braun
+
+La proyección de Braun es la proyección estereográfica cilíndrica normal: se proyecta sobre un cilindro tangente a la esfera, usando como centro de proyección el punto de la línea de tangencia diametralmente opuesto al meridiano del punto a representar.
+
+> Una recta que pasa por el centro de una circunferencia la interseca en dos puntos, que están a una distancia de dos veces el radio: esos puntos son diametralmente opuestos.
+
+Partiendo de esta definición podemos hallar el punto de proyección $O_p$ que corresponde a un punto $P$:
+
+$$
+P = \left(\cos\varphi_P\cos\lambda_P,\ \cos\varphi_P\sen\lambda_P,\ \sen\varphi_P\right)
+\qquad
+E = (\cos\lambda,\ \sen\lambda,\ 0),\quad \lambda \in [0, 2\pi]
+$$
+
+![Figura 1: el ecuador $E$ visto desde arriba; $O_p$ está a 180° de longitud del punto $P$.](figuras/fig1.png){width=45%}
+
+Como se ve en la figura 1, la proyección $P'$ tiene coordenada $\lambda_P$, que define la coordenada cilíndrica $\omega$:
+
+$$
+\omega = \lambda, \qquad \lambda \in [-\pi, \pi]
+$$
+
+En la figura 1 también se ve que el eje $Z$ y los puntos $O_p$, $P$ y $P'$ están contenidos en el plano meridiano de coordenada $\lambda_P$.
+La figura 2 muestra un corte por ese plano.
+
+![Figura 2: corte por el plano meridiano.](figuras/fig2.png){width=60%}
+
+En base a este corte, y considerando el radio de la esfera igual a 1, se define la segunda coordenada cilíndrica, $h$, que se calcula a partir de dos triángulos semejantes:
+
+$$
+\frac{h}{2} = \frac{\sen\varphi}{1+\cos\varphi}
+\quad\Rightarrow\quad
+h = \frac{2\sen\varphi}{1+\cos\varphi}
+$$
+
+Para obtener una representación plana se desarrolla el cilindro a partir de una generatriz: la coordenada $x$ es la altura respecto del ecuador, y la $y$, la distancia a la generatriz de referencia medida sobre el cilindro:
+
+$$
+x = \frac{2\sen\varphi}{1+\cos\varphi}
+\qquad
+y = \lambda
+$$
+
+**Actividad:** representar las líneas de costa y la grilla de paralelos y meridianos en la proyección de Braun ([`Tierra Mercator-Braun.xlsx`](archivos/Tierra%20Mercator-Braun.xlsx)).
+
+## Comparación de proyecciones: Braun y Mercator
+
+La proyección de Mercator no es geométrica, pero es muy usada porque representa la Tierra sin alterar las formas (es conforme), con una grilla rectangular y con las líneas de rumbo como rectas:
+
+$$
+x = \ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]
+\qquad
+y = \lambda
+$$
+
+### Propuesta
+
+Proponemos modificar la proyección de Braun buscando un resultado parecido a Mercator.
+Para eso variamos la posición del punto de proyección, ubicándolo en un punto intermedio entre el ecuador y el centro de la Tierra.
+
+Al ser una proyección cilíndrica normal, la $y$ del plano se mantiene para cualquier punto que elijamos con estas restricciones: los paralelos siguen siendo rectos y todos de longitud $2\pi$ en el plano, $y = \lambda$.
+
+En la figura 3 se plantea el mismo corte que en la figura 2, con $O_p$ desplazado una distancia $1-e$ hacia el centro de la Tierra (es decir, a una distancia $e$ del centro), y se plantean triángulos análogos a los del caso anterior.
+
+![Figura 3: el punto de proyección a una distancia $e$ del centro.](figuras/fig3.png){width=60%}
+
+Entonces:
+
+$$
+\frac{h}{e+1} = \frac{\sen\varphi}{e+\cos\varphi}
+\quad\Rightarrow\quad
+h = (e+1)\,\frac{\sen\varphi}{e+\cos\varphi}
+$$
+
+## Comparaciones
+
+Como ambas proyecciones son cilíndricas tangentes en el ecuador, la única diferencia entre ellas es la distancia entre los paralelos.
+Cada valor de $e$ genera una proyección distinta; buscaremos con qué valor de $e$ se obtiene una proyección parecida a Mercator.
+
+Las planillas:
+
+- [`Tierra Mercator-Braun.xlsx`](archivos/Tierra%20Mercator-Braun.xlsx) permite ver cómo resultan las proyecciones y cómo varían para distintos valores de $e$.
+- [`Tutorial centro Variable1.xlsx`](archivos/Tutorial%20centro%20Variable1.xlsx), hoja «Comparación gráfica»: muestra que no importa en qué meridiano se calculen las proyecciones, la diferencia entre Mercator y Braun solo está en los valores de $h$ y $x$, ya que $\omega$ e $y$ son iguales e independientes del meridiano.
+  Modificando $e$ y mirando el gráfico se busca para qué valor las funciones son parecidas.
+- La misma planilla, hoja «Comparación numérica»: genera 20 proyecciones para distintos valores de $e$, entre dos límites que se pueden elegir.
+  Con los límites 0,05 y 1 se ve el comportamiento de la proyección en casi todo su dominio ($e=0$ daría una proyección de dimensiones infinitas).
+  Se buscan dos mínimos: el valor de $e$ que da el menor desvío máximo a lo largo de la proyección, y el que minimiza la suma de los cuadrados de los desvíos.
+  Los límites pueden ajustarse para encontrar el mínimo con más precisión.
+- [`Tutorial_interactivo_Braun.xlsx`](archivos/Tutorial_interactivo_Braun.xlsx) reúne todo en una sola planilla, con el desarrollo explicado paso a paso en la primera hoja.
+
+::: {.nota titulo="ver también"}
+El [TP de Braun de 2018-1](../../tps/2018-1-braun/index.qmd) y el ejercicio 7 del [recuperatorio de 2022-1](../../examenes/2022-1-recuperatorio/index.qmd), que parten de este tutorial.
+:::

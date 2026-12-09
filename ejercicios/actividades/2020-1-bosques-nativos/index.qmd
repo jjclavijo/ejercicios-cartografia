@@ -1,0 +1,68 @@
+---
+title: 'Bosques nativos: celdas que conservan el área'
+tipo: Actividad
+cursadas:
+- 2020-1
+categories:
+- equivalencia
+- área
+- integrales de superficie
+- planillas
+- CAD
+datos:
+- Datos_Crudos.gpkg (bosques intactos
+- Intact Forest Landscapes)
+fuentes:
+- actividades-campus-2020/Act_1/2020.1-BosquesNativos/Bosques.md
+- actividades-campus-2020/Act_1/2020.1-BosquesNativos/ejercicio-0.org
+- actividades-campus-2020/Act_1/2020.1-BosquesNativos/pixeles.org
+resources:
+- archivos/*
+---
+
+Hay un [video de ayuda para este ejercicio](https://youtu.be/u24DcGc1LRs).
+
+## Ejercicio teórico
+
+Se representa sobre el plano un sector de la Tierra encerrado entre los paralelos $\varphi_0=a$ y $\varphi_1=a+2^\circ$, y entre los meridianos $\lambda_0=0^\circ$ y $\lambda_1=2^\circ$, con la transformación
+
+$$
+x=k\varphi \qquad y=\lambda .
+$$
+
+Calcule $k=f(a)$ de manera que el área del sector en la representación sea la misma que la que el sector ocupa sobre la superficie terrestre.
+
+Para resolverlo, plantee el ejercicio con el formalismo matemático correspondiente: revise las [integrales de superficie](https://es.wikipedia.org/wiki/Integral_de_superficie) y relacione las magnitudes que aparecen en ellas con lo visto en el material teórico.
+
+## Ejercicio práctico
+
+Se trabaja sobre la planilla [`Ejercicio.xlsx`](archivos/Ejercicio.xlsx), resolviendo de tres formas distintas el problema de representar conservando las áreas.
+
+Los datos son de superficie de bosque nativo a escala global ([Intact Forest Landscapes](https://intactforests.org/)), en una grilla de $4^\circ\times 4^\circ$ en el plano $\varphi,\lambda$: para cada celda con algo de tierra firme, el porcentaje de su superficie que es bosque nativo.
+
+Hay que calcular distintas formas de transformar y ubicar estas celdas para que sean rectángulos que conserven el área que cada celda ocupa sobre la superficie terrestre.
+En abstracto, se aplica a cada celda una escala de alguna de estas formas:
+
+1. Una escala en el eje $X$ (norte): se generan rectángulos achatados, que luego se apilan aprovechando que cada fila de rectángulos recibe la misma escala.
+   (Pregunta extra: ¿por qué sucede esto?)
+2. Una escala en el eje $Y$ (este): se generan rectángulos alargados, que luego se reubican uno al lado del otro; cada fila tendrá un ancho nuevo, distinto del original.
+   (Pregunta extra: ¿por qué sucede esto?)
+3. Una combinación de los métodos anteriores, que genera celdas cuadradas, reubicadas con los mismos criterios.
+
+Como último ejercicio, se propone pasar el resultado del método 3 a CAD, generando una grilla global de $4^\circ\times 4^\circ$, sin representar la información: solo la grilla.
+
+La planilla guía cada paso: el cálculo del área de cada celda sobre la esfera y de la escala necesaria, las nuevas coordenadas en cada caso y los gráficos de burbujas (conviene ajustar el tamaño del gráfico para que los dos ejes tengan la misma escala).
+Para ver el tipo de controversias que puede generar la representación de áreas en un mapa, busque «proyección equivalente» y «controversia Peters–Mercator».
+
+## Contenido del informe
+
+El informe debe contener como mínimo:
+
+1. la descripción y las fórmulas de cálculo de los vértices de cada celda en los tres casos planteados;
+2. las gráficas resultantes, cuidando de mantener la relación de aspecto entre ambos ejes;
+3. un comentario a modo de conclusión.
+
+::: {.resolucion}
+[`Ejercicio_resuelto.xlsx`](archivos/Ejercicio_resuelto.xlsx) es la planilla resuelta.
+El proyecto de QGIS [`proyecto.qgz`](archivos/proyecto.qgz) muestra cómo se armaron las celdas a partir de los datos crudos (ver «Datos»).
+:::

@@ -13,4 +13,4 @@
 - Material de terceros (cartas, mapas, textos de otros autores): se cita y se enlaza; no se copia.
 - Nunca datos de alumnos: ni nombres, ni padrones, ni notas, ni entregas. Ojo con los nombres de archivo (p. ej. enunciados personalizados con apellido).
 - La migración se arma con `herramientas/migrar.py` y `herramientas/migracion.yml`; una vez revisado a mano, un `index.qmd` no se vuelve a generar.
-- Antes de un PR: `quarto render`, `quarto render --profile a5` y `quarto render --profile enunciado,a5` sin errores.
+- Antes de un PR: `python3 herramientas/limpiar_metadatos.py` (autores en los metadatos de los adjuntos de Office), y `quarto render`, `quarto render --profile a5` y `quarto render --profile enunciado,a5` sin errores.

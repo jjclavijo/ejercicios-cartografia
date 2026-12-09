@@ -1,0 +1,181 @@
+---
+title: La geometría de un datum en GeoGebra
+tipo: Tutorial
+cursadas: []
+categories:
+- datum
+- elipsoide
+- latitud
+- GeoGebra
+fuentes:
+- tutoriales/DATUM-geogebra/TutorDatumGG.org
+resources:
+- archivos/*
+---
+
+Para este trabajo utilizaremos [GeoGebra](https://www.geogebra.org/), que sirve para hacer construcciones geométricas a partir de órdenes intuitivas.
+
+Los comandos para realizar construcciones se ingresan por el campo de «Entrada».
+Comience por hacer alguna prueba: por ejemplo, ingrese `Punto({0,0,0})` o pruebe los comandos `Recta`, `Vector`, `Ángulo`, etc., para familiarizarse con la interfaz.
+
+Para realizar este tutorial utilizaremos la vista 3D (en el menú *Vista*).
+
+Construiremos un datum de referencia y uno auxiliar, y veremos qué es lo que cambia al representar un punto en uno u otro datum.
+
+Nuestro sistema absoluto es el cartesiano canónico, con origen en $\{0,0,0\}$ y una terna de ejes $X, Y, Z$.
+
+Las órdenes que deben ejecutarse en GeoGebra se representan en un cuadro con fuente monoespaciada:
+
+```
+Como este ejemplo.
+```
+
+## Construcción geométrica
+
+Inicialmente definimos nuestra Tierra «de referencia», centrada en el origen y representada como un elipsoide exageradamente achatado.
+Hallaremos sobre ella la latitud y la longitud de un punto que esté en su superficie.
+
+```
+Tierra: 0.5 x^2+ 0.5 y^2 + z^2 = 1
+```
+
+Ponemos un punto que nos servirá de referencia.
+Nótese que se puede mover el punto como queramos con el mouse.
+
+```
+A: PuntoEn(Tierra)
+```
+
+Creamos el plano del meridiano del lugar: el plano que pasa por el punto y contiene al eje $Z$.
+
+```
+Meridiano: Plano(A, EjeZ)
+```
+
+Construimos la curva que representa al meridiano sobre la superficie, intersecando el plano y la Tierra.
+
+```
+CurvaMeridiano: IntersecaRecorridos(Tierra, Meridiano)
+```
+
+Para hallar la latitud debemos hallar la perpendicular al elipsoide.
+La construimos en dos pasos: primero hallamos la tangente sobre el plano meridiano y después la perpendicular.
+
+```
+Tan0: Tangente(A,CurvaMeridiano)
+Per0: Perpendicular(A, Tan0, Meridiano)
+```
+
+Finalmente, hallamos la latitud y la longitud.
+Necesitamos el origen:
+
+```
+O: Punto({0,0,0})
+```
+
+Es importante remarcar que la latitud se mide con respecto al plano del ecuador (`Plano(EjeX,EjeY)`), y la longitud se mide sobre la proyección del punto en el plano del ecuador (representada como `(x(A), y(A), 0)` en este caso, por coincidir dicho plano con el plano $XY$).
+
+```
+Lat: Ángulo(Per0,Plano(EjeX,EjeY)) * sgn(z(A))
+Lon: Ángulo(Vector(O, (x(A), y(A), 0)), VectorUnitario(EjeX)) * sgn(y(A))
+```
+
+Es indispensable agregar los signos, porque los ángulos entre vectores siempre se miden como «el menor de los dos posibles».
+
+## Un segundo datum
+
+Pasaremos a construir ahora un nuevo datum, que podríamos interpretar como un sistema local materializado de alguna manera.
+
+Definimos la terna de referencia: el origen está desplazado, pero no hay rotación.
+
+```
+O1: Punto({0.2, 0.2, 0.2})
+X1: Recta(O1, EjeX)
+Y1: Recta(O1, EjeY)
+Z1: Recta(O1, EjeZ)
+```
+
+Definimos nuestro nuevo elipsoide de referencia, con medidas distintas.
+
+```
+Datum1: 0.6(x - x(O1))^2 + 0.6(y - y(O1))^2 + (z - z(O1))^2 = 1
+```
+
+Ahora creamos las mismas construcciones auxiliares que en el caso anterior.
+
+```
+Ecuador1: Plano(X1, Y1)
+Meridiano1: Plano(A, Z1)
+CurvaMeridiano1: IntersecaRecorridos(Meridiano1, Datum1)
+```
+
+Para tomar la latitud y la longitud primero debemos hallar el punto que corresponde a `A` sobre `Datum1`, que es su proyección perpendicular; lo hallamos con la función `PuntoMásCercano`.
+
+```
+A1: PuntoMásCercano(CurvaMeridiano1, A)
+```
+
+Ahora sí hallamos la tangente y la perpendicular, igual que en el caso anterior.
+
+```
+T1: Tangente(A1, CurvaMeridiano1)
+P1: Perpendicular(A, T1, Meridiano1)
+```
+
+Auxiliarmente necesitamos la proyección sobre el eje `Z1`, para:
+
+1. saber el signo de la latitud;
+2. proyectar el vector `A` al plano `X1`, `Y1` para poder hallar la longitud.
+
+Esto se logra con el producto interno.
+
+```
+PrAZ1: Vector(O1, A) * VectorUnitario(Z1)
+Lat1: Ángulo(P1,Ecuador1) * sgn(PrAZ1)
+```
+
+La proyección sobre el plano `X1`, `Y1` es `A - Z1(unitario) * PrAZ1`:
+
+```
+PrAX1Y1: Vector(O1,A) - (VectorUnitario(Z1) * PrAZ1)
+```
+
+Y para tener el signo de la longitud necesitamos la proyección de este sobre el eje `Y1`:
+
+```
+PrAY1: PrAX1Y1 * VectorUnitario(Y1)
+```
+
+Finalmente, hallamos la longitud.
+
+```
+Lon1: Ángulo( PrAX1Y1, VectorUnitario(X1)) * sgn(y(A-O1))
+```
+
+## Agregar la vista 2D para visualizar el resultado cartográfico
+
+Hasta aquí construimos nuestra geometría tridimensional; podemos hacer las pruebas que queramos modificando el punto `O1`, moviendo `A` y cambiándole los parámetros al elipsoide de `Datum1`.
+
+Lo que nos afecta principalmente es el efecto que esto tiene al trasladarnos a las dos dimensiones de un mapa.
+Nos queda para esto adoptar un sistema de representación en $\mathbb{R}^2$.
+
+Lo más gráfico y sencillo, para no agregar cuentas que oscurezcan el desarrollo, es utilizar $x$ = longitud e $y$ = latitud como sistema de representación, y observar el efecto sobre el plano.
+
+```
+Aplano: Punto({Lon,Lat})
+A1plano: Punto({Lon1,Lat1})
+```
+
+Si mantenemos ahora prendida la vista 2D junto con la 3D, podremos ver cómo varían las coordenadas en ambos datums en la vista 2D al mover el punto sobre la vista 3D.
+Lo más importante para notar es que la relación entre ellos no se mantiene igual a lo largo de todo el espacio.
+
+Consejo: en la interfaz de GeoGebra puede ir apagando todos los objetos que le resulten molestos en la vista; algunas líneas y planos son auxiliares, y es mejor apagarlos una vez que se entendió su función.
+
+## Ejercicio extra
+
+Experimente cómo puede generar un datum rotado utilizando la función `Rota(<Objeto>, <Ángulo>)` a la hora de crear la terna de ejes `X1`, `Y1`, `Z1`.
+Compruebe los efectos de esto sobre la construcción.
+
+::: {.resolucion}
+La construcción completa está en [`datum.ggb`](archivos/datum.ggb).
+:::

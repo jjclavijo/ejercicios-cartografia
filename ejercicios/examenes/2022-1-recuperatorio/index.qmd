@@ -72,5 +72,5 @@ a. Explicar por qué al variar el límite de la proyección varía el valor de �
 b. Si se pide hallar el valor de «$c$» que maximice el rango «representable» de la proyección sin que la diferencia de deformaciones supere el 2 %, ¿hay solución?
 
 ::: {.nota titulo="de la migración"}
-El tutorial de comparación Mercator–Braun es el de [tutoriales](../../../tutoriales.qmd); el ejercicio 53 es de la guía 2017–2019.
+El tutorial de comparación Mercator–Braun es [este](../../tutoriales/braun-mercator/index.qmd); el ejercicio 53 es de la guía 2017–2019.
 :::
