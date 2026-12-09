@@ -1,0 +1,106 @@
+---
+title: 'Conversiones con cs2cs: de Gauss-Krüger a un sistema local'
+tipo: Tutorial
+cursadas: [2020-1]
+categories:
+- PROJ
+- Gauss-Krüger
+- sistemas de referencia
+- proyecciones locales
+fuentes:
+- tutoriales/Tutorial_Proj_Conversiones/enunciado.html
+resources:
+- archivos/*
+---
+
+## Motivación
+
+En este tutorial proponemos trabajar con la herramienta `cs2cs` para hacer conversiones de sistema de representación sobre datos geográficos sencillos.
+Usaremos como entrada datos en formato CSV que, asumiendo que están expresados en el sistema oficial argentino, convertiremos a un sistema de representación local.
+
+Esta operación se hace normalmente para poder medir con precisión sobre la carta cuando se trabaja con datos geodésicos precisos, por ejemplo en una mensura.
+
+## Consigna
+
+Suponga que le proveen datos de un GPS geodésico con RTK, descargados del equipo en el sistema oficial de coordenadas, faja 5: [`Vertices.csv`](archivos/Vertices.csv) (vértices de un relevamiento).
+
+Evalúe qué proyección conviene utilizar y convierta las coordenadas a una proyección con menor distorsión.
+
+### Sobre la consola de OSGeo4W
+
+Una vez dentro de la consola (está en el menú de inicio si se instaló QGIS), hay que tener en cuenta que:
+
+- para copiar y pegar se usa el clic derecho;
+- los comandos distinguen entre mayúsculas y minúsculas;
+- conviene preparar antes la sintaxis de PROJ y los datos a convertir;
+- las coordenadas se ingresan separadas con espacio, no con coma, y en orden: primero este, después norte.
+
+### Expresión de un SRC en PROJ
+
+El lenguaje de PROJ permite usar las proyecciones predefinidas y editar sus parámetros básicos, lo que permite definir infinitas proyecciones.
+En la [introducción a PROJ](../proj-introduccion/index.qmd) y en la [documentación de PROJ](https://proj.org/operations/projections/index.html) está el listado de proyecciones y su nomenclatura.
+
+Los parámetros más comunes son:
+
+`+lat_0`
+:   latitud del origen
+
+`+lon_0`
+:   meridiano central
+
+`+no_defs`
+:   no tomar parámetros por defecto
+
+`+units`
+:   unidades de medida
+
+`+x_0`
+:   falso este
+
+`+y_0`
+:   falso norte
+
+Cada proyección puede llevar distintos parámetros; por ejemplo, las cónicas secantes llevan dos paralelos de secancia, `+lat_1` y `+lat_2`, en lugar de un único paralelo de tangencia `+lat_0`.
+
+**Marco de referencia y elipsoide.**
+Se pueden usar datos de distintos marcos de referencia tomando WGS84 como sistema base.
+Cada sistema de referencia se expresa con los siete parámetros que lo transforman a WGS84.
+El elipsoide de referencia se incluye también como parámetro, teniendo en cuenta que para la transformación de marco los datos se convierten a $X,Y,Z$ cartesianas.
+
+Una vez definidos la proyección, el elipsoide y el marco de referencia, podemos expresar el SRC en el lenguaje de PROJ.
+Si no se indica algún dato, el programa intentará resolverlo asumiéndolo como cero.
+
+Ejemplos tomados de QGIS:
+
+WGS84, latitud y longitud
+:   `+proj=longlat +datum=WGS84 +no_defs`
+
+Cónica equidistante, secante en Europa
+:   `+proj=eqdc +lat_0=30 +lon_0=10 +lat_1=43 +lat_2=62 +x_0=0 +y_0=0 +ellps=intl +units=m +no_defs`
+
+Gauss-Krüger Argentina, faja 5, marco de referencia CI 69
+:   `+proj=tmerc +lat_0=-90 +lon_0=-60 +k=1 +x_0=5500000 +y_0=0 +ellps=intl +towgs84=-148,136,90,0,0,0,0 +units=m +no_defs`
+
+POSGAR 94, faja oficial 5, marco de referencia WGS84
+:   `+proj=tmerc +lat_0=-90 +lon_0=-60 +k=1 +x_0=5500000 +y_0=0 +ellps=WGS84 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs`
+
+POSGAR 07, faja oficial 5, marco de referencia ITRF (no está en QGIS)
+:   `+proj=tmerc +lat_0=-90 +lon_0=-60 +k=1 +x_0=5500000 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs`
+
+POSGAR 07 → 94, faja oficial 5, marco de referencia ITRF (listado en QGIS como POSGAR 07)
+:   `+proj=tmerc +lat_0=-90 +lon_0=-60 +k=1 +x_0=5500000 +y_0=0 +ellps=GRS80 +towgs84=-0.41,0.46,-0.35,0,0,0,0 +units=m +no_defs`
+
+Esta última es una conversión construida por EPSG para obtener coordenadas geográficas POSGAR 94 a partir de datos en POSGAR 07.
+ITRF y WGS84, si bien son de construcción diferente, son compatibles entre sí.
+Si se cuenta con datos en ambos marcos (POSGAR 94 y POSGAR 07), lo correcto sería armar una proyección POSGAR 94 → 07 invirtiendo los signos de los desplazamientos en `+towgs84`.
+
+## Conversión de datos con cs2cs
+
+1. Abrir la consola *OSGeo4W Shell* desde el menú de inicio.
+2. Escribir el comando: `cs2cs -w5 +proj=...` (entrada) `+to +proj=...` (salida).
+3. Ingresar las coordenadas en el sistema de entrada.
+4. Copiar las coordenadas de salida y pegarlas en algún archivo externo.
+
+![Buscar «OSGeo4W Shell» en el menú de inicio.](figuras/consola-1.png){width=70%}
+
+![Un ejemplo de cs2cs en la consola.](figuras/consola-2.png)

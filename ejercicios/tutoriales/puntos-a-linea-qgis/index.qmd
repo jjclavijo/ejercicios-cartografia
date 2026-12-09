@@ -1,0 +1,68 @@
+---
+title: De una planilla de puntos a líneas en QGIS
+tipo: Tutorial
+cursadas:
+- 2019-1
+categories:
+- QGIS
+- planillas
+- grillas
+fuentes:
+- tutoriales/Planilla->Lineas[Qgis]/TUTOR - Puntos a Linea.pdf
+resources:
+- archivos/*
+---
+
+En el TP 1 de esa cursada, los puntos de las líneas de costa y de la grilla de paralelos y meridianos se proyectaban en una planilla, con lo que se obtenía un listado de puntos con sus coordenadas planas.
+Esa sucesión de puntos hay que convertirla en líneas.
+Este tutorial muestra cómo hacerlo con [QGIS](https://qgis.org) (las capturas son de la versión 3.2).
+
+## Generar el archivo de puntos
+
+Se arma una planilla con cuatro columnas:
+
+- las coordenadas de los puntos ($x$ e $y$);
+- el orden en que se unen los puntos que componen cada línea;
+- la línea, para que el programa distinga las líneas que se quieren generar.
+
+| X   | Y    | Orden | Línea |
+|----:|-----:|------:|------:|
+| −90 | −180 | 1 | 1 |
+| −89 | −180 | 2 | 1 |
+| −88 | −180 | 3 | 1 |
+| −87 | −180 | 4 | 1 |
+| −90 | −160 | 1 | 2 |
+| −89 | −160 | 2 | 2 |
+| −88 | −160 | 3 | 2 |
+| −87 | −160 | 4 | 2 |
+| −86 | −160 | 5 | 2 |
+
+La planilla [`PlanillaTutor-Puntos a linea.xlsx`](archivos/PlanillaTutor-Puntos%20a%20linea.xlsx) explica paso a paso cómo armarla (por ejemplo, con `=SI(B3=0;C2+1;C2)` para numerar las líneas) y guardarla como CSV.
+
+## Cargar los datos en QGIS
+
+*Capa → Añadir capa → Añadir capa de texto delimitado*:
+
+- tildar «El primer registro tiene los nombres de campo», si corresponde;
+- indicar a qué columnas corresponden los campos $x$ e $y$;
+- añadir la capa de puntos.
+
+![](figuras/paso0.png){width=80%}
+
+![](figuras/paso1.png)
+
+## Procesamiento
+
+En la [caja de herramientas](../caja-de-herramientas-qgis/index.qmd) se busca *Puntos a ruta*, la herramienta que genera líneas a partir de puntos.
+Se le indican la capa de puntos, la columna del orden y la columna que identifica la línea, y se ejecuta: se crea la nueva capa.
+
+![](figuras/paso2.png){width=80%}
+
+## Exportar la capa
+
+Para terminar, se exporta la capa en algún formato conveniente: clic derecho sobre la capa «Ruta» → *Exportar → Guardar objetos como*.
+
+- Elegir el formato del archivo; por ejemplo, DXF, para que sea compatible con AutoCAD.
+- Elegir el nombre y la ubicación del archivo (con el botón «…» a la derecha de «Nombre de archivo»).
+
+![](figuras/paso3.png){width=80%}

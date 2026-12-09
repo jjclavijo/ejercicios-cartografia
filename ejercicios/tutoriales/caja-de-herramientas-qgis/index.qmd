@@ -1,0 +1,36 @@
+---
+title: La caja de herramientas de procesos de QGIS
+tipo: Tutorial
+cursadas: []
+categories:
+- QGIS
+fuentes:
+- tutoriales/Caja de Herramientas/Caja_herramientas.pdf
+---
+
+La caja de herramientas de procesos de QGIS reúne versiones de casi todas las herramientas del programa, y otras de GDAL, GRASS y otros proveedores.
+Las capturas son de QGIS 2.14; en las versiones 3 la caja ya viene activada y está en el menú *Procesos*.
+
+1. Abrir *Complementos → Administrar e instalar complementos*.
+
+   ![](figuras/complementos.png)
+
+2. Buscar «Processing» y activarlo: se habilitará el menú *Procesos*.
+
+   ![](figuras/processing.png){width=80%}
+
+3. Con el menú habilitado, ir a *Procesos → Caja de herramientas*.
+
+   ![](figuras/procesos.png)
+
+4. En la caja de herramientas encontramos versiones ligeramente diferentes de la mayoría de las herramientas del programa:
+    - se puede buscar por función, en el cuadro superior;
+    - las herramientas permiten abrir la salida como capa temporal, sin generar archivos adicionales.
+
+   Por ejemplo, para generar capas reproyectadas, en lugar de *Guardar como* podemos usar la herramienta *Reproyectar capa*, que genera capas temporales en lugar de archivos nuevos.
+
+   ![](figuras/caja.png){width=50%}
+
+::: {.nota titulo="de la migración"}
+Las capturas del original mostraban la lista de proyectos recientes del docente; se recortaron.
+:::

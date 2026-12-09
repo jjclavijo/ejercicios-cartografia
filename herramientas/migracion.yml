@@ -483,3 +483,141 @@
   cursadas: [2017-2]
   temas: [Mercator, variable compleja, conformidad, proyecciones cilíndricas, equidistancia]
   fuente: guias/2017-2019/parcial-rec2.md
+
+# ------------------------------------------------------------------ tutoriales
+- slug: datum-en-geogebra
+  tipo: Tutorial
+  titulo: "La geometría de un datum en GeoGebra"
+  cursadas: []
+  temas: [datum, elipsoide, latitud, GeoGebra]
+  fuente: tutoriales/DATUM-geogebra/TutorDatumGG.org
+  adjuntos: [tutoriales/DATUM-geogebra/datum.ggb]
+
+- slug: coordenadas-de-poligonos-a-texto
+  tipo: Tutorial
+  titulo: "Coordenadas de polígonos a texto plano con ogr2ogr"
+  cursadas: []
+  temas: [GDAL/OGR, SIG, formatos vectoriales]
+  fuente: tutoriales/list-features/tutor-lf.org
+  otras_fuentes: [tutoriales/list-features/tutor-list-features.tex, tutoriales/Listar-Objetos/]
+
+- slug: simplificar-con-topologia
+  tipo: Tutorial
+  titulo: "Simplificar polígonos vecinos sin romper la topología (TopoJSON)"
+  cursadas: []
+  temas: [topología, generalización, SIG, GDAL/OGR]
+  fuente: tutoriales/SimplificarTopologia/README.md
+  adjuntos: [tutoriales/SimplificarTopologia/simplificar-con-topo.sh]
+  datos: [provincias del IGN (shapefile) y sus versiones GeoJSON y TopoJSON]
+
+- slug: grillas-reproyeccion-areas
+  tipo: Tutorial
+  titulo: "Grillas, reproyección y medición de áreas en QGIS"
+  cursadas: [2015-1]
+  temas: [QGIS, grillas, WKT, equivalencia, deformación, reproyección]
+  fuente: tutoriales/Misc/grillas-vectorial-areas.md
+  otras_fuentes: [tutoriales/Misc/Tutor-TP2.pdf, tutoriales/Misc/TP2.2015.1.paraTutor.pdf]
+  adjuntos: [tutoriales/Misc/GrillaWKT.xlsx, tutoriales/Misc/GrillaWKT2.csv, tutoriales/Misc/GrillaWKT360.csv, tutoriales/Meridianos.csv, tutoriales/pyQgis.Grilla.py]
+
+- slug: proj-introduccion
+  tipo: Tutorial
+  titulo: "Breve introducción a PROJ"
+  cursadas: [2018-1]
+  temas: [PROJ, sistemas de referencia, datum, elipsoide]
+  fuente: tutoriales/Tutorial_Proj_Conversiones/proj.html
+
+- slug: proj-cs2cs
+  tipo: Tutorial
+  titulo: "Conversiones con cs2cs: de Gauss-Krüger a un sistema local"
+  cursadas: [2020-1]
+  temas: [PROJ, Gauss-Krüger, sistemas de referencia, proyecciones locales]
+  fuente: tutoriales/Tutorial_Proj_Conversiones/enunciado.html
+  adjuntos: [tutoriales/Tutorial_Proj_Conversiones/Vertices.csv]
+
+- slug: conformidad-triangulo-esferico
+  tipo: Tutorial
+  titulo: "Comprobar la conformidad con un triángulo esférico"
+  cursadas: []
+  temas: [conformidad, trigonometría esférica, Mercator, planillas, GeoGebra]
+  fuente: tutoriales/ortodromica-loxodromica/ODRM/tutor1.md
+  otras_fuentes: [tutoriales/ortodromica-loxodromica/ODRM/tut.pdf, "tutoriales/ortodromica-loxodromica/ODRM/tutorial Conformidad.pdf"]
+  adjuntos: [tutoriales/ortodromica-loxodromica/ODRM/Resuelto.xlsx, tutoriales/ortodromica-loxodromica/Ortodromas+conf.ggb]
+
+- slug: loxodromica-en-mercator
+  tipo: Tutorial
+  titulo: "La loxodrómica en la proyección de Mercator"
+  cursadas: []
+  temas: [loxodrómica, Mercator, trigonometría esférica, planillas, GeoGebra]
+  fuente: tutoriales/ortodromica-loxodromica/LXDR/TutLox.mkdwn
+  otras_fuentes: [tutoriales/ortodromica-loxodromica/LXDR/tuto.pdf, tutoriales/ortodromica-loxodromica/LXDR/tuto.docx, tutoriales/ortodromica-loxodromica/LXDR/sarasa.tex]
+  adjuntos: [tutoriales/ortodromica-loxodromica/LXDR/Resuelto.xlsx, tutoriales/ortodromica-loxodromica/loxod.ggb, tutoriales/ortodromica-loxodromica/loxod2.ggb, tutoriales/ortodromica-loxodromica/loxod3.ggb, tutoriales/ortodromica-loxodromica/loxodtriangdif.ggb]
+
+- slug: braun-mercator
+  tipo: Tutorial
+  titulo: "Proyección de Braun con centro variable y comparación con Mercator"
+  cursadas: [2019-1]
+  temas: [Braun, Mercator, proyecciones geométricas, proyecciones cilíndricas, planillas]
+  fuente: tutoriales/Braun/Tutorial-Clase2.pdf
+  adjuntos: [tutoriales/Tutorial_interactivo_Braun.xlsx, "tutoriales/Braun/Tierra Mercator-Braun.xlsx", "tutoriales/Braun/Tutorial centro Variable1.xlsx"]
+
+- slug: caja-de-herramientas-qgis
+  tipo: Tutorial
+  titulo: "La caja de herramientas de procesos de QGIS"
+  cursadas: []
+  temas: [QGIS]
+  fuente: "tutoriales/Caja de Herramientas/Caja_herramientas.pdf"
+
+- slug: puntos-a-linea-qgis
+  tipo: Tutorial
+  titulo: "De una planilla de puntos a líneas en QGIS"
+  cursadas: [2019-1]
+  temas: [QGIS, planillas, grillas]
+  fuente: "tutoriales/Planilla->Lineas[Qgis]/TUTOR - Puntos a Linea.pdf"
+  adjuntos: ["tutoriales/Planilla->Lineas[Qgis]/PlanillaTutor-Puntos a linea.xlsx"]
+
+- slug: python-primeros-pasos
+  tipo: Tutorial
+  titulo: "Primeros pasos con Python (Anaconda): cs2cs, ogr y GeoPandas desde un cuaderno"
+  cursadas: [2020-1]
+  temas: [Python, PROJ, GDAL/OGR]
+  fuente: tutoriales/anaconda/Tutor-Anaconda1/Primero.ipynb
+  adjuntos: [tutoriales/anaconda/Tutor-Anaconda1/Primero.ipynb, tutoriales/anaconda/Tutor-Anaconda1/Puntos.txt]
+  datos: [provincias del IGN (shapefile)]
+
+# ------------------------------------------------------------------ actividades del campus 2020 (cursada virtual)
+- slug: 2020-1-lineas-coordenadas
+  tipo: Actividad
+  titulo: "Líneas coordenadas: una parametrización de R² en una planilla"
+  cursadas: [2020-1]
+  temas: [coordenadas curvilíneas, parametrización, vectores base, planillas]
+  fuente: actividades-campus-2020/Act_1/2020.1-Lineas_coordenadas/actividad.md
+  otras_fuentes: [tutoriales/2020.1-Lineas_coordenadas/]
+  adjuntos: [actividades-campus-2020/Act_1/2020.1-Lineas_coordenadas/LineasCoordenadas.xlsx, actividades-campus-2020/Act_1/2020.1-Lineas_coordenadas/Excel-Tutor1.xlsx, actividades-campus-2020/Act_1/2020.1-Lineas_coordenadas/Excel-Tutor1-RES.xlsx]
+
+- slug: 2020-1-john-snow
+  tipo: Actividad
+  titulo: "La carta de John Snow del cólera en Londres: escala en cada eje"
+  cursadas: [2020-1]
+  temas: [escala, cartografía temática, CAD, vectores base]
+  fuente: actividades-campus-2020/Act_1/2020.1-JohnSnow/ejercicio.md
+  otras_fuentes: [actividades-campus-2020/Act_1/2020.1-JohnSnow/Clase1_Video2.org]
+  adjuntos: [actividades-campus-2020/Act_1/2020.1-JohnSnow/resuelto/Colera_Reconstruccion.csv]
+  datos: [1_John_Snow_data.csv (muertes por dirección, con latitud y longitud), 2_John_Snow_calles.dxf (calles y manzanas), 3_John_Snow_original.jpg (la carta de 1854)]
+
+- slug: 2020-1-bosques-nativos
+  tipo: Actividad
+  titulo: "Bosques nativos: celdas que conservan el área"
+  cursadas: [2020-1]
+  temas: [equivalencia, área, integrales de superficie, planillas, CAD]
+  fuente: actividades-campus-2020/Act_1/2020.1-BosquesNativos/Bosques.md
+  otras_fuentes: [actividades-campus-2020/Act_1/2020.1-BosquesNativos/ejercicio-0.org, actividades-campus-2020/Act_1/2020.1-BosquesNativos/pixeles.org]
+  adjuntos: [actividades-campus-2020/Act_1/2020.1-BosquesNativos/Ejercicio.xlsx, actividades-campus-2020/Act_1/2020.1-BosquesNativos/Ejercicio_resuelto.xlsx, actividades-campus-2020/Act_1/2020.1-BosquesNativos/proyecto.qgz]
+  datos: [Datos_Crudos.gpkg (bosques intactos, Intact Forest Landscapes)]
+
+# ------------------------------------------------------------------ metodología
+- slug: metodologia-analisis-de-un-ejercicio
+  tipo: Guía
+  titulo: "Cómo encarar un ejercicio: un ejemplo de análisis"
+  cursadas: []
+  temas: [metodología, loxodrómica, líneas estándar, proyecciones]
+  fuente: metodologia/Ejemplo.Ej1.pdf

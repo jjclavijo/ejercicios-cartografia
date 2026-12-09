@@ -24,5 +24,5 @@ La proyección estereográfica de Braun se construye proyectando los puntos de l
 - Represente la comparación entre la proyección resultante y la propuesta originalmente, superponiendo una grilla de paralelos y meridianos proyectada en cada una de ellas.
 
 ::: {.nota titulo="ver también"}
-El tutorial de comparación Mercator–Braun usa esta proyección.
+El [tutorial de comparación Mercator–Braun](../../tutoriales/braun-mercator/index.qmd) usa esta proyección.
 :::

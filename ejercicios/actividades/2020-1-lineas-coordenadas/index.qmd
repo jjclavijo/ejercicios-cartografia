@@ -1,0 +1,53 @@
+---
+title: 'Líneas coordenadas: una parametrización de R² en una planilla'
+tipo: Actividad
+cursadas:
+- 2020-1
+categories:
+- coordenadas curvilíneas
+- parametrización
+- vectores base
+- planillas
+fuentes:
+- actividades-campus-2020/Act_1/2020.1-Lineas_coordenadas/actividad.md
+- tutoriales/2020.1-Lineas_coordenadas/
+resources:
+- archivos/*
+---
+
+En esta actividad se trabaja sobre la planilla [`LineasCoordenadas.xlsx`](archivos/LineasCoordenadas.xlsx), aplicando los conceptos de parametrización, coordenadas, líneas coordenadas y vectores.
+
+Si no tienen experiencia con las planillas de cálculo, pueden seguir primero el tutorial [`Excel-Tutor1.xlsx`](archivos/Excel-Tutor1.xlsx): funciones lógicas, de búsqueda y filtros, cómo armar una grilla de meridianos y paralelos y cómo pasar líneas a AutoCAD.
+
+## La planilla
+
+La primera hoja propone construir una parametrización alternativa de $\mathbb{R}^2$, partiendo de una transformación arbitraria de $(u,v)$ a $(x,y)$.
+Las coordenadas cartesianas $x,y$ son la parametrización [canónica](https://es.wikipedia.org/wiki/Can%C3%B3nico_(matem%C3%A1tica)) del espacio $\mathbb{R}^2$, pero no la única.
+El objetivo es acercarse a las distintas propiedades que puede tener una parametrización: generar líneas coordenadas y calcular las derivadas parciales de las coordenadas cartesianas con respecto a los parámetros creados.
+Esto último es lo más importante, porque son esas derivadas las que permiten relacionar los parámetros $u$ y $v$ con magnitudes del plano.
+
+La segunda hoja tiene el desarrollo completo con la transformación de ejemplo dada en clase:
+
+1. En las columnas A y B se arma una grilla rectangular en el espacio de parámetros: las líneas coordenadas ($u$ constante o $v$ constante).
+2. En las columnas D y E se aplica la transformación propuesta: las coordenadas transformadas representan en $\mathbb{R}^2$ las líneas coordenadas del sistema $(u,v)$.
+3. Para las derivadas se usa un incremento fijo $\varepsilon$, pequeño: se calculan los incrementos de $x$ e $y$ al incrementar $u$ y $v$ en $\varepsilon$, y de ahí las [derivadas numéricas](https://es.wikipedia.org/wiki/Derivaci%C3%B3n_num%C3%A9rica) (en el ejemplo, $\varepsilon = 0{,}0001$).
+4. Se grafican las líneas coordenadas con un gráfico de dispersión (separando cada línea de la siguiente por una fila en blanco, y configurando el gráfico para que no una cada tramo con el siguiente).
+
+La propuesta es repetir el procedimiento con una transformación diferente, y pensar:
+
+- ¿Qué analogía encuentra entre $u$ y $v$ como parametrización de $\mathbb{R}^2$ y una superficie contenida en $\mathbb{R}^3$?
+- ¿Qué interpretación le da a la [derivada paramétrica](https://es.wikipedia.org/wiki/Derivada_de_una_funci%C3%B3n_en_forma_param%C3%A9trica) de una línea coordenada?
+- ¿Podrían agregarse los vectores $\underline{u}$ y $\underline{v}$ en el gráfico? ¿Cómo calcularía en forma numérica su magnitud? (Considere lo visto en la teoría sobre los vectores base.)
+
+## Qué entregar
+
+Un informe con, como mínimo:
+
+1. la respuesta desarrollada a cada una de las preguntas de la hoja 1;
+2. las expresiones de la transformación propuesta para la hoja 2, $(x,y)$ en función de $(u,v)$;
+3. el gráfico resultante;
+4. un comentario a modo de conclusión.
+
+::: {.resolucion}
+[`Excel-Tutor1-RES.xlsx`](archivos/Excel-Tutor1-RES.xlsx) es el tutorial de planillas resuelto.
+:::

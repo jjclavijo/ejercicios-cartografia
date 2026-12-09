@@ -1,0 +1,36 @@
+---
+title: Simplificar polígonos vecinos sin romper la topología (TopoJSON)
+tipo: Tutorial
+cursadas: []
+categories:
+- topología
+- generalización
+- SIG
+- GDAL/OGR
+datos:
+- provincias del IGN (shapefile) y sus versiones GeoJSON y TopoJSON
+fuentes:
+- tutoriales/SimplificarTopologia/README.md
+resources:
+- archivos/*
+---
+
+Al simplificar una capa de polígonos vecinos (provincias, por ejemplo) polígono por polígono, cada borde compartido se simplifica dos veces y de manera distinta: aparecen huecos y superposiciones entre vecinos.
+Una forma de simplificar sin romper la topología, es decir, de manera que los polígonos que se tocan se sigan tocando, es usar [TopoJSON](https://github.com/topojson/topojson), una extensión de GeoJSON que la soporta (y un conjunto de herramientas para Node.js).
+
+Los pasos son:
+
+1. Convertir la capa a GeoJSON.
+2. Crear la topología con TopoJSON: los bordes comunes pasan a ser uno solo.
+3. Simplificar.
+4. Convertir otra vez a GeoJSON.
+
+```bash
+ogr2ogr -f geojson provincias.geojson provincias.shp
+geo2topo -o provincias.topojson -q 1E6 provincias.geojson
+toposimplify -o provincias2.topojson -s 1E-4 provincias.topojson
+topo2geo provincias=provincias2.geojson < provincias2.topojson
+```
+
+El script completo está en [`simplificar-con-topo.sh`](archivos/simplificar-con-topo.sh).
+Con la capa de provincias del IGN, el GeoJSON pasa de unos 50 MB a unos 300 kB.

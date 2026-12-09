@@ -1,0 +1,152 @@
+---
+title: Grillas, reproyección y medición de áreas en QGIS
+tipo: Tutorial
+cursadas:
+- 2015-1
+categories:
+- QGIS
+- grillas
+- WKT
+- equivalencia
+- deformación
+- reproyección
+fuentes:
+- tutoriales/Misc/grillas-vectorial-areas.md
+- tutoriales/Misc/Tutor-TP2.pdf
+- tutoriales/Misc/TP2.2015.1.paraTutor.pdf
+resources:
+- archivos/*
+---
+
+Cómo armar una grilla de meridianos y paralelos, convertirla en polígonos, reproyectarla y comparar las áreas en una proyección equivalente y en una equidistante, para graficar la deformación de área.
+Se escribió para el [TP de grillas de 2015-1](../../tps/2015-1-grillas-deformacion/index.qmd); las capturas son de QGIS 2.
+
+## 1. Creación de una grilla de líneas
+
+Para crear una grilla de meridianos y paralelos se trabaja directamente en coordenadas geodésicas: `+proj=longlat +datum=WGS84 +no_defs` o EPSG:4326.
+
+Se generan líneas cada 15 grados: los meridianos corren de un polo al otro (de −90 a 90) y los paralelos de −180 a 180.
+
+Para evitar errores numéricos se evitan los extremos de la grilla: en lugar de 90 se utiliza `=90-1e-10`, y así sucesivamente.
+
+La planilla [`GrillaWKT.xlsx`](archivos/GrillaWKT.xlsx) es un ejemplo para crear la grilla.
+El formato es el siguiente:
+
+| Nombre      | $Lat_{ini}$ | $Lon_{ini}$ | $Lat_{fin}$ | $Lon_{fin}$ | WKT   |
+|-------------|-------------|-------------|-------------|-------------|-------|
+| Paralelo 90 | `=90-0.1`   | `=-180+0.1` | `=90-0.1`   | `=180-0.1`  | (1)   |
+
+(1): `=CONCATENAR("linestring(";C2;" ";B2;",";E2;" ";D2;")")`
+
+Un archivo como este, grabado en formato CSV, puede cargarse fácilmente en cualquier programa que sepa interpretar texto WKT (como [`GrillaWKT2.csv`](archivos/GrillaWKT2.csv) o [`GrillaWKT360.csv`](archivos/GrillaWKT360.csv)).
+
+![Aspecto de la grilla en QGIS.](figuras/grilla.png){width=80%}
+
+::: {.nota titulo="otras formas de armar la grilla"}
+[`Meridianos.csv`](archivos/Meridianos.csv) tiene la grilla como puntos (latitud, longitud, orden y número de línea), para unirlos con el [tutorial de puntos a línea](../puntos-a-linea-qgis/index.qmd).
+Desde la consola de Python de QGIS, [`pyQgis.Grilla.py`](archivos/pyQgis.Grilla.py) crea la grilla directamente como capa en memoria.
+:::
+
+## 2. Conversión de la grilla a polígonos
+
+En este paso convertiremos la grilla a polígonos y los densificaremos, de manera que podamos trabajar sobre ellos para medir áreas.
+
+Para generar los polígonos utilizamos la herramienta *Poligonizar* de la [caja de herramientas](../caja-de-herramientas-qgis/index.qmd):
+
+![Pasos para crear polígonos con las divisiones de la grilla.](figuras/poligonize.png){width=95%}
+
+Luego, después de cambiarle el nombre a la capa generada, utilizaremos la herramienta *Densificar geometría* para generar puntos intermedios que nos permitan trabajar sin problemas con proyecciones.
+
+![Densificación de los polígonos.](figuras/densif.png){width=95%}
+
+## 3. Agregar una columna con el área calculada
+
+Utilizaremos la fórmula del área de un sector de esfera encerrado entre meridianos y paralelos:
+
+$$
+A = R^2 \left[ \sen(\varphi_{\max}) - \sen(\varphi_{\min}) \right] \left[ \lambda_{\max} - \lambda_{\min} \right]
+$$
+
+Para crear la columna utilizamos la calculadora de campos, en *Propiedades → Tabla de atributos*.
+
+![Pasos para crear una nueva columna de área calculada.](figuras/Formula.png)
+
+**Recuerde:** al terminar de agregar una columna hay que desactivar la edición (ícono del lápiz) para grabar los cambios.
+
+Para verificar que la fórmula se haya calculado correctamente podemos cambiar el estilo de la capa a *Graduado*:
+
+![Configuración del estilo graduado por área.](figuras/estilo.png){width=85%}
+
+Resulta, tal como esperábamos:
+
+![Grilla graduada en color según el área.](figuras/estilo2.png){width=60%}
+
+## 4. Crear las proyecciones a evaluar
+
+Si bien es probable que el programa ya tenga cargadas las proyecciones que queremos evaluar, puede que necesitemos crearlas nosotros mismos: *Configuración → SRC personalizado*.
+
+Crearemos dos sistemas, uno equivalente (para verificar las áreas calculadas) y otro equidistante, ambos azimutales y centrados en el polo sur (latitud −90°, longitud 0°):
+
+```
+Equivalente:
++proj=laea +lat_0=-90 +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs
+Equidistante:
++proj=aeqd +lat_0=-90 +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs
+```
+
+![Sistemas de referencia configurados para el ejercicio.](figuras/nuevos_src.png){width=70%}
+
+## 5. Reproyectar al sistema equivalente
+
+Antes de reproyectar debemos verificar que la capa con la que trabajamos tenga correctamente definido su sistema de origen.
+En nuestro caso, sabemos que creamos la grilla en **EPSG:4326** (latitud y longitud WGS84).
+
+![Configuración del SRC de origen de la capa.](figuras/src_capa.png){width=70%}
+
+Luego podemos reproyectar la capa con la herramienta *Reproyectar capa*.
+**Importante:** estamos trabajando sobre la capa de **polígonos densificados**, y debemos elegir el SRC al que queremos pasar la capa.
+
+![Pasos para reproyectar una capa.](figuras/repro_eqv.png)
+
+Una vez reproyectada la capa (y **con la reproyección al vuelo de QGIS desactivada**) podemos hacer zoom a la capa recién creada:
+
+![Grilla en proyección equivalente.](figuras/grilla_eq.png){width=40%}
+
+## 6. Columna con el área en la proyección equivalente
+
+Este paso es similar al 3; la diferencia es que la columna que agregamos debe tener el área calculada a partir de la geometría de la capa, con cuidado de convertirla a km²:
+
+```
+area($geometry) / 1000000
+```
+
+La nueva columna debe coincidir aproximadamente con la calculada en el paso 3:
+
+![](figuras/area_eqv.png){width=60%}
+
+## 7. Reproyectar a la equidistante y agregar otra columna de área
+
+Repetimos los pasos 5 y 6 sobre la capa recién reproyectada (para conservar las columnas agregadas), con la proyección equidistante como objetivo.
+
+El resultado debe ser:
+
+![Grilla en proyección equidistante.](figuras/grilla_eqd.png){width=50%}
+
+Y en las columnas:
+
+![Columnas de área de todos los casos analizados.](figuras/area_eqd.png){width=60%}
+
+## 8. Graficar la deformación neta sobre la proyección equidistante
+
+Para graficar la deformación primero hay que calcularla: agregamos una columna que es la división entre las dos columnas de área calculadas,
+
+- la de la proyección equidistante (deformada),
+- la de la proyección equivalente (referencia).
+
+![Creación de la columna con la relación de áreas.](figuras/ColumnaDef.png){width=70%}
+
+Luego configuramos un estilo en base a esta columna:
+
+![Estilo graduado según la columna de deformación.](figuras/estilo_def.png){width=90%}
+
+![Resultado final del procedimiento.](figuras/Resultado.png)

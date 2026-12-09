@@ -1,0 +1,106 @@
+---
+title: 'La carta de John Snow del cólera en Londres: escala en cada eje'
+tipo: Actividad
+cursadas:
+- 2020-1
+categories:
+- escala
+- cartografía temática
+- CAD
+- vectores base
+datos:
+- 1_John_Snow_data.csv (muertes por dirección
+- con latitud y longitud)
+- 2_John_Snow_calles.dxf (calles y manzanas)
+- 3_John_Snow_original.jpg (la carta de 1854)
+fuentes:
+- actividades-campus-2020/Act_1/2020.1-JohnSnow/ejercicio.md
+- actividades-campus-2020/Act_1/2020.1-JohnSnow/Clase1_Video2.org
+resources:
+- archivos/*
+---
+
+Hay un [video de ayuda para este ejercicio](https://youtu.be/1WynCZ8ERYE).
+
+En este ejercicio se trabajan los conceptos de escala y de manejo de datos.
+
+## El concepto de escala
+
+La escala es un valor adimensional que relaciona la medida en el espacio de origen con la medida en el espacio de representación.
+
+En trabajos topográficos, la extensión y la tolerancia del trabajo permiten suponer que la zona es una superficie plana y considerar al papel como una versión reducida de la realidad.
+
+La extensión de los trabajos en cartografía (podríamos estar representando países o el mundo entero) obliga a considerar la curvatura de la superficie terrestre.
+Como la superficie terrestre no es desarrollable en el plano, las medidas hechas sobre la Tierra no pueden representarse en un plano sin deformación.
+
+Esto tiene una relación directa con la escala.
+No existe una escala homogénea a lo largo de una representación cartográfica: la relación entre las magnitudes medidas en el espacio de origen (la Tierra, $\mathbb{R}^3$) y las medidas en la representación (el plano, $\mathbb{R}^2$) cambia con la posición y con la dirección en que se observa.
+
+La escala es una medida lineal, de relación entre líneas (aunque sean de dimensión infinitesimal), así que no hay contradicción en que pueda ser distinta en distintas direcciones a partir de un punto.
+
+## Actividad: una carta simple
+
+El proceso básico de la cartografía consiste en partir de datos de magnitudes y ubicaciones en un espacio de origen tridimensional y aplicarles una transformación para lograr una representación que cumpla algunas condiciones elegidas de antemano.
+
+En esta actividad los datos están expresados con los parámetros latitud y longitud ($\varphi$, $\lambda$).
+
+### Paso 1: reproducir la carta de John Snow de la epidemia de cólera en Londres
+
+Una carta temática representa datos que se extienden en el espacio geográfico pero que no son características medibles del terreno, respetando su distribución geográfica.
+
+Trabajaremos sobre la carta del médico inglés John Snow, que representó los casos de muerte por cólera y los pozos de agua de una zona de Londres (1854) y mostró que los casos se agrupaban en torno a un pozo determinado: de ahí infirió que el agua contaminada era la causa de la enfermedad.
+
+Los datos que representaremos son:
+
+- la ubicación de los pozos de agua;
+- la ubicación de los casos reportados;
+- la cartografía de base: calles y manzanas de la zona.
+
+**Enunciado.**
+Con los archivos provistos (ver «Datos»), represente sobre el archivo CAD de base las posiciones de los pozos con un círculo de radio constante, y las de los casos con un círculo cuyo radio sea función de la cantidad de casos.
+
+### Paso 2: adecuar el sistema de representación
+
+La carta que hicimos puede responder al objetivo original de Snow, pero tiene un problema.
+Al graficar la latitud en un eje y la longitud en el otro, estamos aplicando la transformación
+
+$$
+x = \varphi \qquad y = \lambda
+$$
+
+Si consideramos la magnitud de los vectores $\underline{\varphi}$ y $\underline{\lambda}$ en $\mathbb{R}^2$, son iguales, mientras que en el espacio de origen, $\mathbb{R}^3$, son distintas.
+En definitiva, la transformación elegida tiene una escala distinta en cada eje, y la causa no es su extensión sino la transformación misma.
+
+**Enunciado.**
+
+1. Calcule la escala en cada eje ($x$ e $y$, que coinciden con $\varphi$ y $\lambda$), como la relación entre las normas de los vectores en cada espacio:
+   $$
+   \text{escala}_{\varphi} = \frac{\|\underline{\varphi}\|_{\mathbb{R}^2}}{\|\underline{\varphi}\|_{\mathbb{R}^3}}
+   \qquad
+   \text{escala}_{\lambda} = \frac{\|\underline{\lambda}\|_{\mathbb{R}^2}}{\|\underline{\lambda}\|_{\mathbb{R}^3}}
+   $$
+2. Modifique la transformación aplicando un factor de escala en un eje, de modo de obtener una escala homogénea a lo largo de la representación.
+   La nueva transformación será $x = \varphi$, $y = k\lambda$, donde $k$ es el factor de escala aplicado.
+3. Aplique la transformación al CAD generado antes para obtener la representación con escala homogénea (el tutorial que sigue muestra un método posible en CAD).
+
+## Tutorial: escalas distintas en ejes distintos en CAD
+
+Dibujamos en AutoCAD un círculo con centro en (100, 50), radio 10 y 32 radios distribuidos homogéneamente.
+
+![Los elementos dibujados.](figuras/bloque-1.png){width=50%}
+
+Creamos un bloque con los elementos dibujados: comando `Block`, destildando la opción *Scale uniformly*.
+
+![Creación del bloque.](figuras/bloque-3.png){width=60%}
+
+Insertamos el bloque modificando la escala en el eje $y$.
+
+![Inserción del bloque con escala no uniforme.](figuras/bloque-2.png){width=60%}
+
+Obtenemos así una representación en la que la escala (medida en la representación sobre medida en el origen) es distinta en cada dirección, no solo a lo largo de los ejes $x$ e $y$.
+
+![El bloque escalado.](figuras/bloque-4.png){width=60%}
+
+::: {.resolucion}
+[`Colera_Reconstruccion.csv`](archivos/Colera_Reconstruccion.csv) arma, para cada dirección, el círculo con radio proporcional a las muertes en el formato de comando de CAD (`centro radio`).
+:::

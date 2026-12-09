@@ -1,0 +1,74 @@
+---
+title: La loxodrómica en la proyección de Mercator
+tipo: Tutorial
+cursadas: []
+categories:
+- loxodrómica
+- Mercator
+- trigonometría esférica
+- planillas
+- GeoGebra
+fuentes:
+- tutoriales/ortodromica-loxodromica/LXDR/TutLox.mkdwn
+- tutoriales/ortodromica-loxodromica/LXDR/tuto.pdf
+- tutoriales/ortodromica-loxodromica/LXDR/tuto.docx
+- tutoriales/ortodromica-loxodromica/LXDR/sarasa.tex
+resources:
+- archivos/*
+---
+
+En un primer paso se buscan las coordenadas geográficas de puntos sobre una línea loxodrómica.
+La loxodrómica es la línea que mantiene un rumbo constante, es decir, que avanza manteniendo un mismo ángulo con respecto a los meridianos.
+
+Para tener una idea empírica de la construcción de esta curva, el ejemplo que sigue usa trayectorias de círculo máximo corrigiendo la dirección cada un cierto ángulo de longitud.
+
+![Negro: trayectoria ortodrómica; azul: cambio de rumbo cada 50°; rojo: cada 25°; verde: cada 5°.](figuras/Loxod.png){width=70%}
+
+Cuanto más pequeño es el $\Delta\lambda$ tomado, más se asemeja la trayectoria construida a la loxodrómica, y se iguala para un $\delta\lambda$ infinitesimal.
+
+En este caso puede construirse un triángulo esférico con un punto de partida, un rumbo fijo y un avance $dL$ en distancia, donde, para un $dL$ infinitesimal, el lado inferior se aproxima a un sector de paralelo; es decir, sus ángulos con respecto a los meridianos de origen y destino son de 90°.
+
+![Ejemplo de construcción del triángulo infinitesimal.](figuras/TriangD.png)
+
+Con estos supuestos, el triángulo a analizar queda formado así:
+
+![](figuras/Triangulo_nb.png){width=60%}
+
+Para obtener el $\Delta\varphi$ correspondiente a un avance en distancia $dL$ puede aplicarse el teorema del seno:
+
+$$
+\frac{\sen (\frac{dL}{r})}{\sen (90°)} = \frac{\sen (d\varphi)}{\sen (90°-\beta)}
+$$
+
+Considerando que $dL$ y $d\varphi$ son suficientemente pequeños como para que el ángulo y su seno sean equivalentes, e integrando, obtenemos:
+
+$$
+\Delta\varphi = \int_0^L \cos \beta \,\frac{dL}{r} = \frac{ \cos \beta}{r}\, L
+$$
+
+Luego, operando sobre el triángulo polar, se halla $\Delta\lambda$, siendo conocida la expresión de $\varphi_2$ para un determinado $dL$:
+
+$$
+\frac{\sen (\frac{dL}{r})}{\sen (d\lambda)} = \frac{\sen (90°-\varphi_2)}{\sen (\beta)}
+\quad\Rightarrow\quad
+\frac{dL/r}{d\lambda} = \frac{\sen (90°-(\varphi_1+\Delta\varphi))}{\sen (\beta)}
+$$
+
+$$
+\Delta\lambda = \int_0^L \frac{\sen \beta}{\cos \left(\varphi_1+\frac{\cos \beta}{r} L\right)}\, \frac{dL}{r}
+$$
+
+Con $u = \varphi_1 + \frac{L\cos\beta}{r}$, la integral resulta
+
+$$
+\Delta\lambda = \tan\beta \left[\ln\left(\cos\frac{u}{2}+\sen\frac{u}{2}\right) - \ln\left(\cos\frac{u}{2}-\sen\frac{u}{2}\right)\right]_0^L .
+$$
+
+Aplicando las expresiones de $\Delta\varphi$ y $\Delta\lambda$ para un punto de arranque y un azimut arbitrarios, podemos hallar puntos sobre una trayectoria loxodrómica, fijando intervalos regulares de distancia $L$.
+
+Una vez encontradas las coordenadas geográficas, el objetivo del ejercicio es proyectarlas a Mercator utilizando un datum esférico, y verificar si la representación es recta, como corresponde a esa proyección.
+
+::: {.resolucion}
+La planilla [`Resuelto.xlsx`](archivos/Resuelto.xlsx) tiene el ejercicio resuelto.
+Las construcciones de GeoGebra [`loxod.ggb`](archivos/loxod.ggb), [`loxod2.ggb`](archivos/loxod2.ggb), [`loxod3.ggb`](archivos/loxod3.ggb) y [`loxodtriangdif.ggb`](archivos/loxodtriangdif.ggb) muestran la aproximación por tramos de ortodrómica y el triángulo diferencial.
+:::

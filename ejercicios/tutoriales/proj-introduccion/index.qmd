@@ -1,0 +1,199 @@
+---
+title: Breve introducción a PROJ
+tipo: Tutorial
+cursadas: [2018-1]
+categories:
+- PROJ
+- sistemas de referencia
+- datum
+- elipsoide
+fuentes:
+- tutoriales/Tutorial_Proj_Conversiones/proj.html
+---
+
+## Representación de sistemas de coordenadas con PROJ
+
+[PROJ](https://proj.org) es un conjunto de herramientas para transformar coordenadas, muy difundido en la actualidad.
+Es [software libre](https://es.wikipedia.org/wiki/Software_libre) y es la base del manejo de coordenadas de una gran variedad de programas, como [QGIS](https://qgis.org), e incluso de aplicaciones web.
+
+### Definición de sistemas
+
+Incluso para programas que no usan PROJ como motor de transformaciones, la forma en que PROJ describe los sistemas de coordenadas se volvió una forma estandarizada de hacerlo.
+
+Cada sistema de coordenadas se representa como una línea de texto donde se indican el tipo de proyección, los parámetros de la proyección y los parámetros del sistema de referencia (datum).
+Cada parámetro se escribe con el formato `+parametro=valor`.
+
+El parámetro que indica la proyección es `+proj=`; algunos ejemplos de proyecciones válidas:
+
+| Código | Proyección |
+|---|---|
+| `aea` | Albers Equal Area |
+| `aeqd` | Azimuthal Equidistant |
+| `aitoff` | Aitoff |
+| `bonne` | Bonne |
+| `cart` | conversiones geodésicas/cartesianas |
+| `cass` | Cassini |
+| `cea` | Equal Area Cylindrical |
+| `crast` | Craster Parabolic |
+| `eck1` … `eck6` | Eckert I a VI |
+| `eqc` | Equidistant Cylindrical (Plate Carrée) |
+| `eqdc` | Equidistant Conic |
+| `gall` | Gall (estereográfica de Gall) |
+| `gnom` | Gnomonic |
+| `goode`, `igh` | Goode Homolosine (y su versión interrumpida) |
+| `hammer` | Hammer & Eckert-Greifendorff |
+| `laea` | Lambert Azimuthal Equal Area |
+| `lcc` | Lambert Conformal Conic |
+| `leac` | Lambert Equal Area Conic |
+| `longlat` | latitud y longitud (geodésicas) |
+| `merc` | Mercator |
+| `moll` | Mollweide |
+| `ob_tran` | transformación oblicua general |
+| `omerc` | Oblique Mercator |
+| `ortho` | Orthographic |
+| `pconic` | Perspective Conic |
+| `qua_aut` | Quartic Authalic |
+| `robin` | Robinson |
+| `sinu` | Sinusoidal (Sanson-Flamsteed) |
+| `stere`, `sterea` | Stereographic (y su alternativa oblicua) |
+| `tmerc` | Transverse Mercator |
+| `tpeqd` | Two Point Equidistant |
+| `utm` | Universal Transverse Mercator |
+| `wintri` | Winkel Tripel |
+
+Los parámetros que se configuran dependen de la proyección; algunos de los posibles:
+
+| Parámetro | Descripción |
+|---|---|
+| `+proj` | nombre de la proyección |
+| `+a`, `+b` | semiejes mayor y menor del elipsoide |
+| `+ellps` | nombre del elipsoide |
+| `+axis` | orientación de los ejes |
+| `+k_0` | factor de escala |
+| `+lat_0` | latitud del origen |
+| `+lon_0` | meridiano central |
+| `+lon_wrap` | longitud central para definir los bordes |
+| `+no_defs` | no tomar parámetros por defecto |
+| `+units` | unidades de medida |
+| `+x_0`, `+y_0` | falso este y falso norte |
+
+Cada proyección puede llevar distintos parámetros; por ejemplo, las cónicas secantes llevan dos paralelos de secancia, `+lat_1` y `+lat_2`, en lugar de un único paralelo de tangencia `+lat_0`.
+La documentación completa de los parámetros de cada proyección, y de las fórmulas que se usan internamente, está en la [documentación de PROJ](https://proj.org/operations/projections/index.html).
+
+### Tener en cuenta el elipsoide
+
+Todas las transformaciones en PROJ están definidas, por defecto, sobre WGS84.
+En consecuencia, si necesitamos trabajar con otro elipsoide debemos especificarlo explícitamente.
+
+Por ejemplo, si tenemos un punto de coordenadas 34° S, 58° O en POSGAR (elipsoide GRS80) y queremos transformarlo a coordenadas geocéntricas, transformamos del sistema `+proj=longlat +ellps=GRS80` al sistema `+proj=geocent +ellps=GRS80`:
+
+```bash
+cs2cs +proj=longlat +ellps=GRS80 +to \
+      +proj=geocent +ellps=GRS80 <<EOF
+-58 -34
+EOF
+```
+
+```
+2804999.56  -4488937.65 -3546446.56
+```
+
+**Las coordenadas se ingresan siempre en el orden longitud, latitud, o este, norte.**
+
+En otro ejemplo, si tenemos un listado de coordenadas Gauss-Krüger Campo Inchauspe y queremos pasarlas a latitud y longitud en el mismo datum, debemos especificar el elipsoide internacional.
+Para puntos en la faja 1, pasamos del sistema `+proj=tmerc +lat_0=-90 +lon_0=-71 +x_0=1500000 +y_0=0 +ellps=intl` al sistema `+proj=longlat +ellps=intl`:
+
+```bash
+cs2cs -w5 +proj=tmerc +lat_0=-90 +lon_0=-71 +x_0=1500000 +y_0=0 +ellps=intl +to \
+      +proj=longlat +ellps=intl <<EOF
+1620000 5236000
+1620000 5204000
+1584000 5204000
+1584000 5236000
+1584000 5124000
+1584000 5092000
+1616000 5092000
+1616000 5124000
+1604000 5116000
+1592000 5104000
+EOF
+```
+
+| Longitud CI 69 | Latitud CI 69 |
+|---|---|
+| 69°31'40,45362" O | 43°1'18,76625" S |
+| 69°31'15,49942" O | 43°18'35,33114" S |
+| 69°57'52,53871" O | 43°18'52,88792" S |
+| 69°58'10,01204" O | 43°1'36,14825" S |
+| 69°57'7,70739" O | 44°2'4,49977" S |
+| 69°56'49,3033" O | 44°19'21,04945" S |
+| 69°32'45,62653" O | 44°19'5,20466" S |
+| 69°33'11,03462" O | 44°1'48,81242" S |
+| 69°42'4,0847" O | 44°6'14,40254" S |
+| 69°50'55,94764" O | 44°12'48,87659" S |
+
+### Tener en cuenta el datum
+
+PROJ también soporta transformaciones entre datums no globales.
+Desde la versión 5 este soporte está ampliamente desarrollado ([transformaciones en PROJ](https://proj.org/operations/transformations/index.html)) y permite transformaciones complejas, más allá de la de Helmert (de siete parámetros).
+
+Recomendamos interiorizarse con esta metodología a través de la herramienta `proj` de la línea de comandos, que se instala junto con QGIS con el instalador OSGeo4W y se usa desde la consola de OSGeo4W.
+
+Para los casos más simples podemos usar la sintaxis original de PROJ, la del programa `cs2cs` con el que construimos los ejemplos anteriores.
+`cs2cs` hace todas las transformaciones pasando por WGS84.
+Para expresar datums locales se usa el parámetro `+towgs84=`, con los siete parámetros de la transformación entre el datum expresado y WGS84: tres traslaciones, tres rotaciones y un factor de escala.
+
+Por ejemplo, si trabajamos con coordenadas Campo Inchauspe y queremos tener en cuenta el datum, para que el programa pueda traducirlas correctamente a WGS84, usamos `+towgs84=-148.0,136.0,90.0,0.0,0.0,0.0,0.0`.
+
+Repitiendo el ejemplo anterior, si esta vez queremos obtener coordenadas directamente en POSGAR, transformamos de `+proj=tmerc +lat_0=-90 +lon_0=-71 +x_0=1500000 +y_0=0 +ellps=intl +towgs84=-148.0,136.0,90.0,0.0,0.0,0.0,0.0` a `+proj=longlat +ellps=GRS80 +towgs84=0,0,0`:
+
+```bash
+cs2cs -w5 +proj=tmerc +lat_0=-90 +lon_0=-71 +x_0=1500000 +y_0=0 +ellps=intl \
+      +towgs84=-148.0,136.0,90.0,0.0,0.0,0.0,0.0 +to \
+      +proj=longlat +ellps=GRS80 +towgs84=0,0,0 <<EOF
+1620000 5236000
+1620000 5204000
+1584000 5204000
+1584000 5236000
+1584000 5124000
+1584000 5092000
+1616000 5092000
+1616000 5124000
+1604000 5116000
+1592000 5104000
+EOF
+```
+
+| Longitud POSGAR | Latitud POSGAR |
+|---|---|
+| 69°31'44,47645" O | 43°01'17,64238" S |
+| 69°31'19,54023" O | 43°18'34,23688" S |
+| 69°57'56,64129" O | 43°18'51,77837" S |
+| 69°58'14,09605" O | 43°01'35,00924" S |
+| 69°57'11,85757" O | 44°02'03,46497" S |
+| 69°56'53,47300" O | 44°19'20,04499" S |
+| 69°32'49,73944" O | 44°19'04,21427" S |
+| 69°33'15,12856" O | 44°01'47,79157" S |
+| 69°42'08,20453" O | 44°06'13,38408" S |
+| 69°51'00,09586" O | 44°12'47,86426" S |
+
+::: {.correccion}
+El original escribía el parámetro como `+to_wgs=`, que PROJ no reconoce y descarta sin avisar: por eso su tabla «POSGAR» era idéntica a la de Campo Inchauspe.
+Acá se usa `+towgs84=` y la tabla se recalculó con PROJ 9 (pyproj); la diferencia es de unos 90 m.
+:::
+
+### Para el TP de datum
+
+Nuestro primer caso de aplicación de esta herramienta es el cálculo de latitud y longitud a partir de puntos medidos sobre fuentes cartográficas en distintos datums, para obtener luego las coordenadas geocéntricas $X,Y,Z$ y, a partir de ellas, estimar los parámetros de traslación entre los datums.
+
+Hay que prestar atención a dos cosas:
+
+1. **No hay que especificar en ningún momento una transformación de datum**: hay que evitar parámetros como `+towgs84`.
+2. Hay que **especificar siempre el elipsoide** del datum utilizado, y verificar que el sistema de origen y el de destino de cada transformación **especifiquen el mismo elipsoide**.
+
+Así nos aseguramos de hacer las transformaciones
+
+- Gauss-Krüger CI 69 → latitud y longitud CI 69 → $X,Y,Z$ CI 69;
+- Gauss-Krüger POSGAR 07 → latitud y longitud POSGAR 07 → $X,Y,Z$ POSGAR 07.
+
+Finalmente, para hallar los parámetros basta con calcular la media de las diferencias entre las coordenadas.
