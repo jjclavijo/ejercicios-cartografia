@@ -1,0 +1,19 @@
+project:
+  output-dir: _pdf
+
+format:
+  pdf:
+    documentclass: article
+    papersize: a5
+    fontsize: 10pt
+    geometry:
+      - top=14mm
+      - bottom=16mm
+      - left=13mm
+      - right=13mm
+    pdf-engine: pdflatex
+    toc: false
+    colorlinks: true
+    linkcolor: "blue!50!black"
+    default-image-extension: pdf
+    include-in-header: estilos/a5.tex

@@ -1,0 +1,50 @@
+---
+title: Parcial, segundo cuatrimestre 2022
+tipo: Examen
+cursadas:
+- 2022-2
+categories:
+- proyecciones
+- conformidad
+- equivalencia
+- proyecciones equidistantes
+- Mercator
+- estereográfica
+- geodésicas
+fuentes:
+- examenes/2022-2/parcial.md
+---
+
+## 1. Mostrar que
+
+una proyección equidistante a dos puntos no puede ser conforme.
+
+## 2. Considere la transformación
+
+$$
+m \circ s^{-1} \left( \frac{s (\varphi,\lambda)}{2} \right)
+$$
+
+donde
+
+- $m$: proyección de Mercator;
+- $s$: proyección estereográfica polar;
+- $s^{-1}$: inversa de la proyección estereográfica polar.
+
+Responda y justifique:
+
+- ¿Se trata de una representación cartográfica válida?
+- ¿Cómo se ve el ecuador? Hacer un esquema.
+
+## 3. En caso de necesitar una proyección equivalente para Sudamérica
+
+- ¿Qué magnitud puede usarse para argumentar que es más adecuada una proyección cónica normal que una cilíndrica normal?
+- Y en caso de comparar entre proyecciones oblicuas, ¿cambia la situación?
+- Explique y ejemplifique con esquemas.
+
+## 4. ¿Es posible una proyección donde
+
+tres líneas geodésicas, ninguna ortogonal a otra de ellas, sean líneas estándar y se crucen con el mismo ángulo en la carta que en la tierra?
+
+En caso negativo, demuestre.
+En caso afirmativo, describa qué consideraciones habría que tener para desarrollar una proyección de ese tipo.

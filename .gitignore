@@ -1,0 +1,12 @@
+/_site/
+/_pdf/
+/.quarto/
+*_files/
+*.aux
+*.log
+*.synctex.gz
+.DS_Store
+
+**/*.quarto_ipynb
+herramientas/__pycache__/
+/_pdf-enunciado/

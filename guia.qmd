@@ -1,0 +1,46 @@
+---
+title: "Cómo está armado este repo"
+---
+
+## Un ejercicio por carpeta
+
+Cada ejercicio vive en `ejercicios/<tipo>/<cursada>-<nombre>/index.qmd`, donde `<tipo>` es `tps`, `examenes`, `guias`, `tutoriales` o `actividades`.
+Si el mismo ejercicio se usó en varias cursadas, va una sola vez y las cursadas se listan en `cursadas:`.
+Los archivos que acompañan el ejercicio (planillas, notebooks, proyectos de QGIS, el PDF original) van en `archivos/` dentro de la misma carpeta.
+
+## Encabezado
+
+```yaml
+---
+title: "Datum: comparación de coordenadas en una carta IGM"
+tipo: TP              # TP, Examen, Guía, Tutorial, Actividad
+cursadas: [2017-2, 2019-2]
+categories: [datum, marcos de referencia, cartas IGM]
+datos:                # archivos grandes publicados aparte (ver «Datos»)
+  - carta-3169-14.jpg
+fuentes:              # de dónde salió (repo privado cartografia-material)
+  - ejercicios/tps/2017-2/2-datum/Enunciado.md
+resources: [archivos/*]
+---
+```
+
+## Bloques
+
+Además de los bloques de los apuntes (`.nota`, `.ejemplo`, `.pendiente`, `.correccion`, `.agregado`…), acá hay uno propio:
+
+```markdown
+::: {.resolucion}
+Desarrollo de la resolución…
+:::
+```
+
+En la web la resolución aparece plegada y se despliega con un clic.
+En el PDF completo aparece en un recuadro; en el PDF de enunciado no aparece.
+
+## Armar
+
+```bash
+quarto render                          # web → _site/
+quarto render --profile a5             # PDF completos → _pdf/
+quarto render --profile enunciado,a5   # PDF sin resoluciones → _pdf-enunciado/
+```

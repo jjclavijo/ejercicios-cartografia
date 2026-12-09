@@ -1,0 +1,18 @@
+---
+title: "Actividades de clase"
+listing:
+  contents: "ejercicios/actividades/*/index.qmd"
+  type: table
+  fields: [title, cursadas, categories]
+  field-display-names:
+    title: "Ejercicio"
+    cursadas: "Cursadas"
+    categories: "Temas"
+  sort: "cursadas desc"
+  sort-ui: [title, cursadas]
+  filter-ui: true
+  categories: true
+  page-size: 100
+---
+
+Actividades para hacer en clase o en el campus.

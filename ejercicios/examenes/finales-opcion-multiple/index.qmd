@@ -1,0 +1,321 @@
+---
+title: 'Finales: preguntas de opción múltiple (2020–2021)'
+tipo: Examen
+cursadas:
+- 2020-2
+- 2021-1
+categories:
+- coordenadas curvilíneas
+- proyecciones
+- conformidad
+- equivalencia
+- Gauss-Krüger
+- Mercator
+- elipsoide
+fuentes:
+- examenes/finales/preguntas-final.txt
+- examenes/finales/2020-2-final2.txt
+- examenes/finales/2021-1-final1.txt
+- examenes/finales/2020-2-finals/
+- examenes/finales/preguntas.pdf
+---
+
+Preguntas de opción múltiple usadas en los finales virtuales de 2020-2 y 2021-1 (cuestionarios del campus).
+Las diez primeras se tomaron en 2020-2; las otras, en 2021-1.
+
+En la web, la respuesta de cada pregunta está plegada; el PDF de enunciado no las trae.
+
+## Pregunta 1
+
+Dada una línea coordenada en forma paramétrica $(x(t),y(t),z(t))$, el vector formado por las derivadas de $x$, $y$ y $z$ con respecto de $t$ es:
+
+A.  proporcional al vector base de la coordenada $t$.
+B.  el vector base de la coordenada $t$.
+C.  un vector perpendicular a la línea coordenada.
+D.  un vector unitario tangente a la línea coordenada.
+
+::: {.resolucion}
+B.
+:::
+
+## Pregunta 2
+
+Si se tiene una proyección $x(\varphi,\lambda)$, $y(\varphi,\lambda)$, las derivadas parciales $\partial\varphi/\partial x$; $\partial\lambda/\partial x$ definen:
+
+A.  el vector de la coordenada $x$ en el plano.
+B.  el vector base de $x$ como coordenada de $\mathbb{R}^3$.
+C.  las componentes del vector base de $x$ como coordenada de $\mathbb{R}^3$ en el sistema de coordenadas $\lambda,\varphi$.
+D.  las componentes del vector base de $x$ como coordenada de $\mathbb{R}^2$ en el sistema de coordenadas $\hat\lambda,\hat\varphi$.
+E.  a y c.
+F.  b y d.
+G.  c y d.
+
+::: {.resolucion}
+G.
+:::
+
+## Pregunta 3
+
+¿Puede una proyección equidistante según los paralelos ser equivalente?
+
+A.  No, no se puede conservar equivalencia y equidistancia simultáneamente en ningún caso.
+B.  Sí, dependiendo de cómo se distribuyan los paralelos.
+
+::: {.resolucion}
+B.
+:::
+
+## Pregunta 4
+
+Dado un par de funciones $f(\varphi,\lambda)$, $g(\varphi,\lambda)$, se calcula que la relación $\left[\left(\frac{\partial x}{\partial\varphi}\right)^2+\left(\frac{\partial y}{\partial\varphi}\right)^2\right]/R^2$ es $> 1{,}02$ solo en el punto $\varphi=0$, $\lambda=0$. Entonces:
+
+A.  la proyección tiene deformación menor al 2 % en todos lados.
+B.  la proyección tiene deformación menor al 1 % en todos lados.
+C.  la proyección agranda menos de 1 % o achica en todos lados.
+D.  la función no es una proyección propiamente dicha porque no cumple el teorema de conservación del signo.
+E.  ninguna de las otras respuestas.
+
+::: {.resolucion}
+D.
+:::
+
+## Pregunta 5
+
+La proyección de Gauss-Krüger en el elipsoide:
+
+A.  es finita porque las líneas geodésicas perpendiculares a la tangencia convergen a una línea.
+B.  es infinita porque las líneas geodésicas perpendiculares a la tangencia convergen a una línea.
+C.  es finita porque las líneas geodésicas perpendiculares a la tangencia convergen a un punto.
+D.  es infinita porque las líneas geodésicas perpendiculares a la tangencia convergen a un punto.
+E.  ninguna de las otras respuestas.
+
+::: {.resolucion}
+A.
+:::
+
+## Pregunta 6
+
+La proyección de Mercator en el elipsoide:
+
+A.  es finita porque las líneas geodésicas perpendiculares a la tangencia convergen a una línea.
+B.  es infinita porque las líneas geodésicas perpendiculares a la tangencia convergen a una línea.
+C.  es finita porque las líneas geodésicas perpendiculares a la tangencia convergen a un punto.
+D.  es infinita porque las líneas geodésicas perpendiculares a la tangencia convergen a un punto.
+E.  ninguna de las otras respuestas.
+
+::: {.resolucion}
+D.
+:::
+
+## Pregunta 7
+
+Dadas unas funciones $f(\varphi)$, $g(\lambda)=\lambda$, que se utilizan para aplicar las coordenadas elipsoidales sobre las coordenadas esféricas, el resultado es equivalente si:
+
+A.  $\partial f/\partial\varphi = 1$
+B.  $\partial f/\partial\varphi = M/R$
+C.  $\dfrac{\partial f}{\partial\varphi} = \dfrac{M N \cos\varphi}{R^2 \cos f(\varphi)}$
+D.  $\partial g/\partial\lambda = 1$
+E.  ninguna de las otras.
+
+::: {.resolucion}
+C.
+:::
+
+## Pregunta 8
+
+Para un dato cartográfico a representar, que está dado por una componente con nivel de organización cuantitativo:
+
+A.  debe representarse una variación de tamaño porque es la única forma de conservar las relaciones de magnitud.
+B.  debe representarse una variación de tamaño o valor a partir de discretizarla en intervalos.
+C.  puede utilizarse la variable visual valor si se quiere resaltar la actitud perceptiva selectiva, manteniendo además una percepción ordenada.
+D.  puede utilizarse la variable visual forma si se quiere resaltar la actitud perceptiva asociativa, manteniendo una percepción ordenada.
+E.  c y d.
+
+::: {.resolucion}
+C.
+:::
+
+## Pregunta 9
+
+Se quiere representar un dato cartográfico de naturaleza continua utilizando símbolos de implantación puntual:
+
+A.  no es posible hacerlo porque la naturaleza continua del dato obliga a representarlo usando una variación de color o curvas de nivel.
+B.  puede hacerse realizando un muestreo, pero no se justifica la pérdida de información.
+C.  puede ser una buena estrategia para resaltar particularidades de los datos a partir del muestreo que se realice.
+D.  puede hacerse, pero solo a partir de dividir por zonas y representar sus centros.
+
+::: {.resolucion}
+C.
+:::
+
+## Pregunta 10
+
+La variación de color puede servir para:
+
+A.  aumentar la selectividad de una representación.
+B.  fomentar la actitud perceptiva ordenada.
+C.  desincentivar la actitud perceptiva cuantitativa.
+D.  a y b.
+E.  a y c.
+F.  b y c.
+G.  todas, pero no en forma simultánea.
+H.  todas.
+
+::: {.resolucion}
+A.
+:::
+
+## Pregunta 11
+
+Una proyección conforme que cumpla que $y(\varphi,\lambda=0)=0$, $x(\varphi,\lambda=0)=\int_{-\pi/2}^{\varphi} \sqrt{\underline{\varphi}\cdot\underline{\varphi}}\,d\varphi$:
+
+A.  no puede existir.
+B.  es la proyección de Gauss-Krüger en la esfera.
+C.  es la proyección de Mercator en la esfera.
+D.  es la proyección de Mercator.
+E.  es la proyección de Gauss-Krüger.
+
+::: {.resolucion}
+E.
+:::
+
+## Pregunta 12
+
+Una proyección conforme que cumpla que $y(\varphi,\lambda=0)=0$, $x(\varphi,\lambda=0)=\int_{0}^{\varphi} \sqrt{\underline{\lambda}\cdot\underline{\lambda}}\,d\varphi$:
+
+A.  no puede existir.
+B.  es la proyección de Gauss-Krüger en la esfera.
+C.  es la proyección de Mercator en la esfera.
+D.  es la proyección de Mercator.
+E.  es la proyección de Gauss-Krüger.
+
+::: {.resolucion}
+D.
+:::
+
+## Pregunta 13
+
+En un elipsoide se denomina $a$ a la distancia desde el origen hasta el ecuador, y $b$ a la distancia del origen al polo, sabiendo que $a>b$.
+
+A.  $M$ en el polo $>$ $M$ en el ecuador.
+B.  $M$ en el polo $<$ $M$ en el ecuador.
+C.  $M$ en el ecuador $=$ $N$ en el ecuador.
+D.  En el polo $M = N = b$.
+
+::: {.resolucion}
+A.
+:::
+
+## Pregunta 14
+
+Suponiendo una proyección azimutal equidistante ecuatorial sobre el elipsoide, con tangencia en $\lambda=0°$, y que en el plano $\alpha=0°$ corresponde a la dirección del norte:
+
+A.  el punto en el borde de la carta para $\alpha=10°$ y $\alpha=190°$ es el mismo.
+B.  el punto en el borde de la carta para $\alpha=90°$ y $\alpha=180°$ es el mismo.
+C.  el punto en el borde de la carta para $\alpha=90°$ y $\alpha=270°$ es el mismo.
+D.  el punto en el borde de la carta para $\alpha=0°$ y $\alpha=180°$ es el mismo.
+E.  son correctas A, C y D.
+F.  son correctas C y D.
+G.  son correctas B y D.
+H.  son correctas C y B.
+I.  son correctas C y A.
+J.  son correctas A y D.
+K.  son correctas A, B, C y D.
+
+::: {.resolucion}
+F.
+:::
+
+## Pregunta 15
+
+Suponiendo una proyección construida a partir de la esfera equivalente (proyección equivalente del elipsoide hacia la esfera), de manera que $x=\lambda \cos\varphi$, $y=\varphi$, donde $\lambda$ y $\varphi$ son coordenadas en la esfera equivalente:
+
+A.  es equivalente.
+B.  es equidistante según los paralelos.
+C.  A y B son correctas.
+
+::: {.resolucion}
+A.
+:::
+
+## Pregunta 16
+
+Se puede demostrar que el radio de la sección meridiana ($M$) y el del primer vertical ($N$) son los radios mayor y menor del elipsoide en un punto:
+
+A.  por el teorema de Meusnier.
+B.  porque son las direcciones fundamentales.
+C.  considerando la simetría del elipsoide respecto a un meridiano.
+D.  considerando la simetría del elipsoide respecto al ecuador.
+
+::: {.resolucion}
+C.
+:::
+
+## Pregunta 17
+
+Suponiendo que tiene dos relevamientos de una zona de trabajo cercana a $\varphi=0$, $\lambda=0$, pero los relevamientos se representaron en el primer caso en proyección de Mercator, con el origen de longitudes en $\lambda=0$, y en el otro con la proyección de Gauss-Krüger, con el origen de coordenadas en $\varphi=0$ y el meridiano central en $\lambda=0$:
+
+A.  si la zona es chica no será perceptible la diferencia.
+B.  si la zona es grande la deformación será mayor en el caso de Mercator.
+C.  si la zona es grande la deformación será menor en el caso de Mercator.
+D.  se notará un corrimiento en las coordenadas de toda la zona de trabajo.
+
+::: {.resolucion}
+A.
+:::
+
+## Pregunta 18
+
+Suponiendo que tiene dos relevamientos de una zona de trabajo cercana a $\varphi=0$, $\lambda=0$, donde se trabajó con la proyección de Gauss-Krüger, con origen en el polo sur y meridiano central en $\lambda=0$, pero utilizando distintos elipsoides en cada caso:
+
+A.  si la zona es chica no será perceptible la diferencia.
+B.  habrá un cambio de escala si $b$ difiere entre ambos elipsoides.
+C.  se notará un corrimiento en las coordenadas de toda la zona de trabajo, en el sentido este-oeste.
+D.  se notará un corrimiento en las coordenadas de toda la zona de trabajo.
+
+::: {.resolucion}
+D.
+:::
+
+## Pregunta 19
+
+Utilizar la proyección de Mercator, como lo hace Google Maps, no trae problemas cuando se trabaja en zonas pequeñas porque:
+
+A.  la proyección no presenta demasiada distorsión en ningún lugar específico.
+B.  la deformación puede compensarse localmente con solo variar la escala.
+C.  los paralelos y meridianos son líneas rectas en la proyección.
+D.  las líneas de rumbo se conservan en la proyección.
+
+::: {.resolucion}
+B.
+:::
+
+## Pregunta 20
+
+¿Se puede lograr la representación del mundo entero en proyección Gauss-Krüger con un único meridiano de tangencia?
+
+A.  No.
+B.  Solo si se trabaja sobre el elipsoide.
+C.  Solo si se trabaja sobre la esfera.
+D.  Tanto en la esfera como en el elipsoide.
+
+::: {.resolucion}
+B.
+:::
+
+## Pregunta 21
+
+¿Se puede lograr la representación del mundo entero en proyección de Mercator sobre el elipsoide?
+
+A.  No.
+B.  No, porque el radio del elipsoide no es constante.
+C.  Sí, de la misma manera que en la esfera.
+D.  Sí, porque las líneas geodésicas convergen a una línea en el caso del elipsoide.
+
+::: {.resolucion}
+A.
+:::
+
+::: {.nota titulo="de la migración"}
+En la pregunta de la variación de color, el original numera las dos últimas opciones H y G (en ese orden); acá quedaron G («todas, pero no en forma simultánea», la G del original) y H («todas»).
+:::

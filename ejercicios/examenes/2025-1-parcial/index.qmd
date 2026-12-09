@@ -1,0 +1,65 @@
+---
+title: Parcial, primer cuatrimestre 2025
+tipo: Examen
+cursadas:
+- 2025-1
+categories:
+- cartas
+- conformidad
+- Mercator
+- equivalencia
+- geodésicas
+fuentes:
+- examenes/2025-1-parcial/consigna.md
+- examenes/2025-1-parcial/consigna.tex
+---
+
+Nota: para todos los ejercicios considerar $R=6{,}4\times10^{6}\,\mathrm{m}$.
+
+::: {.correccion}
+En el original, $R=6{,}4\times10^{-6}\,\mathrm{m}$ (exponente con signo cambiado).
+:::
+
+## Se tiene una carta
+
+en proyección de Mercator; llamaremos $u,v$ a sus coordenadas este y norte respectivamente.
+
+Tenemos $u_1,v_1$, las coordenadas del punto $\lambda=\frac{\pi}{4},\varphi=0{,}3$, y $u_2,v_2$, las coordenadas del punto $\lambda=\frac{\pi}{7},\varphi=0{,}3$, sabiendo que $\sqrt{(u_2-u_1)^2+(v_2-v_1)^2}=0{,}1\,\mathrm{m}$.
+
+Sabemos por otro lado que $f(z)$ es una función analítica $\mathbb{C}\to\mathbb{C}$ y que
+
+$$
+f(u+0{,}3i) = \rho\,e^{kui},\qquad k,\rho \in \mathbb{R},\ ku \in [-\pi,\pi).
+$$
+
+Teniendo $z_a = f(0+0{,}3i)-f(0+0{,}2i)$, $z_a\,\overline{z_a} = 0{,}1$:
+
+1. ¿Qué proyección es la que resulta de $f(u+vi)$?
+2. ¿Cuál es la métrica ($C_{ij}$) de esta proyección en el ecuador?
+
+## ¿Puede una proyección conforme
+
+tener meridianos que sean secciones cónicas y paralelos que sean curvas cúbicas?
+
+## Se realiza la siguiente transformación
+
+$$
+\varphi',\lambda' = Q^{-1}(T(Q(\varphi,\lambda)))
+$$
+
+donde $Q$ es la transformación de Mercator, $Q^{-1}$ su inversa, y $T$ es un desplazamiento de 111 km hacia el norte.
+
+¿Cómo varía $\varphi'$ respecto de $\varphi$?
+¿Y $\lambda'$?
+
+## ¿Puede existir una transformación conforme de la esfera sobre media esfera?
+
+Describa cómo se construiría.
+
+## Explique por qué
+
+si una representación de la esfera fuera conforme y equivalente en forma simultánea tendría líneas geodésicas estándar (que conservan su escala), y esto es una contradicción.
+
+::: {.nota titulo="de la migración"}
+Los tres últimos ejercicios son los mismos del [pre-examen de 2024-2](../2024-2-pre-examen/index.qmd).
+:::

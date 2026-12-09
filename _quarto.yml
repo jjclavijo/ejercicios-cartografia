@@ -1,0 +1,24 @@
+# Configuración común a todos los perfiles.
+# Perfiles:
+#   web (por defecto)              quarto render                         → _site/          (HTML para GitHub Pages)
+#   a5                             quarto render --profile a5            → _pdf/           (un PDF A5 por ejercicio, con resoluciones)
+#   enunciado + a5                 quarto render --profile enunciado,a5  → _pdf-enunciado/ (solo enunciados, sin resoluciones)
+project:
+  type: website
+  render:
+    - index.qmd
+    - guia.qmd
+    - "ejercicios/*/*/index.qmd"
+
+profile:
+  default: web
+
+lang: es
+number-sections: false
+crossref:
+  eq-prefix: ""
+  fig-prefix: "figura"
+  tbl-prefix: "tabla"
+
+filters:
+  - filtros/bloques.lua

@@ -1,0 +1,43 @@
+---
+title: Pre-examen, segundo cuatrimestre 2024
+tipo: Examen
+cursadas:
+- 2024-2
+categories:
+- marcos de referencia
+- Mercator
+- conformidad
+- equivalencia
+- geodésicas
+fuentes:
+- examenes/2024-2-pre-examen/consigna.md
+---
+
+## Ante un cambio de marco de referencia
+
+en el que se realiza solo un desplazamiento del origen:
+
+1. ¿Hay un punto que mantenga su latitud?
+2. ¿Es más de un punto? ¿Cómo se halla ese punto?
+3. ¿Y en caso de que también haya un cambio en los parámetros del elipsoide?
+
+Incluya esquemas en su respuesta.
+
+## Se realiza la siguiente transformación
+
+$$
+\varphi',\lambda' = Q^{-1}(T(Q(\varphi,\lambda)))
+$$
+
+donde $Q$ es la transformación de Mercator, $Q^{-1}$ su inversa, y $T$ es un desplazamiento de 111 km hacia el norte.
+
+¿Cómo varía $\varphi'$ respecto de $\varphi$?
+¿Y $\lambda'$?
+
+## ¿Puede existir una transformación conforme de la esfera sobre media esfera?
+
+Describa cómo se construiría.
+
+## Explique por qué
+
+si una representación de la esfera fuera conforme y equivalente en forma simultánea tendría líneas geodésicas estándar (que conservan su escala), y esto es una contradicción.

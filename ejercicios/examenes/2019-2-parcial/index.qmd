@@ -1,0 +1,85 @@
+---
+title: Primer parcial, 22/10/2019
+tipo: Examen
+cursadas:
+- 2019-2
+categories:
+- proyecciones
+- coordenadas curvilíneas
+- conformidad
+- equivalencia
+- Mercator
+fuentes:
+- examenes/2019-2-recuperatorio2/Parcial1.org
+---
+
+## 1. Considere las siguientes transformaciones
+
+a. $f(\varphi,\lambda,R=1);\ g(\varphi,\lambda,R=1):\, \mathbb{R}^3 \rightarrow \mathbb{R}^2$, la proyección de Mercator:
+
+   $$
+   f(\varphi,\lambda) = R\ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]
+   \qquad
+   g(\varphi,\lambda) = R\lambda
+   $$
+
+b. $h(x,y);\ k(x,y):\, \mathbb{R}^2 \rightarrow \mathbb{R}^2$:
+
+   $$
+   h(x,y) = \frac{x}{2}
+   \qquad
+   k(x,y) = \frac{y}{2}
+   $$
+
+c. $p(x,y);\ q(x,y):\, \mathbb{R}^2 \rightarrow \mathbb{R}^3$, la inversa de la proyección de Mercator:
+
+   $$
+   p(x,y) = 2\arctan\left(e^{\frac{x}{R}}\right)-\frac{\pi}{2}
+   \qquad
+   q(x,y) = \frac{y}{R}
+   $$
+
+d. $u(\varphi,\lambda,R=1);\ v(\varphi,\lambda,R=1):\, \mathbb{R}^3 \rightarrow \mathbb{R}^2$, la proyección estereográfica ecuatorial:
+
+   $$
+   u=\frac{2R\,\sen(\varphi)}{1+\cos(\varphi)\cos(\lambda)}
+   \qquad
+   v=\frac{2R\,\cos(\varphi)\sen(\lambda)}{1+\cos(\varphi)\cos(\lambda)}
+   $$
+
+Se construye una transformación de la siguiente manera:
+
+$$
+\begin{aligned}
+x',y' &= f(\varphi,\lambda),\,g(\varphi,\lambda) \rightarrow \\
+x'',y'' &= h(x',y'),\,k(x',y') \rightarrow \\
+\varphi',\lambda' &= p(x'',y''),\,q(x'',y'') \rightarrow \\
+x,y &= u(\varphi',\lambda'),\,v(\varphi',\lambda')
+\end{aligned}
+$$
+
+Responda y justifique:
+
+1. ¿La proyección es conforme en todo el dominio excepto en los polos?
+2. ¿La proyección es finita?
+
+::: {.correccion}
+En el original, la expresión de $p$ termina con $-\frac{\pi}{2} R\ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]$ (parece pegado de $f$ por error) y está escrita en función de $(\varphi,\lambda)$; acá se dejó la inversa de Mercator en función de $(x,y)$.
+También el dominio de $h,k$ figuraba como $\mathbb{R}^s$.
+:::
+
+## 2. Considere las siguientes afirmaciones
+
+> «En una proyección cónica normal conforme la deformación en el polo es infinita.»
+>
+> «En una proyección cónica normal equivalente la deformación en el polo es infinita.»
+
+Responda si cada una de ellas es verdadera o falsa, y justifique su respuesta incluyendo un esquema en cada caso.
+
+## 3. Desarrolle una proyección que cumpla:
+
+- Pseudocilíndrica: $\frac{\partial x}{\partial \lambda} = 0$.
+- Equivalente: $\iint\limits_{\text{imagen}} dx \, dy = K \iint\limits_{\text{dominio}} \rho^2 \cos \varphi \, d\varphi \, d\lambda$.
+- El ecuador es una línea estándar (mantiene la distancia).
+- La separación de los paralelos sobre el meridiano central equivale a la de la proyección azimutal equivalente ecuatorial de Lambert (se explicó en clase): $x = 2R\, \sen(\frac{\varphi}{2})$.
+- El meridiano central es recto, perpendicular al ecuador, y cumple que $\text{Longitud}_{MC} \eqsim 0{,}45\ \text{Longitud}_{\text{Ecuador}}$.

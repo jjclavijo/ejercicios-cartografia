@@ -1,0 +1,36 @@
+---
+title: Recuperatorio del parcial, primer cuatrimestre 2020
+tipo: Examen
+cursadas:
+- 2020-1
+categories:
+- proyecciones
+- conformidad
+- equivalencia
+- proyecciones cónicas
+- deformación
+fuentes:
+- examenes/2020-1-parcial/parcial2020.md
+---
+
+## 1. Dada una proyección que cumple las siguientes ecuaciones
+
+$$
+(x-f(\varphi))^2+(y-g(\varphi))^2 = a\,R^2
+\qquad
+y=h(\lambda)
+$$
+
+donde $R$ es el radio terrestre y $a$ es una constante, responda:
+
+a. ¿Qué tipo de curva son los paralelos? Justifique.
+b. ¿Pueden existir funciones $f$, $g$ y $h$ que hagan que la misma sea conforme? Demuestre su respuesta.
+c. Si se fija $g(\varphi)=0$ y $h(\lambda)=R\lambda$, ¿existe una función $g$ y una constante $a$ que haga que la proyección sea equivalente? Justifique su respuesta y explique cómo se calcularían.
+
+::: {.correccion}
+En c. se fija $g$ y después se pide hallar $g$: probablemente la segunda debía ser $f$.
+:::
+
+## 2. Proyección cónica equidistante secante
+
+Para la proyección cónica equidistante secante, si uno de los paralelos de tangencia es $\varphi=20^{\circ}\,\mathrm{N}$, ¿cuál es la latitud más alta a la que puede estar el otro paralelo si la deformación de área máxima debe ser menor al 5 % (módulo 1,05 o 0,95) en la zona entre ambos paralelos?

@@ -1,0 +1,15 @@
+<!-- Macros de LaTeX para el HTML (MathJax). En el PDF las define estilos/a5.tex: mantener las dos listas iguales. -->
+::: {.content-visible when-format="html"}
+::: {.macros-mathjax}
+$$
+\newcommand{\veco}[1]{\underline{#1}}
+\newcommand{\vecd}[1]{\hat{\underline{#1}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vectoro}[1]{\underline{\boldsymbol{#1}}}
+\newcommand{\vectord}[1]{\hat{\underline{\boldsymbol{#1}}}}
+\newcommand{\upphi}{\phi}
+\newcommand{\sen}{\operatorname{sen}}
+$$
+:::
+:::

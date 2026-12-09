@@ -1,0 +1,89 @@
+---
+title: Recuperatorio del primer parcial, 19/11/2019
+tipo: Examen
+cursadas:
+- 2019-2
+categories:
+- proyecciones
+- continuidad
+- deformación
+- proyecciones equidistantes
+fuentes:
+- examenes/2019-2-recuperatorio2/recu1.org
+- examenes/2019-2-recuperatorio2/Parcial1b.org
+---
+
+## A) Definida la transformación
+
+$$
+T_1 : \mathbb{R}^3 \rightarrow \mathbb{R}^2\,,\, [h(\lambda ,\varphi) ; g(\lambda ,\varphi)]
+$$
+
+de la que se sabe:
+
+$$
+\lim_{\varepsilon \rightarrow 0^+} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon} 
+\neq \lim_{\varepsilon \rightarrow 0^-} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon}, \forall \lambda \in [-\pi,\pi], \varphi=0
+$$
+
+$$
+\lim_{\varepsilon \rightarrow 0^+} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon} 
+= \lim_{\varepsilon \rightarrow 0^-} \frac{h(\lambda,\varphi + \varepsilon) - h(\lambda ,\varphi)}{\varepsilon}, \forall \lambda \in [-\pi,\pi], \varphi\neq0
+$$
+
+$$
+\lim_{\varepsilon \rightarrow 0^+} \frac{h(\lambda + \varepsilon,\varphi) - h(\lambda ,\varphi)}{\varepsilon} 
+= \lim_{\varepsilon \rightarrow 0^-} \frac{h(\lambda + \varepsilon,\varphi) - h(\lambda ,\varphi)}{\varepsilon}, \forall \lambda , \varphi
+$$
+
+$$
+g \in \mathbb{C}^1
+$$
+
+y otra transformación $T_2 \in \mathbb{C}^1: \mathbb{R}^2\rightarrow \mathbb{R}^2$:
+
+1. ¿Puede $T_1$ cumplir los requisitos para ser considerada una proyección cartográfica? Ejemplifique con un esquema.
+2. ¿Podría, eligiendo la $T_2$ adecuada, construir una proyección sobre todo el espacio cartográfico que sea conforme, equivalente o equidistante en alguna dirección?
+
+## B) Dada la siguiente carta
+
+![Carta equidistante a dos puntos.](figuras/dospuntos.png){width=70%}
+
+que es equidistante con respecto a dos puntos, $\{\varphi=\frac{\pi}{2},\lambda=0\}$ y $\{\varphi=0,\lambda=0\}$, responda y justifique:
+
+1. El meridiano $\lambda=0$, ¿es una línea estándar?
+2. El ecuador, ¿es una línea estándar?
+3. ¿Por qué, si la proyección es equidistante con respecto al polo norte, los meridianos no son líneas rectas?
+4. Avanzando por un paralelo cualquiera, ¿$\|\hat{\lambda}\|$ es constante o varía?
+
+## C) Considere la siguiente proyección:
+
+$$
+X = R\,a\,\varphi
+\qquad
+Y = R\,\lambda
+$$
+
+Calcule:
+
+1. El valor de $a$ que maximice el tamaño de la zona donde la deformación de área es menor al 10 % (en exceso o en defecto).
+2. ¿Cuál es la zona resultante?
+
+## D) Se define una proyección a partir de la siguiente construcción geométrica
+
+- Se toma un tetraedro regular cuyas caras son tangentes a la esfera en:
+    - $\delta = 0,\ \lambda = 0$
+    - $\delta = \frac{4\pi}{6},\ \lambda = 0$
+    - $\delta = \frac{4\pi}{6},\ \lambda = 2\pi/3$
+    - $\delta = \frac{4\pi}{6},\ \lambda = -2\pi/3$
+- Se construye una proyección estereográfica acimutal sobre cada cara, asignando cada punto de la esfera al plano más cercano.
+
+Explique cuáles son los puntos de mayor deformación y calcule la misma.
+
+## Modalidad
+
+El parcial será evaluado de la siguiente manera:
+
+Cuando el alumno considere que ha resuelto dos ejercicios bien puede entregar el examen y ser evaluado en forma oral por el resto de los conceptos incluidos en los ejercicios que no haya resuelto.
+
+En caso de que el alumno no quiera rendir en forma oral debe completar todo el examen y se evaluará la nota sobre la totalidad de los ejercicios propuestos.

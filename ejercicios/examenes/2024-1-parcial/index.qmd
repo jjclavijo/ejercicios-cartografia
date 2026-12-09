@@ -1,0 +1,67 @@
+---
+title: Primer parcial, 31/5/2024
+tipo: Examen
+cursadas:
+- 2024-1
+categories:
+- proyecciones
+- conformidad
+- Mercator
+- proyecciones cónicas
+- líneas estándar
+fuentes:
+- examenes/2024-1-parcial/enunciado.md
+---
+
+## Condiciones de aprobación
+
+Se considera que el examen está aprobado con dos ejercicios correctamente resueltos, aun cuando haya algún error menor en la claridad del desarrollo o en alguna cuenta.
+
+La nota máxima se obtiene con cuatro ejercicios resueltos correctamente (errores menores), o tres ejercicios resueltos sin ninguna clase de error.
+
+## 1. Proyección con paralelos circulares
+
+Sea $F:\mathbb{R}^2 \rightarrow \mathbb{R}^2 \mid F(\varphi,\lambda) = (x,y)$ una proyección que cumple
+
+$$
+x(\varphi,\lambda)^2+y(\varphi,\lambda)^2 = f(\varphi)
+\qquad
+\frac{y(\varphi,\lambda)-b}{x(\varphi,\lambda)} = g(\lambda),
+$$
+
+donde $b$ es una constante a elección y $f,g$ son funciones $\mathbb{R}\rightarrow\mathbb{R}$ a elección.
+
+- ¿Qué condición debe cumplir para que los meridianos sean líneas estándar?
+- ¿Y para ser conforme?
+
+## 2. Composición con Mercator
+
+Dada una función $F:\mathbb{R}^2 \rightarrow \mathbb{R}^2 \mid F(x,y) = (u,v)$ que cumple
+
+$$
+\frac{\partial{F_u}}{\partial x} = \frac{\partial{F_v}}{\partial y}
+\qquad
+\frac{\partial{F_u}}{\partial y} = -\frac{\partial{F_v}}{\partial x}
+$$
+
+y $\mathcal{M}(\varphi,\lambda):\mathbb{R}^2 \rightarrow \mathbb{R}^2$, la transformación de Mercator: la proyección cartográfica $F(\mathcal{M}(\varphi,\lambda))$, ¿es conforme?
+
+## 3. Cónica tangente por tres puntos
+
+Dados tres puntos sobre la esfera que no están alineados sobre un mismo círculo máximo:
+
+- ¿Puede construirse una proyección cónica tangente de forma que sobre los tres puntos la escala lineal sea unitaria en todas las direcciones?
+- En caso de responder afirmativamente, describa el procedimiento para construirla.
+- En caso de responder negativamente, muestre la contradicción que haría imposible la construcción pedida.
+
+## 4. Cónica conforme normal secante
+
+Utilizando una proyección cónica conforme normal secante, ¿cuál es el rango máximo de latitud que se puede abarcar sin que la deformación supere el 2 %, es decir, que la escala lineal se mantenga entre $1{,}02$ y $\frac{1}{1{,}02}$?
+
+## 5. Encuentre las fórmulas
+
+de una proyección equivalente que cumpla que:
+
+- los meridianos son medias elipses que se juntan en los polos;
+- los paralelos son rectas;
+- un meridiano, al que llamamos central, es recto y es una línea estándar.

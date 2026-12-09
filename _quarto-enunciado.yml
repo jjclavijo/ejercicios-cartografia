@@ -1,0 +1,4 @@
+# Se combina con a5, y va primero: quarto render --profile enunciado,a5
+project:
+  output-dir: _pdf-enunciado
+resoluciones: false
