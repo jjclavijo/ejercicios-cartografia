@@ -1,0 +1,55 @@
+---
+title: 'Símbolos puntuales en cartas temáticas: minerales y sismos'
+tipo: Ejemplo
+cursadas:
+- 2020-1
+categories:
+- cartografía temática
+- símbolos puntuales
+- georreferenciación
+- QGIS
+- proyecciones azimutales
+datos:
+- carta-minerales_modificado.tif (carta de minerales escaneada y georreferenciada)
+- Límites_interdepartamentales_o_de_partidos.shp (IGN)
+fuentes:
+- ../clases/ejemplos/tematica-minerales/
+resources:
+- archivos/*
+---
+
+::: {.nota titulo="de la migración"}
+El original son dos imágenes y un proyecto de QGIS, sin texto: la descripción de esta página es de la migración.
+:::
+
+## Una carta de minerales
+
+La primera carta del ejemplo es una carta temática impresa de yacimientos minerales del oeste de Córdoba (la zona de Cruz del Eje, San Carlos y Salsacate), escaneada.
+Cada mineral tiene su símbolo puntual (oro en vetas, mica, wolframio, manganeso, berilo, cuarzo y una veintena más), sobre una base con límites políticos o censales, caminos, ferrocarril y localidades.
+
+::: {.pendiente titulo="fuente de la carta"}
+La carta es de otro autor y no se reproduce acá: falta la referencia (autor, publicación y año) para citarla.
+:::
+
+En [`Minerales.qgz`](archivos/Minerales.qgz) la carta escaneada está georreferenciada (`carta-minerales_modificado.tif`) y superpuesta a los límites departamentales del IGN, para ver cuánto coincide la base de la carta con una cartografía actual.
+
+## Sismos y estaciones GNSS
+
+La segunda carta, «Estaciones GNSS permanentes (CORS) y sismos», divide la Tierra en dos hemisferios con proyecciones azimutales: el «hemisferio GNSS», donde están casi todas las estaciones, y el «hemisferio NoGNSS», el opuesto.
+Muestra dos variables a la vez: en azul, la densidad de estaciones GNSS permanentes; en puntos, los sismos («un punto = un sismo»).
+La misma carta está dos veces: arriba con los sismos en rojo y abajo en negro.
+
+![Densidad de estaciones GNSS permanentes y sismos, en dos hemisferios.](figuras/sismos-y-estaciones-gnss.png){#fig-gnss width=80%}
+
+::: {.pendiente titulo="fuentes de los datos"}
+Falta indicar de dónde salen los sismos y las estaciones GNSS, y qué proyección y qué centros tienen los hemisferios (y cómo se eligió el centro del «hemisferio GNSS»).
+:::
+
+## Para pensar
+
+- En la carta de minerales, ¿cuántos símbolos distintos puede distinguir un lector sin ir a la leyenda?
+  ¿Qué recursos gráficos (forma, relleno, orientación) usa para separarlos?
+- Cuando hay muchos símbolos puntuales juntos, como en los bordes de las placas, ¿qué se pierde y qué se gana con un punto por sismo frente a una densidad?
+- ¿Qué cambia al pasar los sismos de rojo a negro, con el fondo azul?
+- ¿Qué muestra elegir los hemisferios por dónde están las estaciones, y no por el ecuador?
+- ¿Por qué conviene una proyección azimutal, y no un planisferio, para mostrar el anillo de sismos del Pacífico?

@@ -1,6 +1,6 @@
 # Ejercicios de Cartografía (FIUBA)
 
-Trabajos prácticos, exámenes, guías, tutoriales y actividades de la materia Cartografía (FIUBA), de 2014 en adelante, en [Quarto](https://quarto.org).
+Trabajos prácticos, exámenes, guías, tutoriales, actividades y ejemplos de clase de la materia Cartografía (FIUBA), de 2014 en adelante, en [Quarto](https://quarto.org).
 Cada ejercicio tiene su página web, un PDF A5 completo (con resoluciones) y otro solo con el enunciado.
 
 - Web: <https://jjclavijo.github.io/ejercicios-cartografia/>

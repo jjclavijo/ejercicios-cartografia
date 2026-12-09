@@ -8,6 +8,7 @@ project:
     - guias.qmd
     - tutoriales.qmd
     - actividades.qmd
+    - ejemplos.qmd
     - "ejercicios/*/*/index.qmd"
 
 website:
@@ -23,6 +24,7 @@ website:
       - guias.qmd
       - tutoriales.qmd
       - actividades.qmd
+      - ejemplos.qmd
       - guia.qmd
   page-footer:
     center: "Cátedra de Cartografía · FIUBA · CC BY-SA 4.0"

@@ -1,0 +1,63 @@
+---
+title: POSGAR 94 y POSGAR 07 en seis estaciones RAMSAC
+tipo: Ejemplo
+cursadas:
+- 2014-2
+categories:
+- marcos de referencia
+- POSGAR
+- RAMSAC
+- coordenadas geocéntricas
+- transformaciones
+fuentes:
+- ../clases/ejemplos/practicos/Posgar 94-07 con RAMSAC/
+resources:
+- archivos/*
+---
+
+::: {.nota titulo="de la migración"}
+El original son los archivos de trabajo de un ejemplo de clase (coordenadas, una planilla y órdenes de gnuplot), sin texto: la descripción de esta página es de la migración.
+Las coordenadas de las estaciones salen de las monografías de la red RAMSAC del [IGN](https://www.ign.gob.ar/NuestrasActividades/Geodesia/Ramsac), que no se copian acá.
+:::
+
+## La idea
+
+Las estaciones permanentes de la red RAMSAC tienen coordenadas publicadas en los dos marcos de referencia oficiales que tuvo Argentina: POSGAR 94 y POSGAR 07.
+Comparando las dos coordenadas de las mismas estaciones se ve cómo es, en la práctica, la diferencia entre los marcos: si es un desplazamiento común a todas, una rotación, o algo que no se puede describir con una transformación rígida.
+
+## Los datos
+
+- [`CdPosgar07.csv`](archivos/CdPosgar07.csv) y [`CdPosgar94.csv`](archivos/CdPosgar94.csv): latitud, longitud (en grados, minutos y segundos) y altura elipsoidal de seis estaciones (MZAC, RWSN, TUCU, UCOR, UNRO y VBCA) en cada marco.
+- [`coordenadas.p07-94`](archivos/coordenadas.p07-94): las dos juntas, una estación por línea.
+- [`geocen.csv`](archivos/geocen.csv), [`geocent.p07-94`](archivos/geocent.p07-94), [`geoc2.p07-94`](archivos/geoc2.p07-94) y los `.cut`: las coordenadas geocéntricas $X, Y, Z$ en los dos marcos, en distintos formatos (`3.cut` es la lista de estaciones, con tres más que no tienen coordenadas).
+- [`Dxyz.ods`](archivos/Dxyz.ods): las geocéntricas y sus diferencias.
+- [`ordenes.gnu`](archivos/ordenes.gnu): gráficos de gnuplot de las diferencias como vectores (multiplicadas por 100 000) sobre los planos $XY$ e $YZ$.
+
+::: {.correccion}
+Las geocéntricas del original se calcularon con la latitud y la longitud intercambiadas: por ejemplo, para MZAC (Mendoza, $\varphi \approx -32{,}9°$, $\lambda \approx -68{,}9°$) dan $Z = -5\,927\,787$ m, que corresponde a $\varphi \approx -68{,}9°$.
+Por eso también están mal las diferencias de `Dxyz.ods` y los gráficos de `ordenes.gnu`.
+Los archivos se dejan como estaban; la tabla de abajo se recalculó (de la migración, con PROJ, sobre GRS80) a partir de las latitudes, longitudes y alturas de los `.csv`, que sí están bien.
+:::
+
+## Las diferencias
+
+Diferencias POSGAR 07 − POSGAR 94, en metros: en geocéntricas y, en cada estación, en sus componentes locales este, norte y vertical.
+
+| estación | $\Delta X$ | $\Delta Y$ | $\Delta Z$ | este | norte | vertical |
+|---|---:|---:|---:|---:|---:|---:|
+| MZAC | 0,463 | −0,695 | 0,238 | 0,18 | 0,64 | 0,56 |
+| RWSN | 0,466 | −0,684 | 0,245 | 0,13 | 0,74 | 0,43 |
+| TUCU | 0,480 | −0,711 | 0,232 | 0,14 | 0,59 | 0,65 |
+| UCOR | 0,465 | −0,686 | 0,244 | 0,12 | 0,64 | 0,57 |
+| UNRO | 0,465 | −0,681 | 0,247 | 0,07 | 0,66 | 0,56 |
+| VBCA | 0,476 | −0,683 | 0,239 | 0,10 | 0,70 | 0,50 |
+
+En geocéntricas las seis diferencias son casi iguales: un desplazamiento de unos 0,87 m, con variaciones de un par de centímetros.
+Vistas desde cada estación, en cambio, se reparten distinto entre horizontal y vertical según dónde esté la estación.
+
+## Para pensar
+
+- Si la diferencia entre los marcos fuera solo una traslación, ¿cuánto quedaría sin explicar en cada estación?
+  ¿Ese resto es mayor o menor que lo que se espera del movimiento de la placa entre 1994 y 2006?
+- ¿Por qué un mismo $\Delta X, \Delta Y, \Delta Z$ se ve como un desplazamiento distinto en Tucumán y en Rawson?
+- ¿En qué dirección se mueven las coordenadas Gauss-Krüger de un punto de Mendoza al pasar de un marco al otro?
