@@ -1,0 +1,13 @@
+## Parte B: deducción de una proyección equivalente
+
+Deducir las ecuaciones de una proyección que cumpla con las siguientes condiciones:
+
+- Pseudocilíndrica: $\frac{\partial y}{\partial \lambda} = 0$.
+- Equivalente: $\iint\limits_{\text{imagen}} dx \, dy = K \iint\limits_{\text{dominio}} \rho^2 \cos \varphi \, d\varphi \, d\lambda$.
+- El ecuador es una línea estándar (mantiene la distancia).
+- La separación de los paralelos sobre el meridiano central equivale a la de la [proyección azimutal equivalente de Lambert](https://en.wikipedia.org/wiki/Lambert_azimuthal_equal-area_projection) ecuatorial (se explicó en clase).
+- El meridiano central es recto, perpendicular al ecuador, y cumple que $\text{Longitud}_{MC} \eqsim 0{,}45\ \text{Longitud}_{\text{Ecuador}}$.
+
+Una vez deducidas las ecuaciones, calcular valores proyectados de puntos en una grilla regular de latitud y longitud, y comparar el resultado con el de la misma proyección calculada en QGIS: «Quartic Authalic» (`+proj=qua_aut`).
+
+**Importante:** recordar que en este TP se trabaja con un datum esférico de radio 6400 km.

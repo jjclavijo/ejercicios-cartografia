@@ -1,0 +1,824 @@
+,Code,Destination,Sched,Equip
+0,MCZ,Maceio,12:01 AM ,738
+1,MCZ,Maceio,12:01 AM ,738
+2,MCZ,Maceio,12:01 AM ,738
+3,MCZ,Maceio,12:01 AM ,738
+4,MCZ,Maceio,12:01 AM ,738
+5,MCZ,Maceio,12:01 AM ,738
+6,IAD,Washington,12:05 AM ,777
+7,IAD,Washington,12:05 AM ,777
+8,IGU,Iguassu Falls,12:05 AM ,320
+9,IGU,Iguassu Falls,12:05 AM ,320
+10,IGU,Iguassu Falls,12:05 AM ,320
+11,IGU,Iguassu Falls,12:05 AM ,320
+12,CGB,Cuiaba,12:05 AM ,E95 
+13,NAT,Natal,12:05 AM ,320
+14,MIA,Miami,12:10 AM ,777
+15,MIA,Miami,12:10 AM ,777
+16,MIA,Miami,12:10 AM ,777
+17,FOR,Fortaleza,12:15 AM ,320
+18,FOR,Fortaleza,12:15 AM ,320
+19,IOS,Ilheus,12:15 AM ,E95 
+20,LAX,Los Angeles,12:15 AM ,777
+21,LAX,Los Angeles,12:15 AM ,777
+22,LAX,Los Angeles,12:15 AM ,777
+23,LAX,Los Angeles,12:15 AM ,777
+24,SSA,Salvador,12:30 AM ,320
+25,JDO,Juazeiro Do Norte,12:30 AM ,73G 
+26,MAD,Madrid,12:35 AM ,333
+27,MAD,Madrid,12:35 AM ,333
+28,BPS,Porto Seguro,12:40 AM ,738
+29,MCO,Orlando,12:45 AM ,763
+30,MCO,Orlando,12:45 AM ,763
+31,MCO,Orlando,12:45 AM ,763
+32,JFK,New York,12:55 AM ,777
+33,JFK,New York,12:55 AM ,777
+34,JFK,New York,12:55 AM ,777
+35,JFK,New York,12:55 AM ,777
+36,DXB,Dubai,1:25 AM ,77W 
+37,SDQ,Santo Domingo,1:25 AM ,738
+38,SDQ,Santo Domingo,1:25 AM ,738
+39,MIA,Miami,2:10 AM ,777
+40,MIA,Miami,2:10 AM ,777
+41,MIA,Miami,2:10 AM ,777
+42,BOG,Bogota,2:25 AM ,319
+43,PTY,Panama City,2:50 AM ,738
+44,EZE,Buenos Aires,3:00 AM ,737
+45,EZE,Buenos Aires,3:00 AM ,737
+46,MAO,Manaus,3:10 AM ,76F 
+47,REC,Recife,4:10 AM ,320
+48,REC,Recife,4:10 AM ,320
+49,REC,Recife,4:10 AM ,320
+50,DOH,Doha,4:15 AM ,77L 
+51,PTY,Panama City,4:30 AM ,738
+52,FOR,Fortaleza,5:00 AM ,738
+53,JDO,Juazeiro Do Norte,5:00 AM ,318
+54,JDO,Juazeiro Do Norte,5:00 AM ,318
+55,IST,Istanbul,5:15 AM ,77W 
+56,REC,Recife,5:25 AM ,738
+57,MVD,Montevideo,5:40 AM ,320
+58,MVD,Montevideo,5:40 AM ,320
+59,VIX,Vitoria,5:50 AM ,738
+60,SDU,Rio De Janeiro,5:55 AM ,E90 
+61,SDU,Rio De Janeiro,6:00 AM ,738
+62,BSB,Brasilia,6:05 AM ,E95 
+66,SSA,Salvador,6:10 AM ,320
+67,SSA,Salvador,6:10 AM ,320
+68,CGB,Cuiaba,6:10 AM ,318
+69,CGB,Cuiaba,6:10 AM ,318
+70,POA,Porto Alegre,6:10 AM ,E95 
+71,SSA,Salvador,6:15 AM ,738
+72,CMN,Casablanca,6:15 AM ,763
+73,VIX,Vitoria,6:20 AM ,E95 
+74,PTY,Panama City,6:20 AM ,738
+75,CNF,Belo Horizonte,6:35 AM ,E95 
+76,GIG,Rio De Janeiro,6:35 AM ,738
+77,GIG,Rio De Janeiro,6:35 AM ,738
+78,REC,Recife,6:35 AM ,320
+79,REC,Recife,6:35 AM ,320
+80,CWB,Curitiba,6:40 AM ,E95 
+81,REC,Recife,6:40 AM ,321
+82,REC,Recife,6:40 AM ,321
+83,REC,Recife,6:40 AM ,321
+84,POA,Porto Alegre,6:45 AM ,738
+85,AEP,Buenos Aires,6:50 AM ,737
+86,AEP,Buenos Aires,6:50 AM ,737
+87,FLN,Florianopolis,6:55 AM ,738
+88,FOR,Fortaleza,6:55 AM ,320
+89,FOR,Fortaleza,6:55 AM ,320
+90,SSA,Salvador,7:00 AM ,738
+91,BSB,Brasilia,7:00 AM ,738
+92,VIX,Vitoria,7:05 AM ,738
+103,CWB,Curitiba,7:10 AM ,320
+104,CWB,Curitiba,7:10 AM ,320
+105,CWB,Curitiba,7:10 AM ,320
+106,GIG,Rio De Janeiro,7:10 AM ,320
+107,GIG,Rio De Janeiro,7:10 AM ,320
+108,GIG,Rio De Janeiro,7:10 AM ,320
+109,GIG,Rio De Janeiro,7:10 AM ,320
+110,NAT,Natal,7:10 AM ,321
+111,NAT,Natal,7:10 AM ,321
+112,LIM,Lima,7:10 AM ,321
+113,LIM,Lima,7:10 AM ,321
+114,LIM,Lima,7:10 AM ,321
+115,CGR,Campo Grande,7:25 AM ,73G 
+116,CGR,Campo Grande,7:25 AM ,73G 
+117,NVT,Navegantes,7:25 AM ,E95 
+118,SCL,Santiago,7:25 AM ,773
+119,SCL,Santiago,7:25 AM ,773
+120,GYN,Goiania,7:30 AM ,318
+121,POA,Porto Alegre,7:35 AM ,100
+122,SSA,Salvador,7:40 AM ,320
+123,SSA,Salvador,7:40 AM ,320
+124,ASU,Asuncion,7:40 AM ,320
+125,ASU,Asuncion,7:40 AM ,320
+126,SDU,Rio De Janeiro,7:50 AM ,738
+127,FLN,Florianopolis,7:50 AM ,320
+128,FLN,Florianopolis,7:50 AM ,320
+129,FLN,Florianopolis,7:50 AM ,320
+130,FLN,Florianopolis,7:50 AM ,320
+131,RAO,Ribeirao Preto,7:50 AM ,AT7 
+132,EZE,Buenos Aires,7:55 AM ,330
+133,EZE,Buenos Aires,7:55 AM ,330
+134,EZE,Buenos Aires,7:55 AM ,330
+135,FLN,Florianopolis,7:55 AM ,738
+136,FLN,Florianopolis,7:55 AM ,738
+137,POA,Porto Alegre,7:55 AM ,73G 
+138,CNF,Belo Horizonte,8:00 AM ,738
+139,CGR,Campo Grande,8:00 AM ,320
+140,RAO,Ribeirao Preto,8:00 AM ,AT7 
+141,SSA,Salvador,8:05 AM ,321
+142,SSA,Salvador,8:05 AM ,321
+143,SSA,Salvador,8:05 AM ,321
+144,SSA,Salvador,8:05 AM ,321
+145,AEP,Buenos Aires,8:05 AM ,320
+146,GIG,Rio De Janeiro,8:05 AM ,320
+147,GIG,Rio De Janeiro,8:05 AM ,320
+148,GIG,Rio De Janeiro,8:05 AM ,320
+149,GIG,Rio De Janeiro,8:05 AM ,320
+168,LDB,Londrina,8:10 AM ,320
+169,GYN,Goiania,8:10 AM ,738
+170,GYN,Goiania,8:10 AM ,738
+171,GYN,Goiania,8:10 AM ,738
+172,POA,Porto Alegre,8:10 AM ,320
+173,POA,Porto Alegre,8:10 AM ,320
+174,POA,Porto Alegre,8:10 AM ,320
+175,UDI,Uberlandia,8:15 AM ,AT7 
+176,UDI,Uberlandia,8:15 AM ,AT7 
+177,GYN,Goiania,8:15 AM ,320
+178,GYN,Goiania,8:15 AM ,320
+179,GYN,Goiania,8:15 AM ,320
+180,BSB,Brasilia,8:15 AM ,321
+181,BSB,Brasilia,8:15 AM ,321
+182,BSB,Brasilia,8:15 AM ,321
+183,BSB,Brasilia,8:15 AM ,321
+184,CWB,Curitiba,8:20 AM ,738
+185,CWB,Curitiba,8:20 AM ,738
+186,SCL,Santiago,8:20 AM ,319
+187,VIX,Vitoria,8:25 AM ,320
+188,VIX,Vitoria,8:25 AM ,320
+189,CNF,Belo Horizonte,8:25 AM ,321
+190,CNF,Belo Horizonte,8:25 AM ,321
+191,CNF,Belo Horizonte,8:25 AM ,321
+192,CNF,Belo Horizonte,8:25 AM ,321
+193,GIG,Rio De Janeiro,8:25 AM ,738
+194,SDU,Rio De Janeiro,8:30 AM ,E95 
+195,MVD,Montevideo,8:30 AM ,320
+196,ROS,Rosario,8:30 AM ,320
+197,REC,Recife,8:40 AM ,321
+198,REC,Recife,8:40 AM ,321
+199,REC,Recife,8:40 AM ,321
+200,REC,Recife,8:40 AM ,321
+201,POA,Porto Alegre,8:40 AM ,E95 
+202,FOR,Fortaleza,8:45 AM ,320
+203,FOR,Fortaleza,8:45 AM ,320
+204,FOR,Fortaleza,8:45 AM ,320
+205,PLU,Belo Horizonte,8:45 AM ,AT7 
+206,SDU,Rio De Janeiro,8:50 AM ,73G 
+207,LIM,Lima,8:55 AM ,763
+208,LIM,Lima,8:55 AM ,763
+209,RAO,Ribeirao Preto,8:55 AM ,319
+210,CWB,Curitiba,9:00 AM ,320
+211,CWB,Curitiba,9:00 AM ,320
+212,CWB,Curitiba,9:00 AM ,320
+213,CWB,Curitiba,9:00 AM ,320
+214,CWB,Curitiba,9:00 AM ,320
+215,CWB,Curitiba,9:00 AM ,320
+216,CWB,Curitiba,9:00 AM ,320
+217,IGU,Iguassu Falls,9:00 AM ,320
+218,IGU,Iguassu Falls,9:00 AM ,320
+219,IGU,Iguassu Falls,9:00 AM ,320
+220,IGU,Iguassu Falls,9:00 AM ,320
+221,IGU,Iguassu Falls,9:00 AM ,320
+222,IGU,Iguassu Falls,9:00 AM ,320
+223,CNF,Belo Horizonte,9:05 AM ,E95 
+224,SCL,Santiago,9:05 AM ,320
+225,SCL,Santiago,9:05 AM ,320
+245,BSB,Brasilia,9:10 AM ,320
+246,BSB,Brasilia,9:10 AM ,320
+247,BSB,Brasilia,9:10 AM ,320
+248,AEP,Buenos Aires,9:15 AM ,738
+249,AEP,Buenos Aires,9:15 AM ,738
+250,POA,Porto Alegre,9:15 AM ,321
+251,POA,Porto Alegre,9:15 AM ,321
+252,POA,Porto Alegre,9:15 AM ,321
+253,POA,Porto Alegre,9:15 AM ,321
+254,SSA,Salvador,9:20 AM ,738
+255,SSA,Salvador,9:20 AM ,738
+256,SSA,Salvador,9:20 AM ,738
+257,CGB,Cuiaba,9:20 AM ,738
+258,CGB,Cuiaba,9:20 AM ,738
+259,CGB,Cuiaba,9:20 AM ,738
+260,BSB,Brasilia,9:25 AM ,73G 
+261,REC,Recife,9:25 AM ,E95 
+262,BOG,Bogota,9:30 AM ,330
+263,MAO,Manaus,9:30 AM ,763
+264,MAO,Manaus,9:30 AM ,763
+265,MAO,Manaus,9:30 AM ,763
+266,REC,Recife,9:30 AM ,738
+267,REC,Recife,9:30 AM ,738
+268,FOR,Fortaleza,9:40 AM ,321
+269,FOR,Fortaleza,9:40 AM ,321
+270,FOR,Fortaleza,9:40 AM ,321
+271,FOR,Fortaleza,9:40 AM ,321
+272,FOR,Fortaleza,9:40 AM ,321
+273,FOR,Fortaleza,9:40 AM ,738
+274,FOR,Fortaleza,9:40 AM ,738
+275,FOR,Fortaleza,9:40 AM ,738
+276,FOR,Fortaleza,9:40 AM ,738
+277,CNF,Belo Horizonte,9:50 AM ,73G 
+278,CNF,Belo Horizonte,9:50 AM ,73G 
+279,CNF,Belo Horizonte,9:50 AM ,73G 
+280,CNF,Belo Horizonte,9:50 AM ,73G 
+281,CNF,Belo Horizonte,9:50 AM ,73G 
+282,CNF,Belo Horizonte,9:55 AM ,E90 
+283,GYN,Goiania,9:55 AM ,E95 
+284,SSA,Salvador,10:05 AM ,318
+288,MAO,Manaus,10:10 AM ,738
+289,MAO,Manaus,10:10 AM ,738
+290,MAO,Manaus,10:10 AM ,738
+291,MAO,Manaus,10:10 AM ,738
+292,MAO,Manaus,10:10 AM ,738
+293,MCZ,Maceio,10:10 AM ,738
+294,MCZ,Maceio,10:10 AM ,738
+295,NAT,Natal,10:15 AM ,738
+296,NAT,Natal,10:15 AM ,738
+297,NAT,Natal,10:15 AM ,738
+298,NAT,Natal,10:15 AM ,738
+299,SDU,Rio De Janeiro,10:20 AM ,E90 
+300,CGB,Cuiaba,10:20 AM ,E95 
+301,BEL,Belem,10:20 AM ,73G 
+302,BEL,Belem,10:20 AM ,73G 
+303,BEL,Belem,10:20 AM ,73G 
+304,MVD,Montevideo,10:25 AM ,738
+305,MVD,Montevideo,10:25 AM ,738
+306,SCL,Santiago,10:25 AM ,738
+307,MIA,Miami,10:30 AM ,773
+308,MIA,Miami,10:30 AM ,773
+309,MIA,Miami,10:30 AM ,773
+310,REC,Recife,10:30 AM ,738
+311,REC,Recife,10:30 AM ,738
+312,REC,Recife,10:30 AM ,738
+313,SDU,Rio De Janeiro,10:35 AM ,738
+314,SDU,Rio De Janeiro,10:35 AM ,738
+315,AJU,Aracaju,10:35 AM ,738
+316,AJU,Aracaju,10:35 AM ,738
+317,CWB,Curitiba,10:35 AM ,E95 
+318,SLZ,Sao Luiz,10:40 AM ,320
+319,SLZ,Sao Luiz,10:40 AM ,320
+320,BEL,Belem,10:40 AM ,320
+321,BEL,Belem,10:40 AM ,320
+322,SSA,Salvador,10:45 AM ,320
+323,SSA,Salvador,10:45 AM ,320
+324,SSA,Salvador,10:45 AM ,320
+325,SSA,Salvador,10:45 AM ,320
+326,BSB,Brasilia,10:50 AM ,73G 
+327,BSB,Brasilia,10:50 AM ,73G 
+328,BSB,Brasilia,10:50 AM ,73G 
+329,BSB,Brasilia,10:50 AM ,73G 
+330,VDC,Vitoria Da Conquista,10:55 AM ,AT7 
+331,VDC,Vitoria Da Conquista,10:55 AM ,AT7 
+332,FLN,Florianopolis,10:55 AM ,318
+333,FLN,Florianopolis,10:55 AM ,318
+334,FLN,Florianopolis,10:55 AM ,318
+335,CWB,Curitiba,10:55 AM ,738
+336,CWB,Curitiba,10:55 AM ,738
+337,CWB,Curitiba,10:55 AM ,738
+338,CWB,Curitiba,10:55 AM ,738
+339,CWB,Curitiba,10:55 AM ,738
+340,VVI,Santa Cruz,11:05 AM ,738
+341,AJU,Aracaju,11:05 AM ,320
+342,AJU,Aracaju,11:05 AM ,320
+343,POA,Porto Alegre,11:05 AM ,E95 
+358,POA,Porto Alegre,11:10 AM ,738
+359,POA,Porto Alegre,11:10 AM ,738
+360,POA,Porto Alegre,11:10 AM ,738
+361,POA,Porto Alegre,11:10 AM ,738
+362,CCS,Caracas,11:15 AM ,738
+363,IGU,Iguassu Falls,11:15 AM ,738
+364,IGU,Iguassu Falls,11:15 AM ,738
+365,IGU,Iguassu Falls,11:15 AM ,738
+366,IGU,Iguassu Falls,11:15 AM ,738
+367,NAT,Natal,11:15 AM ,321
+368,NAT,Natal,11:15 AM ,321
+369,FOR,Fortaleza,11:20 AM ,320
+370,GIG,Rio De Janeiro,11:25 AM ,73G 
+371,GIG,Rio De Janeiro,11:25 AM ,73G 
+372,BSB,Brasilia,11:30 AM ,E95 
+373,REC,Recife,11:30 AM ,320
+374,REC,Recife,11:30 AM ,320
+375,JPA,Joao Pessoa,11:35 AM ,320
+376,JPA,Joao Pessoa,11:35 AM ,320
+377,AEP,Buenos Aires,11:40 AM ,E90 
+378,AEP,Buenos Aires,11:40 AM ,E90 
+379,GIG,Rio De Janeiro,11:55 AM ,320
+380,GIG,Rio De Janeiro,11:55 AM ,320
+381,BPS,Porto Seguro,12:00 PM ,320
+382,BPS,Porto Seguro,12:00 PM ,320
+383,PLU,Belo Horizonte,12:00 PM ,AT7 
+384,CGR,Campo Grande,12:05 PM ,E95 
+391,SSA,Salvador,12:10 PM ,738
+392,SSA,Salvador,12:10 PM ,738
+393,EZE,Buenos Aires,12:15 PM ,320
+394,EZE,Buenos Aires,12:15 PM ,320
+395,AEP,Buenos Aires,12:15 PM ,320
+396,AEP,Buenos Aires,12:15 PM ,320
+397,CAC,Cascavel,12:20 PM ,AT7 
+398,CAC,Cascavel,12:20 PM ,AT7 
+399,GIG,Rio De Janeiro,12:20 PM ,319
+400,GIG,Rio De Janeiro,12:20 PM ,319
+401,GIG,Rio De Janeiro,12:20 PM ,319
+402,VIX,Vitoria,12:25 PM ,738
+403,VIX,Vitoria,12:25 PM ,738
+404,VIX,Vitoria,12:25 PM ,738
+405,VIX,Vitoria,12:25 PM ,738
+406,SSA,Salvador,12:25 PM ,321
+407,SSA,Salvador,12:25 PM ,321
+408,SSA,Salvador,12:25 PM ,321
+409,CWB,Curitiba,12:30 PM ,320
+410,CWB,Curitiba,12:30 PM ,320
+411,CWB,Curitiba,12:30 PM ,320
+412,CWB,Curitiba,12:30 PM ,320
+413,RAO,Ribeirao Preto,12:30 PM ,AT7 
+414,RAO,Ribeirao Preto,12:30 PM ,AT7 
+415,POA,Porto Alegre,12:35 PM ,318
+416,POA,Porto Alegre,12:35 PM ,318
+417,POA,Porto Alegre,12:35 PM ,E95 
+418,FLN,Florianopolis,12:40 PM ,738
+419,FLN,Florianopolis,12:40 PM ,738
+420,FLN,Florianopolis,12:40 PM ,738
+421,SCL,Santiago,12:40 PM ,320
+422,SCL,Santiago,12:40 PM ,320
+423,BSB,Brasilia,12:50 PM ,320
+424,BSB,Brasilia,12:50 PM ,320
+425,BSB,Brasilia,12:50 PM ,320
+426,BSB,Brasilia,12:50 PM ,320
+427,VIX,Vitoria,12:55 PM ,E90 
+428,CNF,Belo Horizonte,12:55 PM ,320
+429,CNF,Belo Horizonte,12:55 PM ,320
+430,CNF,Belo Horizonte,12:55 PM ,320
+431,CNF,Belo Horizonte,12:55 PM ,320
+432,CNF,Belo Horizonte,12:55 PM ,320
+433,CNF,Belo Horizonte,12:55 PM ,320
+434,CGR,Campo Grande,1:00 PM ,738
+435,CGR,Campo Grande,1:00 PM ,738
+436,FOR,Fortaleza,1:00 PM ,320
+437,FOR,Fortaleza,1:00 PM ,320
+438,FOR,Fortaleza,1:00 PM ,320
+439,FOR,Fortaleza,1:00 PM ,320
+440,FOR,Fortaleza,1:00 PM ,320
+441,ASU,Asuncion,1:00 PM ,73G 
+442,ASU,Asuncion,1:00 PM ,73G 
+443,MCZ,Maceio,1:00 PM ,321
+444,MCZ,Maceio,1:00 PM ,321
+445,PFB,Passo Fundo,1:05 PM ,100
+446,PFB,Passo Fundo,1:05 PM ,100
+467,SSA,Salvador,1:10 PM ,320
+468,SSA,Salvador,1:10 PM ,320
+469,SSA,Salvador,1:10 PM ,320
+470,PTY,Panama City,1:15 PM ,738
+471,AEP,Buenos Aires,1:20 PM ,738
+472,AEP,Buenos Aires,1:20 PM ,738
+473,IGU,Iguassu Falls,1:20 PM ,320
+474,IGU,Iguassu Falls,1:20 PM ,320
+475,IGU,Iguassu Falls,1:20 PM ,320
+476,IGU,Iguassu Falls,1:20 PM ,320
+477,IGU,Iguassu Falls,1:20 PM ,320
+478,POA,Porto Alegre,1:20 PM ,738
+479,POA,Porto Alegre,1:20 PM ,738
+480,NVT,Navegantes,1:25 PM ,73G 
+481,NVT,Navegantes,1:25 PM ,73G 
+482,NVT,Navegantes,1:25 PM ,73G 
+483,POA,Porto Alegre,1:25 PM ,320
+484,POA,Porto Alegre,1:25 PM ,320
+485,POA,Porto Alegre,1:25 PM ,320
+486,POA,Porto Alegre,1:25 PM ,320
+487,POA,Porto Alegre,1:25 PM ,320
+488,POA,Porto Alegre,1:25 PM ,320
+489,FOR,Fortaleza,1:35 PM ,738
+490,CGB,Cuiaba,1:40 PM ,738
+491,SDU,Rio De Janeiro,1:50 PM ,E90 
+492,LDB,Londrina,1:50 PM ,738
+493,LDB,Londrina,1:50 PM ,738
+494,LDB,Londrina,1:50 PM ,738
+495,GYN,Goiania,1:50 PM ,738
+496,GYN,Goiania,1:50 PM ,738
+497,GYN,Goiania,1:50 PM ,738
+498,GYN,Goiania,1:50 PM ,738
+499,GYN,Goiania,1:50 PM ,738
+500,REC,Recife,1:50 PM ,321
+501,REC,Recife,1:50 PM ,321
+502,REC,Recife,1:50 PM ,321
+503,REC,Recife,1:50 PM ,321
+504,CWB,Curitiba,1:55 PM ,E90 
+505,GIG,Rio De Janeiro,1:55 PM ,320
+506,GIG,Rio De Janeiro,1:55 PM ,320
+507,GIG,Rio De Janeiro,1:55 PM ,320
+508,GIG,Rio De Janeiro,1:55 PM ,320
+509,CNF,Belo Horizonte,2:00 PM ,E95 
+510,FLN,Florianopolis,2:05 PM ,738
+511,FLN,Florianopolis,2:05 PM ,738
+520,CWB,Curitiba,2:10 PM ,738
+521,LAX,Los Angeles,2:10 PM ,77W 
+522,GYN,Goiania,2:10 PM ,318
+523,AEP,Buenos Aires,2:15 PM ,E90 
+524,AEP,Buenos Aires,2:15 PM ,E90 
+525,BSB,Brasilia,2:15 PM ,738
+526,GIG,Rio De Janeiro,2:20 PM ,738
+527,GIG,Rio De Janeiro,2:20 PM ,738
+528,POA,Porto Alegre,2:25 PM ,320
+529,POA,Porto Alegre,2:25 PM ,320
+530,POA,Porto Alegre,2:25 PM ,320
+531,POA,Porto Alegre,2:25 PM ,320
+532,UDI,Uberlandia,2:35 PM ,73G 
+533,UDI,Uberlandia,2:35 PM ,73G 
+534,SSA,Salvador,2:45 PM ,E95 
+535,VIX,Vitoria,2:50 PM ,738
+536,VIX,Vitoria,2:50 PM ,738
+537,CNF,Belo Horizonte,2:50 PM ,73G 
+538,BSB,Brasilia,2:55 PM ,320
+539,BSB,Brasilia,2:55 PM ,320
+540,BSB,Brasilia,2:55 PM ,320
+541,BSB,Brasilia,2:55 PM ,320
+542,CNF,Belo Horizonte,3:00 PM ,E90 
+543,SDU,Rio De Janeiro,3:05 PM ,E95 
+544,FOR,Fortaleza,3:05 PM ,321
+545,FOR,Fortaleza,3:05 PM ,321
+546,FOR,Fortaleza,3:05 PM ,321
+547,CWB,Curitiba,3:55 PM ,738
+548,SCL,Santiago,3:55 PM ,763
+549,SCL,Santiago,3:55 PM ,763
+550,SCL,Santiago,3:55 PM ,763
+551,JOI,Joinville,4:05 PM ,319
+552,MAD,Madrid,4:05 PM ,332
+553,REC,Recife,4:05 PM ,738
+554,REC,Recife,4:05 PM ,738
+555,REC,Recife,4:05 PM ,738
+556,REC,Recife,4:05 PM ,321
+557,REC,Recife,4:05 PM ,321
+558,REC,Recife,4:05 PM ,321
+559,SDU,Rio De Janeiro,4:15 PM ,E90 
+560,BSB,Brasilia,4:15 PM ,738
+561,BSB,Brasilia,4:15 PM ,738
+562,REC,Recife,4:15 PM ,320
+563,REC,Recife,4:15 PM ,320
+564,POA,Porto Alegre,4:20 PM ,E95 
+565,CGR,Campo Grande,4:25 PM ,320
+566,CGR,Campo Grande,4:25 PM ,320
+567,GYN,Goiania,4:30 PM ,320
+568,GYN,Goiania,4:30 PM ,320
+569,GYN,Goiania,4:30 PM ,320
+570,GYN,Goiania,4:30 PM ,320
+571,POA,Porto Alegre,4:35 PM ,738
+572,SDU,Rio De Janeiro,4:35 PM ,73G 
+573,FLN,Florianopolis,4:40 PM ,318
+574,FLN,Florianopolis,4:40 PM ,318
+575,POA,Porto Alegre,4:40 PM ,321
+576,POA,Porto Alegre,4:40 PM ,321
+577,BSB,Brasilia,4:45 PM ,320
+578,BSB,Brasilia,4:45 PM ,320
+579,CGB,Cuiaba,4:50 PM ,320
+580,REC,Recife,4:50 PM ,320
+581,REC,Recife,4:50 PM ,320
+582,FCO,Rome,4:55 PM ,772
+583,CGB,Cuiaba,4:55 PM ,73G 
+584,CNF,Belo Horizonte,5:05 PM ,738
+585,MAD,Madrid,5:05 PM ,342
+586,MAD,Madrid,5:05 PM ,342
+593,SSA,Salvador,5:10 PM ,738
+594,SDU,Rio De Janeiro,5:10 PM ,E95 
+595,GIG,Rio De Janeiro,5:10 PM ,738
+596,GIG,Rio De Janeiro,5:10 PM ,738
+597,LDB,Londrina,5:15 PM ,320
+598,NAT,Natal,5:15 PM ,738
+599,SCL,Santiago,5:20 PM ,787
+600,SCL,Santiago,5:20 PM ,787
+601,SCL,Santiago,5:20 PM ,787
+602,POA,Porto Alegre,5:20 PM ,100
+603,POA,Porto Alegre,5:20 PM ,100
+604,POA,Porto Alegre,5:20 PM ,100
+605,EZE,Buenos Aires,5:30 PM ,320
+606,CNF,Belo Horizonte,5:30 PM ,320
+607,CNF,Belo Horizonte,5:30 PM ,320
+608,CNF,Belo Horizonte,5:30 PM ,320
+609,CNF,Belo Horizonte,5:30 PM ,320
+610,CNF,Belo Horizonte,5:30 PM ,320
+611,BPS,Porto Seguro,5:30 PM ,73G 
+612,MCZ,Maceio,5:30 PM ,738
+613,CGB,Cuiaba,5:35 PM ,318
+614,CGB,Cuiaba,5:35 PM ,318
+615,CGB,Cuiaba,5:35 PM ,318
+616,VIX,Vitoria,5:40 PM ,E95 
+617,FLN,Florianopolis,5:40 PM ,320
+618,FLN,Florianopolis,5:40 PM ,320
+619,FLN,Florianopolis,5:40 PM ,320
+620,FLN,Florianopolis,5:40 PM ,320
+621,FLN,Florianopolis,5:40 PM ,320
+622,FLN,Florianopolis,5:40 PM ,320
+623,SSA,Salvador,5:45 PM ,320
+624,SSA,Salvador,5:45 PM ,320
+625,GIG,Rio De Janeiro,5:45 PM ,320
+626,GIG,Rio De Janeiro,5:45 PM ,320
+627,GIG,Rio De Janeiro,5:45 PM ,320
+628,GIG,Rio De Janeiro,5:45 PM ,320
+629,GIG,Rio De Janeiro,5:45 PM ,320
+630,GIG,Rio De Janeiro,5:45 PM ,320
+631,GYN,Goiania,5:45 PM ,73G 
+632,GYN,Goiania,5:45 PM ,73G 
+633,LIS,Lisbon,5:45 PM ,332
+634,RAO,Ribeirao Preto,5:50 PM ,AT7 
+635,RAO,Ribeirao Preto,5:50 PM ,AT7 
+636,SSA,Salvador,5:55 PM ,320
+637,SSA,Salvador,5:55 PM ,320
+638,SSA,Salvador,5:55 PM ,320
+639,SCL,Santiago,5:55 PM ,319
+640,CWB,Curitiba,6:00 PM ,E95 
+641,NVT,Navegantes,6:00 PM ,73G 
+642,LHR,London,6:05 PM ,744
+643,LHR,London,6:05 PM ,744
+652,FOR,Fortaleza,6:10 PM ,320
+653,FOR,Fortaleza,6:10 PM ,320
+654,VIX,Vitoria,6:15 PM ,73G 
+655,CDG,Paris,6:15 PM ,77W 
+656,GIG,Rio De Janeiro,6:20 PM ,318
+657,GIG,Rio De Janeiro,6:20 PM ,318
+658,BSB,Brasilia,6:20 PM ,E95 
+659,SDU,Rio De Janeiro,6:20 PM ,738
+660,PLU,Belo Horizonte,6:25 PM ,AT7 
+661,JNB,Johannesburg,6:30 PM ,332
+662,JNB,Johannesburg,6:30 PM ,332
+663,CGB,Cuiaba,6:35 PM ,E90 
+664,NVT,Navegantes,6:35 PM ,E95 
+665,VDC,Vitoria Da Conquista,6:45 PM ,AT7 
+666,GIG,Rio De Janeiro,6:45 PM ,738
+667,GIG,Rio De Janeiro,6:45 PM ,738
+668,REC,Recife,6:45 PM ,738
+669,SDU,Rio De Janeiro,6:50 PM ,738
+670,EZE,Buenos Aires,6:50 PM ,77L 
+671,CNF,Belo Horizonte,6:50 PM ,E95 
+672,SCL,Santiago,6:50 PM ,320
+673,SCL,Santiago,6:50 PM ,320
+674,VDC,Vitoria Da Conquista,6:55 PM ,AT7 
+675,GYN,Goiania,6:55 PM ,E95 
+676,BEL,Belem,7:00 PM ,320
+677,BEL,Belem,7:00 PM ,320
+678,MUC,Munich,7:00 PM ,346
+679,MUC,Munich,7:00 PM ,346
+680,MUC,Munich,7:00 PM ,346
+688,SDU,Rio De Janeiro,7:10 PM ,E95 
+689,AEP,Buenos Aires,7:25 PM ,738
+690,AEP,Buenos Aires,7:25 PM ,738
+691,AEP,Buenos Aires,7:25 PM ,320
+692,CGR,Campo Grande,7:25 PM ,E95 
+693,MCZ,Maceio,7:30 PM ,318
+694,GIG,Rio De Janeiro,7:35 PM ,319
+695,GIG,Rio De Janeiro,7:35 PM ,319
+696,GIG,Rio De Janeiro,7:35 PM ,319
+697,GIG,Rio De Janeiro,7:35 PM ,319
+698,GIG,Rio De Janeiro,7:35 PM ,319
+699,GIG,Rio De Janeiro,7:40 PM ,738
+700,GIG,Rio De Janeiro,7:40 PM ,738
+701,GIG,Rio De Janeiro,7:40 PM ,738
+702,GIG,Rio De Janeiro,7:40 PM ,738
+703,CWB,Curitiba,7:45 PM ,320
+704,CWB,Curitiba,7:45 PM ,320
+705,CWB,Curitiba,7:45 PM ,320
+706,CWB,Curitiba,7:45 PM ,320
+707,FRA,Frankfurt,7:45 PM ,74H 
+708,FRA,Frankfurt,7:45 PM ,74H 
+709,FRA,Frankfurt,7:45 PM ,74H 
+710,FRA,Frankfurt,7:45 PM ,74H 
+711,REC,Recife,7:45 PM ,321
+712,REC,Recife,7:45 PM ,321
+713,REC,Recife,7:45 PM ,321
+714,POA,Porto Alegre,7:45 PM ,320
+715,POA,Porto Alegre,7:45 PM ,320
+716,POA,Porto Alegre,7:45 PM ,320
+717,POA,Porto Alegre,7:45 PM ,320
+718,SSA,Salvador,7:50 PM ,738
+719,SSA,Salvador,7:50 PM ,738
+720,SSA,Salvador,7:50 PM ,738
+721,SSA,Salvador,7:50 PM ,738
+722,SSA,Salvador,7:50 PM ,738
+723,FLN,Florianopolis,7:55 PM ,738
+724,FLN,Florianopolis,7:55 PM ,738
+725,FLN,Florianopolis,7:55 PM ,738
+726,FLN,Florianopolis,7:55 PM ,738
+727,FLN,Florianopolis,7:55 PM ,738
+728,FOR,Fortaleza,7:55 PM ,738
+729,FOR,Fortaleza,7:55 PM ,738
+730,FOR,Fortaleza,7:55 PM ,738
+731,REC,Recife,7:55 PM ,320
+732,SSA,Salvador,8:05 PM ,321
+733,SSA,Salvador,8:05 PM ,321
+734,SSA,Salvador,8:05 PM ,321
+735,SDU,Rio De Janeiro,8:05 PM ,738
+736,SDU,Rio De Janeiro,8:05 PM ,738
+737,SDU,Rio De Janeiro,8:05 PM ,738
+738,NAT,Natal,8:05 PM ,738
+739,MAO,Manaus,8:05 PM ,321
+740,MAO,Manaus,8:05 PM ,321
+741,MAO,Manaus,8:05 PM ,321
+742,REC,Recife,8:05 PM ,738
+743,REC,Recife,8:05 PM ,738
+744,REC,Recife,8:05 PM ,738
+745,REC,Recife,8:05 PM ,738
+769,EZE,Buenos Aires,8:10 PM ,320
+770,EZE,Buenos Aires,8:10 PM ,320
+771,GYN,Goiania,8:10 PM ,738
+772,GYN,Goiania,8:10 PM ,738
+773,GYN,Goiania,8:10 PM ,738
+774,GYN,Goiania,8:10 PM ,738
+775,BSB,Brasilia,8:20 PM ,73G 
+776,BSB,Brasilia,8:20 PM ,73G 
+777,BSB,Brasilia,8:20 PM ,73G 
+778,BSB,Brasilia,8:20 PM ,73G 
+779,EZE,Buenos Aires,8:25 PM ,77W 
+780,FOR,Fortaleza,8:25 PM ,320
+781,LIM,Lima,8:25 PM ,763
+782,LIM,Lima,8:25 PM ,763
+783,ZRH,Zurich,8:30 PM ,343
+784,ZRH,Zurich,8:30 PM ,343
+785,POA,Porto Alegre,8:30 PM ,E90 
+786,OPO,Porto,8:40 PM ,332
+787,SCL,Santiago,8:40 PM ,320
+788,SCL,Santiago,8:40 PM ,320
+789,AEP,Buenos Aires,8:45 PM ,E90 
+790,AEP,Buenos Aires,8:45 PM ,E90 
+791,AEP,Buenos Aires,8:45 PM ,E90 
+792,BSB,Brasilia,8:50 PM ,E95 
+793,NVT,Navegantes,8:50 PM ,73G 
+794,NVT,Navegantes,8:50 PM ,73G 
+795,NVT,Navegantes,8:50 PM ,73G 
+796,NVT,Navegantes,8:50 PM ,73G 
+797,MAO,Manaus,8:50 PM ,738
+798,MAO,Manaus,8:50 PM ,738
+799,MAO,Manaus,8:50 PM ,738
+800,MAO,Manaus,8:50 PM ,738
+801,MAO,Manaus,8:50 PM ,738
+802,REC,Recife,8:50 PM ,738
+803,SCL,Santiago,8:55 PM ,738
+804,MGF,Maringa,9:05 PM ,73G 
+805,MGF,Maringa,9:05 PM ,73G 
+806,MGF,Maringa,9:05 PM ,73G 
+811,CNF,Belo Horizonte,9:10 PM ,738
+812,CNF,Belo Horizonte,9:10 PM ,738
+813,CNF,Belo Horizonte,9:10 PM ,738
+814,CNF,Belo Horizonte,9:10 PM ,738
+815,CNF,Belo Horizonte,9:10 PM ,738
+816,CNF,Belo Horizonte,9:10 PM ,738
+817,AMS,Amsterdam,9:10 PM ,777
+818,CNF,Belo Horizonte,9:20 PM ,E90 
+819,CWB,Curitiba,9:20 PM ,E95 
+820,SDU,Rio De Janeiro,9:25 PM ,738
+821,SDU,Rio De Janeiro,9:25 PM ,738
+822,SDU,Rio De Janeiro,9:25 PM ,738
+823,CDG,Paris,9:25 PM ,77W 
+824,SSA,Salvador,9:30 PM ,320
+825,EZE,Buenos Aires,9:30 PM ,738
+826,EZE,Buenos Aires,9:30 PM ,738
+827,EZE,Buenos Aires,9:30 PM ,738
+828,CGB,Cuiaba,9:35 PM ,320
+829,CGB,Cuiaba,9:35 PM ,320
+830,COR,Cordoba,9:40 PM ,320
+831,BSB,Brasilia,9:40 PM ,738
+832,BSB,Brasilia,9:40 PM ,738
+833,BSB,Brasilia,9:40 PM ,738
+834,BSB,Brasilia,9:40 PM ,738
+835,POA,Porto Alegre,9:40 PM ,738
+836,POA,Porto Alegre,9:40 PM ,738
+837,POA,Porto Alegre,9:40 PM ,738
+838,POA,Porto Alegre,9:40 PM ,738
+839,POA,Porto Alegre,9:40 PM ,738
+840,FLN,Florianopolis,9:45 PM ,320
+841,MVD,Montevideo,9:45 PM ,320
+842,MVD,Montevideo,9:45 PM ,320
+843,MVD,Montevideo,9:45 PM ,320
+844,NAT,Natal,9:50 PM ,320
+845,NAT,Natal,9:50 PM ,320
+846,FLN,Florianopolis,9:55 PM ,73G 
+847,FLN,Florianopolis,9:55 PM ,73G 
+848,FLN,Florianopolis,9:55 PM ,73G 
+849,FLN,Florianopolis,9:55 PM ,73G 
+850,FLN,Florianopolis,9:55 PM ,73G 
+851,FLN,Florianopolis,9:55 PM ,73G 
+852,MCZ,Maceio,10:00 PM ,321
+853,SSA,Salvador,10:05 PM ,738
+854,SSA,Salvador,10:05 PM ,738
+855,SSA,Salvador,10:05 PM ,738
+856,SSA,Salvador,10:05 PM ,738
+857,SSA,Salvador,10:05 PM ,738
+858,SSA,Salvador,10:05 PM ,738
+859,CAC,Cascavel,10:05 PM ,AT7 
+860,CAC,Cascavel,10:05 PM ,AT7 
+876,FRA,Frankfurt,10:10 PM ,773
+877,FRA,Frankfurt,10:10 PM ,773
+878,RAO,Ribeirao Preto,10:10 PM ,AT7 
+879,BSB,Brasilia,10:15 PM ,320
+880,BSB,Brasilia,10:15 PM ,320
+881,BSB,Brasilia,10:15 PM ,320
+882,BSB,Brasilia,10:15 PM ,320
+883,MVD,Montevideo,10:15 PM ,738
+884,JFK,New York,10:20 PM ,764
+885,JFK,New York,10:20 PM ,764
+886,MXP,Milan,10:20 PM ,330
+887,AGT,Ciudad del Este,10:25 PM ,320
+888,AGT,Ciudad del Este,10:25 PM ,320
+889,FOR,Fortaleza,10:25 PM ,321
+890,FOR,Fortaleza,10:25 PM ,321
+891,POA,Porto Alegre,10:25 PM ,321
+892,POA,Porto Alegre,10:25 PM ,321
+893,POA,Porto Alegre,10:25 PM ,321
+894,POA,Porto Alegre,10:25 PM ,321
+895,YYZ,Toronto,10:30 PM ,77L 
+896,CWB,Curitiba,10:30 PM ,320
+897,CWB,Curitiba,10:30 PM ,320
+898,CWB,Curitiba,10:30 PM ,320
+899,CWB,Curitiba,10:30 PM ,320
+900,CWB,Curitiba,10:30 PM ,738
+901,CWB,Curitiba,10:30 PM ,738
+902,CWB,Curitiba,10:30 PM ,738
+903,CWB,Curitiba,10:30 PM ,738
+904,CWB,Curitiba,10:30 PM ,738
+905,AJU,Aracaju,10:35 PM ,738
+906,AJU,Aracaju,10:35 PM ,738
+907,AJU,Aracaju,10:35 PM ,738
+908,CDG,Paris,10:35 PM ,773
+909,CDG,Paris,10:35 PM ,773
+910,CDG,Paris,10:35 PM ,773
+911,CNF,Belo Horizonte,10:35 PM ,320
+912,CNF,Belo Horizonte,10:35 PM ,320
+913,CNF,Belo Horizonte,10:35 PM ,320
+914,CNF,Belo Horizonte,10:35 PM ,320
+915,GIG,Rio De Janeiro,10:35 PM ,320
+916,GIG,Rio De Janeiro,10:35 PM ,320
+917,GIG,Rio De Janeiro,10:35 PM ,320
+918,GIG,Rio De Janeiro,10:35 PM ,320
+919,RAO,Ribeirao Preto,10:35 PM ,AT7 
+920,MAD,Madrid,10:40 PM ,763
+921,MIA,Miami,10:40 PM ,77W 
+922,MIA,Miami,10:40 PM ,77W 
+923,MIA,Miami,10:40 PM ,77W 
+924,AJU,Aracaju,10:45 PM ,320
+925,AJU,Aracaju,10:45 PM ,320
+926,BEL,Belem,10:45 PM ,738
+927,BEL,Belem,10:45 PM ,738
+928,BEL,Belem,10:45 PM ,738
+929,BEL,Belem,10:45 PM ,738
+930,MCZ,Maceio,10:45 PM ,321
+931,MCZ,Maceio,10:45 PM ,321
+932,DTW,Detroit,10:55 PM ,76W 
+933,DTW,Detroit,10:55 PM ,76W 
+934,JFK,New York,10:55 PM ,330
+935,EWR,Newark,11:00 PM ,764
+936,EWR,Newark,11:00 PM ,764
+937,ORD,Chicago,11:00 PM ,777
+938,ORD,Chicago,11:00 PM ,777
+939,MAO,Manaus,11:00 PM ,320
+940,MAO,Manaus,11:00 PM ,320
+941,MAO,Manaus,11:00 PM ,320
+942,CGB,Cuiaba,11:05 PM ,73G 
+943,CGB,Cuiaba,11:05 PM ,73G 
+944,CGB,Cuiaba,11:05 PM ,73G 
+958,JFK,New York,11:10 PM ,77W 
+959,JFK,New York,11:10 PM ,77W 
+960,JFK,New York,11:10 PM ,77W 
+961,JFK,New York,11:10 PM ,77W 
+962,JFK,New York,11:10 PM ,77W 
+963,SSA,Salvador,11:15 PM ,321
+964,SSA,Salvador,11:15 PM ,321
+965,THE,Teresina,11:15 PM ,320
+966,THE,Teresina,11:15 PM ,320
+967,JPA,Joao Pessoa,11:25 PM ,738
+968,JPA,Joao Pessoa,11:25 PM ,738
+969,JPA,Joao Pessoa,11:25 PM ,738
+970,ATL,Atlanta,11:25 PM ,764
+971,ATL,Atlanta,11:25 PM ,764
+972,IAH,Houston,11:30 PM ,777
+973,IAH,Houston,11:30 PM ,777
+974,MIA,Miami,11:30 PM ,773
+975,MIA,Miami,11:30 PM ,773
+976,MIA,Miami,11:30 PM ,773
+977,MEX,Mexico City,11:30 PM ,330
+978,MEX,Mexico City,11:30 PM ,330
+979,SLZ,Sao Luiz,11:35 PM ,738
+980,SLZ,Sao Luiz,11:35 PM ,738
+981,SLZ,Sao Luiz,11:35 PM ,738
+982,COR,Cordoba,11:40 PM ,738
+983,DFW,Dallas,11:40 PM ,77W 
+984,DFW,Dallas,11:40 PM ,77W 
+985,DFW,Dallas,11:40 PM ,77W 
+986,DFW,Dallas,11:40 PM ,77W 
+987,IGU,Iguassu Falls,11:40 PM ,738
+988,IGU,Iguassu Falls,11:40 PM ,738
+989,IGU,Iguassu Falls,11:40 PM ,738
+990,IGU,Iguassu Falls,11:40 PM ,738
+991,AUH,Abu Dhabi,11:40 PM ,346
+992,LHR,London,11:45 PM ,773
+993,LHR,London,11:45 PM ,773
+994,LHR,London,11:45 PM ,773
+995,JFK,New York,11:55 PM ,763
+996,JFK,New York,11:55 PM ,763
+997,FOR,Fortaleza,11:55 PM ,321
+998,MEX,Mexico City,11:55 PM ,777
+999,MEX,Mexico City,11:55 PM ,777

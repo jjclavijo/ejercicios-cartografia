@@ -1,0 +1,96 @@
+---
+title: 'Proyección polinómica: medidas de deformación y optimización'
+tipo: TP
+cursadas:
+- 2018-2
+categories:
+- deformación
+- direcciones principales
+- proyecciones polinómicas
+- optimización
+- planillas
+fuentes:
+- tps/2018-2/4-polinomicas/Parte1-Enunciado.md
+- tps/2018-2/4-polinomicas/Parte2-Enunciado.md
+---
+
+## Parte 1: medidas de deformación
+
+En este trabajo se construirá una proyección polinómica y se analizarán sobre ella las distintas medidas de la deformación que se estudian en la materia.
+
+### 1. Elija
+
+los coeficientes de una proyección polinómica que se ajuste a las expresiones que siguen:
+
+$$
+\begin{aligned}
+x &= a \varphi^3+b \varphi^2+c\varphi+d\lambda^3+e\lambda^2+f\lambda+g\varphi\lambda+h\varphi\lambda^2+i\varphi^2\lambda+j \\
+y &= k \varphi^3+l \varphi^2+m\varphi+n\lambda^3+o\lambda^2+p\lambda+q\varphi\lambda+r\varphi\lambda^2+s\varphi^2\lambda+t
+\end{aligned}
+$$
+
+teniendo en cuenta el criterio que sigue: para cada una de las ecuaciones al menos 4 coeficientes deben ser no nulos, entre ellos uno de los de segundo orden, uno de los de tercer orden y uno combinado.
+
+Realice la representación de una grilla de paralelos y meridianos en este sistema, y verifique que la misma no tenga puntos singulares donde los paralelos se crucen entre sí o los meridianos se corten en lugares adicionales al polo.
+
+### 2. Halle
+
+las derivadas de $x$ e $y$ con respecto a $\lambda$ y $\varphi$; luego calcule:
+
+- la fórmula para hallar el azimut de las direcciones fundamentales;
+- la fórmula para hallar la deformación lineal dada una coordenada de partida y el azimut de una dirección.
+
+### 3. Calcule,
+
+sobre 4 puntos tomados en forma arbitraria:
+
+- el azimut de las direcciones fundamentales;
+- la deformación lineal en ambas direcciones fundamentales;
+- la deformación de área.
+
+### 4. Utilice
+
+una integral y cambio de variables para calcular el área de un sector delimitado por dos paralelos y dos meridianos.
+
+Compare el resultado obtenido con el módulo de deformación de área en la zona.
+
+## Parte 2: optimización
+
+Continuando sobre lo desarrollado en la parte 1, y utilizando los recursos que se encuentran en el campus:
+
+### 1. Elija
+
+una zona de trabajo (puede ser un continente, un país, etc.) y obtenga información como para generar cartografía de base sobre ese territorio.
+La información mínima con la que debe contar es:
+
+- límite de la zona de trabajo;
+- líneas de fronteras;
+- principales ríos o cuerpos de agua notables;
+- ciudades más pobladas o puntos de interés.
+
+### 2. Construya
+
+una función de costo sobre un criterio bien definido, de forma que la optimización sobre esta función constituya una optimización de la representación en algún sentido.
+
+Por ejemplo, para determinado número de puntos homogéneamente distribuidos en el área de trabajo (conjunto $\mathcal{T}$) se define la función
+$$
+Z = \sum_{i\in\mathcal{T}} \left[1-m_{\text{área}}(i)\right]^2 .
+$$
+
+### 3. Utilice
+
+la función Solver de Excel para optimizar los parámetros de la proyección polinómica de forma que minimice su función de costo.
+Presente los coeficientes obtenidos y analice los residuos de la medida del costo en cada punto evaluado.
+
+### 4. Elabore
+
+con la proyección obtenida un mapa de la zona de trabajo.
+
+### 5. Investigue
+
+y desarrolle en una carilla: ¿cómo puede realizarse una optimización trabajando con polinomios pero partiendo de una condición de conformidad o equivalencia que debe ser mantenida?
+
+::: {.nota titulo="de la migración"}
+La parte 1 es una versión revisada del [TP de 2017-2 y 2018-1](../2017-2-polinomicas-deformacion/index.qmd).
+Las dos partes tienen fecha 16 de octubre de 2018.
+:::

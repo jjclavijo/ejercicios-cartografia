@@ -1,0 +1,57 @@
+---
+title: 'Proyecciones cónicas: medidas de deformación y optimización de Lambert secante'
+tipo: TP
+cursadas:
+- 2017-1
+categories:
+- proyecciones cónicas
+- deformación
+- Lambert
+- optimización
+- QGIS
+fuentes:
+- tps/2017-1/2-conicas-deformacion/Enunciado.md
+resources:
+- archivos/*
+---
+
+## Parte 1
+
+A partir de una retícula de meridianos y paralelos, representar:
+
+- para una proyección cónica equivalente tangente: una carta donde se represente en escala de color la deformación lineal máxima sobre cada división de la grilla (de 15° × 15°);
+- para una proyección cónica equidistante tangente: una carta donde se represente en escala de color la deformación de área neta sobre cada división de la grilla.
+
+Tomando como referencia una grilla de meridianos y paralelos espaciada en 15°, elegir cuatro sectores a distintas latitudes y calcular analíticamente:
+
+- el área de cada sector sobre la tierra, tomando como referencia un radio de 6370 km;
+- para una proyección cónica conforme tangente, el área de la representación de cada sector, con el mismo datum.
+
+Se debe usar en todos los casos el mismo paralelo de tangencia, a elección del grupo.
+
+## Parte 2
+
+Calcular los paralelos de secancia $\varphi_1$ y $\varphi_2$ de una proyección conforme cónica secante (de Lambert) que optimice la deformación neta de área de un continente:
+
+- grupo 1: América del Norte;
+- grupo 2: Europa;
+- grupo 3: Asia;
+- grupo 4: América del Sur;
+- grupo 5: África;
+- grupo 6: Oceanía.
+
+Una vez hallada la proyección deseada, realizar una representación cartográfica de la zona estudiada en dicha proyección.
+
+Notas:
+
+- En cada caso se debe tener en cuenta solo el área continental, no insular (por ejemplo, para Oceanía solo Australia).
+- Para realizar las cuentas se debe simplificar el continente en un polígono de hasta 10 lados y calcular el área con una integral, para utilizar como función de costo.
+- Para calcular el valor óptimo se puede utilizar un método aproximado, realizando un gráfico que represente la deformación en función de las dos variables a definir.
+
+::: {.nota titulo="archivos"}
+[`GrillaWKT.csv`](archivos/GrillaWKT.csv) es la retícula cada 15° con cada línea en formato WKT, lista para cargar en QGIS; [`GrillaKKT.ods`](archivos/GrillaKKT.ods), la planilla con que se armó, y [`Proyecto.qgs`](archivos/Proyecto.qgs), el proyecto de QGIS que la usa.
+:::
+
+::: {.nota titulo="de la migración"}
+El encabezado del original dice «2.º cuatrimestre 2017», pero estaba entre los TP de 2017-1.
+:::

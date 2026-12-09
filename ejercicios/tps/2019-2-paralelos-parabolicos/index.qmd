@@ -1,0 +1,35 @@
+---
+title: Un sistema de representación con paralelos parabólicos
+tipo: TP
+cursadas:
+- 2019-2
+categories:
+- proyecciones
+- condiciones de una proyección
+- elipses de Tissot
+- deformación
+fuentes:
+- tps/2019-2/1-parabolas/2019.2.1-parabolas.org
+---
+
+## Planteo
+
+En este trabajo práctico se trabajará con un sistema de representación que cumpla con las siguientes condiciones:
+
+1. Los paralelos se representan como parábolas, con simetría alrededor de un meridiano.
+2. Los meridianos son líneas rectas que confluyen al polo.
+3. La proyección se da en dos sectores, cuyos límites son:
+    - hoja 1: longitud $[MC-20°;\ MC+20°]$, latitud $[-40°;\ 0°]$;
+    - hoja 2: longitud $[MC-20°;\ MC+20°]$, latitud $[0°;\ 40°]$.
+4. Sobre los meridianos límite de la representación, los paralelos y meridianos son perpendiculares.
+
+## Ejercicios
+
+1. **Escriba** con expresiones matemáticas las restricciones que surgen del planteo.
+2. **Explique** qué restricciones adicionales debería agregar para que el problema esté unívocamente definido.
+3. **Elija** valores para las restricciones que propone y halle las expresiones del sistema resultante.
+4. **Elabore** una carta utilizando el sistema propuesto, que cuente con:
+    - líneas de costa;
+    - grilla de meridianos y paralelos;
+    - elipses de Tissot indicando la deformación cada 5°.
+5. **Calcule** la máxima deformación lineal de la representación y su ubicación.

@@ -1,0 +1,26 @@
+---
+title: 'Parámetros de una proyección: tres variantes sobre Sudamérica'
+tipo: TP
+cursadas:
+- 2016-2
+categories:
+- parámetros de proyección
+- deformación
+- QGIS
+- reproyección
+fuentes:
+- tps/2016-2/3-proyecciones/2016.2.3.proyecciones.md
+---
+
+Conceptos a utilizar: parámetros de una proyección; manejo y reproyección de capas vectoriales.
+
+Enlaces sugeridos: [Working with Projections](https://www.qgistutorials.com/es/docs/working_with_projections.html) (QGIS Tutorials) y el capítulo de [proyecciones del manual de QGIS](https://docs.qgis.org/latest/es/docs/user_manual/working_with_projections/working_with_projections.html).
+
+## Consigna
+
+Se trabaja partiendo de las capas vectoriales de [Natural Earth](https://www.naturalearthdata.com) de grilla (`ne_10m_graticules_5`) y de polígonos de tierra (`ne_10m_land`).
+
+- A partir de la proyección asignada por el docente, generar tres variantes modificando sus parámetros, teniendo en cuenta que la representación se realizará sobre el área continental sudamericana.
+- Generar una representación gráfica de la costa de Sudamérica y la grilla de paralelos y meridianos de la zona para cada una de las variantes generadas.
+- Superponer las salidas gráficas generadas (usando como referencia, por ejemplo, el centroide del polígono, y como referencia de orientación el meridiano que pasa por ese mismo punto), y comparar las distintas variantes.
+  La comparación debe hacerse tanto con valores medibles (área, distancias proyectadas entre puntos salientes, etc.) como con características cualitativas (por ejemplo, qué zonas se ven más afectadas por el cambio de parámetros, cuáles se deforman más, etc.).

@@ -1,0 +1,70 @@
+---
+title: 'Datos raster en una planilla: filtros, histogramas, curva de repartición y perfiles'
+tipo: Tutorial
+cursadas:
+- 2017-2
+categories:
+- raster
+- modelos de elevación
+- filtros
+- planillas
+fuentes:
+- tps/2017-2/ejclase-calbuco/Imagenes-Filtros-VLiviana.xlsx
+resources:
+- archivos/*
+---
+
+La planilla [`Imagenes-Filtros-VLiviana.xlsx`](archivos/Imagenes-Filtros-VLiviana.xlsx) sirve para aprender conceptos básicos del manejo de modelos de terreno y de datos raster de variables físicas en general.
+Cada hoja tiene su explicación; esto es un resumen.
+
+## Imagen
+
+La primera hoja es la copia de un modelo de elevación en formato ASCII (`soametopo.txt`, Sudamérica), dispuesta de forma que se pueda visualizar fácilmente con formato condicional.
+Con los parámetros del mismo archivo (`ncols`, `nrows`, `xllcorner`, `yllcorner`, tamaño de celda) se armaron columnas con las coordenadas y valores de cada píxel, tanto en el sistema píxel como en coordenadas geográficas.
+Las coordenadas píxel empiezan en la esquina superior izquierda en (1,1) y crecen hacia abajo y hacia la derecha.
+
+## Filtros
+
+El ejemplo más simple de procesamiento que se puede realizar sobre un dato raster es el filtrado a partir de una matriz de pesos; dentro de esta clase de algoritmos están los más comunes de suavizado.
+A cada píxel se le asigna el valor
+$$
+\frac{\sum A_{ij}\,X_{ij}}{\sum A_{ij}},
+$$
+donde $A_{ij}$ son factores adimensionales y $X_{ij}$ los valores del píxel y sus vecinos.
+Con una vecindad de 3 × 3 píxeles centrada en el píxel objetivo y todos los $A_{ij}$ iguales a 1, cada valor es el promedio del píxel y sus vecinos: el modelo se suaviza.
+La segunda hoja implementa el filtro de 3 × 3 y la tercera el de 5 × 5 (con coeficientes iguales suaviza más, porque incluye una vecindad más grande); en ambas se pueden modificar los coeficientes y ver el resultado (ver [Kernel (image processing)](https://en.wikipedia.org/wiki/Kernel_(image_processing)) para ejemplos de efectos).
+
+## Histogramas
+
+El histograma es la principal herramienta del análisis de imágenes y datos raster: un gráfico de valor contra frecuencia (porcentaje de ocurrencias) de los píxeles.
+Para construirlo:
+
+1. se elige una cantidad de intervalos equiespaciados entre el valor mínimo y el máximo de la imagen (30, en este caso);
+2. se cuenta el número de píxeles que corresponden a cada intervalo;
+3. se divide ese número por el total de píxeles;
+4. se grafica un punto en $x$: centro del intervalo, $y$: proporción de valores.
+
+La hoja hace los histogramas de la imagen y de los dos filtros, con los extremos de la primera para que sean comparables, y los superpone.
+Se distinguen dos picos: el de las alturas normales dentro del continente y el del fondo oceánico.
+
+## Curva de repartición
+
+La curva de repartición grafica los valores ordenados de menor a mayor.
+Las zonas donde hay gran cantidad de valores acumulados se ven como «planicies» de la curva; donde la curva crece rápido hay pocas ocurrencias de esos valores.
+Al comparar las curvas se ve el efecto del filtro: cuanto más se suaviza la imagen, más suave es la curva.
+(Por velocidad de cálculo, las columnas ordenadas están pegadas como valores: para ver el efecto de un filtro nuevo hay que volver a pegarlas y ordenarlas.)
+
+## Perfiles
+
+La última hoja construye un perfil de alturas sobre una recta:
+
+1. se eligen los puntos de inicio y fin del perfil;
+2. con los parámetros de la imagen se hallan sus coordenadas píxel;
+3. se hallan todos los píxeles que corta la recta (la $y$ de cada $x$ entera y la $x$ de cada $y$ entera del recorrido);
+4. se truncan las coordenadas para obtener píxeles enteros;
+5. se buscan los valores de altura de cada píxel en el modelo original y en los filtrados;
+6. se rotan las coordenadas de los píxeles para expresarlas como progresiva (sobre la línea) y apartamiento (distancia del centro del píxel a la línea, nunca mayor que media diagonal de píxel, $1/\sqrt2$);
+7. se ordenan por progresiva (algunos píxeles aparecen dos veces, al fijar $x$ y al fijar $y$);
+8. se grafica la altura en función de la progresiva.
+
+Se pueden cambiar los puntos de inicio y fin y comparar el perfil según el filtro aplicado.

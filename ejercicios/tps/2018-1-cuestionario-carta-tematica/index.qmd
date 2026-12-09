@@ -1,0 +1,64 @@
+---
+title: 'Cuestionario para la carta temática: datos y análisis'
+tipo: TP
+cursadas:
+- 2018-1
+categories:
+- cartografía temática
+- datos geográficos
+- variables visuales
+- semiología gráfica
+fuentes:
+- tps/2018-1/5-cuestionario-carta/Cuestionario.md
+- tps/2018-1/5-cuestionario-carta/Cuestionario.docx
+---
+
+En base al tema que haya elegido para su carta temática, realice una recopilación de datos y conteste el siguiente cuestionario:
+
+1. General:
+    - ¿Cuál es el tema que eligió para su carta?
+    - ¿Cuál es la hipótesis de su trabajo?
+    - ¿Cuál es el alcance geográfico de su trabajo?
+2. Sobre el tipo de datos:
+    - ¿Qué tipo de datos encontró para su carta? (archivos vectoriales, raster, valores tabulados, etc.)
+    - ¿Cuáles son las fuentes consultadas?
+    - ¿Los datos hallados tienen referencia geográfica explícita?
+    - ¿Cuenta con la información necesaria para proveer de ubicación a todos sus datos?
+    - ¿Sus datos son puntuales? ¿Representan elementos que se distribuyen a lo largo de una trayectoria? ¿Corresponden a un valor general dado sobre un área?
+3. Sobre el contenido de los datos:
+    - ¿Sus datos se distribuyen en forma homogénea sobre el espacio geográfico?
+    - ¿Tiene su información extremos o casos inusuales en el espacio de valores?
+    - ¿Su información representa magnitudes definidas o es de tipo cualitativo?
+    - ¿Tienen sus datos un orden natural?
+4. Sobre el procesamiento: ¿piensa que su información necesita alguno de los siguientes tipos de preparación? ¿Por qué?
+    - filtrado;
+    - interpolación;
+    - generalización o resumen;
+    - digitalización o vectorización;
+    - remuestreo;
+    - reescalado;
+    - ecualización.
+5. Sobre la representación:
+    - ¿Qué proyección y escala cree que son adecuadas para su trabajo?
+    - ¿Cuál cree que es un tamaño adecuado para la salida gráfica?
+    - Para la escala propuesta, ¿representan sus datos una muestra significativa del espacio geográfico?
+    - ¿Existen valores que sea necesario destacar en una representación auxiliar a causa de las características particulares de su información?
+
+En base al trabajo que realizó en preparación a su carta temática, responda las siguientes preguntas:
+
+6. Identifique en su carta invariante y componentes.
+7. ¿Cuál es el nivel de organización de las variables representadas?
+8. Analice qué tan bien responde su carta a las preguntas pertinentes:
+    - ¿Qué fenómeno se da en determinado lugar?
+    - Determinado fenómeno, ¿en qué lugar está?
+    - ¿Cuál es la configuración general del fenómeno?
+9. ¿Cómo relaciona su respuesta anterior con el tipo de dato y el tipo de simbología elegida?
+10. ¿Cuáles son las variables visuales que utilizó en su carta?
+11. ¿Cuál es la actitud o actitudes perceptivas que su carta induce?
+12. ¿Cómo se relacionan sus respuestas 10 y 11?
+
+Si es de utilidad, acompañe sus respuestas con ejemplos, citas a las fuentes de los datos y gráficos simples elaborados a partir de la información con la que ya cuenta.
+
+::: {.nota titulo="de la migración"}
+Junta en un solo cuestionario los TP 5 y 6 de [2017-2](../2017-2-datos-carta-tematica/index.qmd); el encabezado del original quedó con «2.º cuatrimestre 2017».
+:::

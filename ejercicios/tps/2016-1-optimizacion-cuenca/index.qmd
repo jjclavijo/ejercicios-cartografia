@@ -1,0 +1,53 @@
+---
+title: 'Cartografía matemática: proyección óptima para una cuenca'
+tipo: TP
+cursadas:
+- 2016-1
+categories:
+- proyecciones oblicuas
+- optimización
+- deformación
+- isolíneas de deformación
+- UTM
+fuentes:
+- tps/2016-1/3-proyeccion-oblicua/borrador.txt
+- tps/2016-1/3-proyeccion-oblicua/TP3.pdf
+---
+
+## A. Elija
+
+una de las siguientes zonas propuestas:
+
+- cuenca del Amazonas;
+- cuenca del Paraná;
+- cuenca del Tocantins;
+- cuenca del río San Francisco.
+
+Se proveen datos para cada una de las zonas en formato KML y shapefile.
+
+## B. Desarrolle
+
+una proyección que según su criterio sea óptima para la zona de trabajo.
+Para hacer esto puede partir de proyecciones que ya conozca y aplicar transformaciones; por ejemplo, desarrollar una proyección cónica o cilíndrica oblicua, una proyección secante, o aplicar transformaciones matemáticas.
+
+El criterio a tomar queda a elección del alumno: pueden conservarse las áreas e intentar optimizar la deformación de forma, o conservar la conformidad y optimizar las áreas, o tomar un compromiso entre ambas.
+
+## C. Elabore
+
+una carta básica de la zona de estudio utilizando la proyección elegida.
+La carta debe incluir:
+
+- perímetro de la zona de estudio;
+- principal río de la cuenca;
+- grilla de grados de latitud y longitud;
+- escala;
+- isolíneas de deformación (de área o lineal máxima, según lo que considere adecuado).
+
+## D. Calcule
+
+las deformaciones máximas y mínimas que su proyección obtiene y compare con el resultado que hubiera obtenido utilizando UTM.
+
+::: {.nota titulo="de la migración"}
+Junto al enunciado había una nota del docente: «ver guía, Argentina óptima».
+Los datos de las cuencas no están en el material.
+:::

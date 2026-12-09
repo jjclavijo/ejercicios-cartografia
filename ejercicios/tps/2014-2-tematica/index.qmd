@@ -1,0 +1,64 @@
+---
+title: Carta temática con datos propios
+tipo: TP
+cursadas:
+- 2014-2
+categories:
+- cartografía temática
+- QGIS
+- SIG
+fuentes:
+- tps/2014-2/2a-tematica/Trabajo Práctico de Cartografía Temática.docx
+---
+
+El objetivo de esta práctica es construir un mapa temático partiendo de información cartográfica de base, representando datos de distribución geográfica que consigan los alumnos.
+
+## Cartografía de base y datos
+
+Para descargar cartografía de base puede utilizarse:
+
+- a escala mundial: [Natural Earth](https://www.naturalearthdata.com/downloads/);
+- a escala Argentina: el [IGN](https://www.ign.gob.ar/);
+- provincia de Buenos Aires (por partidos) y Ciudad de Buenos Aires (por comuna): la cartografía censal de cada jurisdicción;
+- una compilación de sitios de información geográfica de acceso libre: [List of GIS data sources](https://en.wikipedia.org/wiki/List_of_GIS_data_sources).
+
+En cuanto a los datos a representar, la búsqueda queda a cargo del alumno.
+Algunos ejemplos de lugares donde se pueden conseguir datos: [INDEC](https://www.indec.gob.ar/), la [Organización Mundial de la Salud](https://www.who.int/data), el [Banco Mundial](https://datos.bancomundial.org/).
+
+Una vez descargada la cartografía de base y los datos que se quieren representar, se debe elegir la proyección cartográfica a utilizar, dependiendo de la zona de trabajo y de la información que se quiere representar (en caso de no tener motivos particulares, seleccionar la proyección oficial del país o la provincia).
+
+## Cómo hacerlo
+
+Se plantean dos posibilidades:
+
+1. Realizar el trabajo íntegramente con software SIG; proponemos utilizar [QGIS](https://qgis.org).
+2. Realizar el trabajo en AutoCAD: se recomienda cargar los datos de base en Global Mapper o QGIS, representarlos en la proyección elegida para el mapa, exportarlos a formato DXF y trabajar luego en AutoCAD representando los datos.
+
+Una vez obtenida y cargada la cartografía de base, deben asociarse los datos a la misma: si se utiliza software SIG, a través de una unión (*join*) de tablas; si se utiliza software CAD, diseñando manualmente una simbología a partir de los datos y representándola con funciones de dibujo (*hatch*, por ejemplo).
+
+Una vez representados los datos debe generarse una salida cartográfica en formato PDF.
+
+## Herramientas básicas de QGIS para representar datos temáticos
+
+Guía no exhaustiva (los nombres de menú son los de QGIS 2):
+
+- Cargar datos vectoriales (puntos o polígonos en archivos DXF, shapefile, etc.): *Layer → Add Vector Layer*.
+- Cargar datos raster (una imagen TIFF, por ejemplo el ETOPO que utilizamos en clase): *Layer → Add Raster Layer*.
+- Cargar una tabla con datos que se quieran representar: *Layer → Add Delimited Text Layer* (es importante marcar la opción de importar datos sin referencia geográfica).
+- Unir los datos de una tabla a una capa vectorial, usando como clave una columna que tengan en común: botón derecho en la capa → *Propiedades → Joins* → «+» (ver [Performing Table Joins](https://www.qgistutorials.com/es/docs/performing_table_joins.html)).
+- Modificar la información que se muestra en el mapa o la simbología: botón derecho en la capa → *Propiedades → Style* (ver [Basic Vector Styling](https://www.qgistutorials.com/es/docs/basic_vector_styling.html)).
+
+::: {.nota titulo="variar el grano en lugar del color"}
+En el estilo graduado, QGIS varía por defecto el color.
+Para representar la magnitud con la variable visual *grano* (puntos más juntos o más separados):
+
+1. Agregar a la tabla una columna con la distancia entre puntos del relleno, calculada a partir de los datos (por ejemplo, `10000 / valor`).
+2. En el estilo graduado, cambiar el símbolo y agregarle («+») un relleno de puntos; en *propiedades definidas por los datos*, usar esa columna para las dos distancias (multiplicándola por un número si hace falta ajustar).
+3. Hacer también el tamaño del punto proporcional a la distancia: en el marcador del relleno de puntos, *propiedades definidas por los datos → tamaño*.
+   Así el grano queda realmente proporcional al valor de los datos.
+:::
+
+::: {.nota titulo="de la migración"}
+La nota sobre el grano sale de una respuesta del docente por mail durante la cursada.
+Se actualizaron los enlaces que ya no funcionan.
+:::

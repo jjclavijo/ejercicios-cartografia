@@ -1,0 +1,31 @@
+---
+title: 'Ejemplos de clase: la ceniza del Calbuco y el punto más alejado del centro de la Tierra'
+tipo: Actividad
+cursadas:
+- 2017-2
+categories:
+- SIG
+- raster
+- elipsoide
+- QGIS
+datos:
+- rasters de dispersión de ceniza del Calbuco (hora0.asc
+- hora1b.asc
+- permanencia.asc)
+fuentes:
+- tps/2017-2/ejclase-calbuco/puntos.xlsx
+resources:
+- archivos/*
+---
+
+::: {.pendiente titulo="no están los enunciados"}
+Dos ejemplos usados en clase en 2017-2 de los que solo quedaron los archivos; falta escribir las consignas.
+:::
+
+## ¿Cuál es el punto más alejado del centro de la Tierra?
+
+La planilla [`puntos.xlsx`](archivos/puntos.xlsx) compara el volcán Chimborazo y el monte Everest: la distancia de cada cumbre al centro de la Tierra (en km) y su altura sobre el nivel del mar, junto con los radios del elipsoide WGS84, y hace lo mismo para la fosa de las Marianas y la fosa Lidke.
+
+## La ceniza del Calbuco
+
+El proyecto de QGIS [`proyecto.qgs`](archivos/proyecto.qgs) carga tres rasters de la dispersión de la ceniza de la erupción del volcán Calbuco (Chile, 2015): dos instantes de la nube y su permanencia.

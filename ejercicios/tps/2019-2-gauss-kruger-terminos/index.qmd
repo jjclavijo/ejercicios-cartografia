@@ -1,0 +1,34 @@
+---
+title: 'Deformaciones en Gauss-Krüger sobre el elipsoide: cuántos términos hacen falta'
+tipo: TP
+cursadas:
+- 2019-2
+categories:
+- Gauss-Krüger
+- elipsoide
+- deformación
+- series
+fuentes:
+- tps/2019-2/3-gausskrugger/Enunciado.org
+---
+
+## Deformaciones en Gauss-Krüger sobre el elipsoide
+
+Partiendo de las fórmulas dadas en el material para:
+
+- $E$ y $N$ como función de $\varphi,\lambda$;
+- $m$ como función de $\varphi,\lambda$;
+- $m$ como función de $E$;
+- $l/L$ como función de $E$;
+
+1. Desarrolle un cómputo del efecto que tiene sobre el resultado final ignorar en forma progresiva cada vez más términos de cada expresión, comenzando por los menos significativos.
+2. Calcule en cada caso a qué escala de representación tiene sentido comenzar a utilizar los términos menos significativos.
+3. En el caso de $l/L$, incluya en el cómputo las diversas simplificaciones que se hicieron a lo largo del desarrollo.
+
+## Material de referencia
+
+El apunte de Gauss-Krüger (en los apuntes de la materia) y las fórmulas de Redfearn.
+
+::: {.nota titulo="de la migración"}
+Los enlaces del original eran al campus de la facultad.
+:::

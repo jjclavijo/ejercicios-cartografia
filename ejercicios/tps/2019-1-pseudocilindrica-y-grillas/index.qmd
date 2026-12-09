@@ -1,0 +1,88 @@
+---
+title: Deducción de una pseudocilíndrica equivalente; azimutal equidistante y Albers
+tipo: TP
+cursadas:
+- 2019-1
+categories:
+- pseudocilíndricas
+- equivalencia
+- proyecciones azimutales
+- Albers
+- trigonometría esférica
+- QGIS
+fuentes:
+- tps/2019-1/3-proyecciones/TP3.md
+- tps/2019-1/3-proyecciones/changelog.org
+---
+
+## 1. Deducción de una proyección
+
+Deducir las ecuaciones de una proyección que cumpla con las siguientes condiciones:
+
+- Pseudocilíndrica: $\frac{\partial y}{\partial \lambda} = 0$.
+- Equivalente: $\iint\limits_{\text{imagen}} dx \, dy = K \iint\limits_{\text{dominio}} \rho^2 \cos \varphi \, d\varphi \, d\lambda$.
+- El ecuador es una línea estándar (mantiene la distancia).
+- La separación de los paralelos sobre el meridiano central equivale a la de la [proyección azimutal equivalente de Lambert](https://en.wikipedia.org/wiki/Lambert_azimuthal_equal-area_projection) ecuatorial.
+  (Se puede calcular fácilmente partiendo de la azimutal equivalente polar, ya que sobre el meridiano central la latitud equivale a la distancia angular desde el punto de proyección.)
+- El meridiano central es recto, perpendicular al ecuador, y cumple que $\text{Longitud}_{MC} \eqsim 0{,}45\ \text{Longitud}_{\text{Ecuador}}$.
+
+Una vez deducidas las ecuaciones, calcular valores proyectados de puntos en una grilla regular de latitud y longitud, y comparar el resultado con el de la misma proyección calculada en QGIS: «Quartic Authalic» (`+proj=qua_aut`).
+
+**Importante:** en este TP se trabaja con un datum esférico de radio 6400 km.
+
+## 2. Trabajo con grillas: noción básica de deformaciones
+
+### a. Para la proyección azimutal equidistante ecuatorial
+
+- Elabore una grilla de meridianos y paralelos y compruebe con un ejemplo la equidistancia en sentido radial.
+  Grafique su ejemplo (puede utilizar CAD, QGIS, Excel o el software que quiera).
+- Calcule la deformación neta a lo largo de dos meridianos distintos del meridiano 0, uno de los cuales debe ser el de longitud 90° E, desde el ecuador hasta el polo.
+    - Resuelva el cálculo en forma analítica para el meridiano 90° E y en forma gráfica para ambos.
+    - Estime en ambos casos el error en el cálculo de la longitud del meridiano según la cantidad de puntos intermedios tomados.
+
+### b. Para la proyección cónica equivalente de Albers
+
+- Elabore una grilla de meridianos y paralelos y compruebe con un ejemplo la equivalencia.
+    - Grafique su ejemplo.
+    - Estime el error de cálculo según la cantidad de puntos intermedios tomados.
+- Calcule la dirección en el plano para los azimuts 0°, 45°, 90°, 135°, 180°, 225°, 270°, 315° y 360°.
+  Resuelva el cálculo en forma analítica y gráfica.
+
+## Guía de ayudas
+
+Partiendo de una grilla de grados construida como se hizo para el TP 1, se generarán grillas en cada una de las proyecciones propuestas sobre un datum esférico geocéntrico de 6400 km de radio (parámetros de PROJ: `+a=6400000 +b=6400000`).
+
+Las proyecciones utilizadas tienen los siguientes códigos en PROJ (el formato que usa QGIS para definir sistemas de referencia):
+
+- azimutal equidistante: `+proj=aeqd`;
+- cónica equivalente con dos paralelos (Albers): `+proj=aea`.
+
+**Importante:** al cargar la capa de la grilla, y antes de exportarla a DXF, debe especificarse que sus datos están expresados en latitud y longitud del datum esférico del trabajo: se crea el SRC `+proj=latlon +a=6400000 +b=6400000 +no_defs` y se lo asigna a la capa (botón derecho → *Especificar SRC de la capa*).
+
+Fórmulas para calcular sobre la esfera:
+
+- distancia sobre un meridiano: $D = r\,\Delta \varphi$ (ángulo en radianes);
+- área encerrada entre dos paralelos y dos meridianos: $A = r^2 \left[ \sen\varphi_1 - \sen\varphi_0 \right] \Delta\lambda$ (longitud en radianes).
+
+Para comprobar el azimut de una dirección en forma gráfica se propone utilizar dos puntos, separados una corta distancia, calculados sobre la línea ortodrómica que corresponde a dicha dirección.
+Esto es equivalente a resolver el problema geodésico directo.
+
+Para hallar puntos sobre una ortodrómica con determinado azimut de arranque se opera sobre el triángulo esférico que forman los vértices de la trayectoria con el polo norte.
+De este triángulo se conocen dos lados ($\delta_0$ y $S_{01}$) y el ángulo comprendido ($Az$); de su resolución se hallan $\delta_1$ y $\Delta\lambda_{01}$ ($\delta$ es la colatitud, $90°-\varphi$).
+
+Para resolver los triángulos se usan las ecuaciones básicas de la trigonometría esférica (ver la figura para la nomenclatura):
+
+- teorema del seno: $\dfrac{\sen a}{\sen \alpha} = \dfrac{\sen b}{\sen \beta} = \dfrac{\sen c}{\sen \gamma}$;
+- teorema del coseno para los lados: $\cos a = \cos b \cos c + \sen b \sen c \cos \alpha$;
+- teorema del coseno para los ángulos: $\cos \alpha = - \cos \beta \cos \gamma + \sen \beta \sen \gamma \cos a$.
+
+![Nomenclatura sobre un triángulo esférico.](../2015-1-grillas-deformacion/figuras/triangulo.png){width=50%}
+
+::: {.correccion}
+En el original el área es $r\left[\sen\varphi_1 - \sen\varphi_0\right]\Delta\lambda$; falta el cuadrado del radio.
+:::
+
+::: {.nota titulo="de la migración"}
+Según el registro de cambios del docente (13/5/2019), el cálculo de la longitud de un meridiano con una integral resultó resoluble analíticamente solo para 0° y 90°, y por eso el enunciado pide el de 90° E en forma analítica.
+La parte 1 es la misma deducción que la parte B del [TP 2 de 2015](../2015-1-grillas-deformacion/index.qmd).
+:::

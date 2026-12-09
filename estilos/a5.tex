@@ -56,3 +56,9 @@
 % resolución del docente (se omite en el perfil a5-enunciado)
 \definecolor{bqres}{HTML}{00695C}
 \newtcolorbox{bloqueresolucion}[1][]{bloque, colback=bqres!5, borderline west={2pt}{0pt}{bqres}, title={Resolución#1.}}
+% más caracteres Unicode que aparecen en los enunciados
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}

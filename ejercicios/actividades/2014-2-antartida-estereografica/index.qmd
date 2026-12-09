@@ -1,0 +1,27 @@
+---
+title: La Antártida en proyección estereográfica
+tipo: Actividad
+cursadas:
+- 2014-2
+categories:
+- estereográfica
+- coordenadas cartesianas
+- proyecciones azimutales
+fuentes:
+- tps/2014-2/2-estereografica-antartida/shp2Geocen.py
+resources:
+- archivos/*
+---
+
+::: {.pendiente titulo="no está el enunciado"}
+Este ejercicio se hizo en clase y no se pidió informe; en el material solo quedaron los datos y el script que los generó.
+Lo que sigue se reconstruyó a partir de esos archivos y de la mención en el [TP de aeropuertos](../../tps/2014-2-aeropuertos/index.qmd).
+:::
+
+A partir de las coordenadas cartesianas geocéntricas ($X,Y,Z$, WGS84) del contorno de la Antártida, representarla en proyección estereográfica polar.
+
+- [`antartida-liviana.txt`](archivos/antartida-liviana.txt): el contorno simplificado.
+- [`antartida.txt`](archivos/antartida.txt): una versión más densa.
+- [`shp2Geocen.py`](archivos/shp2Geocen.py): cómo se obtuvieron, convirtiendo un shapefile de la Antártida a coordenadas geocéntricas con GDAL/OGR.
+
+Las coordenadas proyectadas se pueden calcular en una planilla y llevar a AutoCAD como un listado de comandos `line`, como se describe en el TP de aeropuertos.

@@ -1,0 +1,52 @@
+---
+title: Rutas aéreas desde Ezeiza
+tipo: TP
+cursadas:
+- 2014-2
+categories:
+- cartografía temática
+- ortodrómica
+- QGIS
+- Python
+- SIG
+fuentes:
+- tps/2014-2/4-aeropuertos/Practico Aeropuertos.pdf
+resources:
+- archivos/*
+---
+
+El objetivo del trabajo es generar un mapa donde estén representadas las rutas aéreas desde el aeropuerto de Ezeiza (detalladas vuelo por vuelo en el archivo [`Bue.csv`](archivos/Bue.csv)), dándoles peso según la cantidad de pasajeros transportados.
+
+## Datos
+
+- [`Bue.csv`](archivos/Bue.csv): los vuelos que salen de Ezeiza, con el código del aeropuerto de destino y el del avión (`Equip`).
+- Una tabla mundial de aeropuertos, con el código internacional de tres letras y la ubicación geográfica.
+  Es la de [world-airport-codes.com](http://www.world-airport-codes.com/) cruzada con [GeoNames](https://www.geonames.org/) ([descripción de los campos](archivos/readme.txt)); acá está en la versión con encabezados en castellano, [`aeropuertos.csv`](archivos/aeropuertos.csv).
+- [`aviones.csv`](archivos/aviones.csv): la cantidad de asientos de cada modelo de avión.
+
+## Pasos
+
+1. A partir de la tabla de aeropuertos, cargar los aeropuertos con su posición geográfica en QGIS.
+   (Si se usa la tabla original, conviene agregarle primero una fila de encabezados.)
+2. Unir (*join*) los datos de vuelos con origen en Buenos Aires.
+3. Una vez unidos los datos, filtrar la tabla dejando únicamente los aeropuertos que reciben vuelos desde Buenos Aires.
+4. Representar las rutas.
+   Este paso puede realizarse de múltiples modos:
+    - en QGIS, vectorizando individualmente;
+    - generando un listado de líneas con coordenadas de origen y destino en una planilla (`=CONCATENAR("line ";Long_0;",";Lat_0;" ";Long_1;",";Lat_1;" ")`) y representándolo luego en AutoCAD (copiando y pegando el listado de líneas), como se hizo en la [proyección de la Antártida](../../actividades/2014-2-antartida-estereografica/index.qmd);
+    - generando un archivo CSV con los datos más la línea origen–destino en formato [WKT](https://es.wikipedia.org/wiki/Well-known_text) en una columna aparte (método sugerido).
+5. Una vez importados los vectores en QGIS, si es necesario se les unen los datos de los vuelos (unión espacial: *Vectorial → Herramientas de gestión de datos → Unir atributos por localización*).
+6. Exportar la capa con la proyección adecuada y los vectores como líneas ortodrómicas, tal como se hizo en el [trabajo de distancia directa](../2014-2-distancia-directa/index.qmd).
+7. Editar los estilos y generar una salida cartográfica.
+
+Conviene preprocesar la tabla `Bue.csv` para generar una nueva que contenga una sola fila por cada ruta, incluyendo la cantidad sumada de pasajeros (a partir de las capacidades de cada aeronave).
+
+::: {.resolucion}
+El cuaderno [`Con BaseMap.ipynb`](archivos/Con%20BaseMap.ipynb) resuelve el preprocesamiento con pandas para los vuelos desde São Paulo ([`SP.csv`](archivos/SP.csv)): une vuelos, aviones y aeropuertos, suma los asientos por ruta, calcula la geodésica a cada destino con `geographiclib` y arma la columna WKT de cada línea.
+Para Ezeiza basta cambiar el archivo de vuelos y el aeropuerto de origen (`EZE` en lugar de `GRU`).
+:::
+
+::: {.nota titulo="de la migración"}
+El enunciado original es un mail a los alumnos del curso; acá queda solo la consigna.
+El cuaderno está escrito para Python 2 y `basemap`.
+:::

@@ -1,0 +1,66 @@
+---
+title: Medidas de deformación sobre una proyección polinómica
+tipo: TP
+cursadas:
+- 2017-2
+- 2018-1
+categories:
+- deformación
+- direcciones principales
+- proyecciones polinómicas
+- métrica
+fuentes:
+- tps/2018-1/3-polinomicas-deformacion/2017.2.TP3.md
+- tps/2017-2/3-deformacion/2017.2.TP3.md
+---
+
+En este trabajo se construirá una proyección polinómica y se analizarán sobre ella las distintas medidas de la deformación que se estudian en la materia.
+
+## 1. Elija una proyección polinómica
+
+con el siguiente criterio:
+
+$$
+\begin{aligned}
+x &= a \varphi^3+b \varphi^2+c\varphi+d\lambda^3+e\lambda^2+f\lambda+g\varphi\lambda+h\varphi\lambda^2+i\varphi^2\lambda+j \\
+y &= k \varphi^3+l \varphi^2+m\varphi+n\lambda^3+o\lambda^2+p\lambda+q\varphi\lambda+r\varphi\lambda^2+s\varphi^2\lambda+t
+\end{aligned}
+$$
+
+Para cada una de las ecuaciones al menos 4 coeficientes deben ser no nulos, entre ellos uno de los de segundo orden, uno de los de tercer orden y uno combinado.
+
+Realice la representación de una grilla de paralelos y meridianos en este sistema, y verifique que la misma no tenga puntos singulares donde los paralelos se crucen entre sí o los meridianos se corten en lugares adicionales al polo.
+
+::: {.correccion}
+En el original los términos de $g$ y de $q$ son $\varphi^2\lambda$, repetidos con los de $i$ y $s$.
+Acá se puso $\varphi\lambda$, como en la [versión de 2018-2](../2018-2-polinomicas-optimizacion/index.qmd).
+:::
+
+## 2. Halle las derivadas
+
+de $x$ e $y$ con respecto a la latitud y la longitud, y luego calcule:
+
+- la fórmula para hallar el azimut de las direcciones fundamentales;
+- la fórmula para hallar la deformación lineal dada una coordenada de partida y el azimut de una dirección.
+
+## 3. Elija 4 puntos en forma arbitraria y calcule
+
+- el azimut de las direcciones fundamentales;
+- la deformación lineal en ambas direcciones principales;
+- la deformación de área.
+
+Responda:
+
+- ¿Son las direcciones principales los paralelos y meridianos? ¿Por qué?
+- Conociendo los módulos de deformación lineal en el sentido de los meridianos, ¿puede hallar la deformación de área sin calcular las direcciones principales?
+  (Recuerde la interpretación del [producto vectorial](https://es.wikipedia.org/wiki/Producto_vectorial) como área de un paralelogramo.)
+
+## 4. Calcule el área de un sector
+
+delimitado por dos paralelos y dos meridianos, utilizando una integral y cambio de variables.
+
+Responda: ¿qué relación guarda este cambio de variables con el módulo de deformación de área?
+
+::: {.nota titulo="de la migración"}
+El enunciado es el mismo en 2017-2 y 2018-1 (el de 2018-1 solo agrega negritas).
+:::

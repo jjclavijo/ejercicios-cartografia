@@ -1,0 +1,54 @@
+---
+title: 'Proyecciones cartográficas: plano por dos puntos, base rotada y Mercator oblicua'
+tipo: TP
+cursadas:
+- 2017-1
+categories:
+- álgebra lineal
+- cambio de base
+- coordenadas esféricas
+- Mercator oblicua
+- proyecciones azimutales
+- rotación
+fuentes:
+- tps/2017-1/1-proyecciones/Enunciado.md
+---
+
+## Parte A: coordenadas cartesianas y esféricas, rotaciones, planos y ejes auxiliares
+
+En este trabajo se usan los números de padrón de los alumnos como generadores de números personalizados.
+Se designan $A_1, A_2, A_3, \dots$ los dígitos del padrón de un alumno del grupo y $B_1, B_2, \dots$ los de otro, nombrados A y B por orden alfabético.
+
+En el espacio $\mathbb{R}^3$, con la esfera $\tau$ de radio 6400 km asociada como datum, se tienen los puntos:
+
+$$
+p_1 = \left( (-1)^{A_1} A_2\,;\ (-1)^{A_3} A_4\,;\ A_5 \right)
+\qquad
+p_2 = \left( B_1\,;\ (-1)^{B_2} B_3\,;\ (-1)^{B_4} B_5 \right)
+\qquad
+p_3 = (0;\ 0;\ 0)
+$$
+
+1. Hallar la ecuación del plano $\alpha$ que pasa por $p_1$, $p_2$ y $p_3$.
+   a. ¿Cuál es el radio de la intersección de este plano con $\tau$?
+2. Construir una base vectorial de $\mathbb{R}^3$ que tenga el eje $Z$ perpendicular a $\alpha$ y el eje $X$ en la dirección $p_3 \to p_1$.
+3. Calcular las coordenadas geográficas (sobre $\tau$) de la intersección del eje $Z$ hallado en el punto anterior con la esfera $\tau$.
+4. Calcular la latitud de la intersección del plano $\alpha$ con el meridiano $A_5 B_5$.
+5. Construir una transformación desde la base canónica de $\mathbb{R}^3$ hacia la hallada en 2.
+   a. ¿De qué tipo de transformación se trata?
+
+## Parte B: proyecciones, grillas
+
+1. Genere, utilizando la transformación hallada en la parte A, una carta en proyección de Mercator oblicua, con el cilindro tangente a $\tau$ en su intersección con $\alpha$.
+   La carta debe:
+   a. incluir la grilla de meridianos y paralelos;
+   b. incluir las líneas de costa mundiales;
+   c. estar limitada a la zona donde $m_l < 2$, es decir, donde la deformación lineal es menor al 100 %;
+   d. tener representada la línea de tangencia, indicando la escala (para representar en hoja A4).
+2. Elija una de las siguientes proyecciones:
+    - azimutal tangente equivalente;
+    - azimutal tangente equidistante;
+    - azimutal tangente conforme;
+
+   y genere una representación de la grilla de meridianos y paralelos utilizando como punto de tangencia el punto hallado en A.3.
+   Realice esta operación tanto en una planilla de cálculo como con software de cartografía, y compare el resultado.

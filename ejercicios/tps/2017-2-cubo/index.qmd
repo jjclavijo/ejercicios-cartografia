@@ -1,0 +1,52 @@
+---
+title: Proyección geométrica geocéntrica sobre un cubo
+tipo: TP
+cursadas:
+- 2017-2
+- 2018-2
+- 2019-1
+categories:
+- proyecciones geométricas
+- álgebra lineal
+- desarrollo de superficies
+- gnomónica
+fuentes:
+- tps/2017-2/1-cubo/2017.2.1.Cubo.md
+- tps/2018-2/1-cubo/2018.2.1 - Cubo.pdf
+- tps/2019-1/1-cubo/2019.1.1 - Cubo.pdf
+---
+
+## Enunciado
+
+1. A partir de la planilla de coordenadas adjunta, construya una proyección del tipo geométrico que utilice como centro de proyección el centro de la Tierra, considerada como una esfera, y que proyecte su imagen sobre un cubo en el que la Tierra quede inscripta.
+    - Enumere los pasos a seguir para la construcción.
+    - Halle las ecuaciones de cada uno de los planos que forman el cubo.
+    - Describa cómo se forma la ecuación de una recta proyectante.
+    - Describa la ecuación para el cálculo de un punto imagen.
+2. A partir de la imagen proyectada sobre el cubo en $\mathbb{R}^3$, construya el desarrollo del mismo sobre el plano.
+    - Enumere los pasos a seguir para transformar la imagen sobre el cubo hacia un plano.
+    - Realice una representación gráfica incluyendo:
+        - paralelos y meridianos cada 10°;
+        - líneas de costa;
+        - escala;
+        - límites de la representación, con las coordenadas geográficas explícitamente indicadas.
+
+## Preparación (llevar estos puntos en borrador para la clase)
+
+I. Realice dibujos en borrador de:
+
+- una esfera de radio 1 en $\mathbb{R}^3$;
+- un cubo que sea tangente a la esfera en los cruces de la misma con los ejes $X$, $Y$ y $Z$.
+
+II. Halle las ecuaciones de:
+
+- los planos que componen el cubo dibujado;
+- una recta que pasa por el origen de coordenadas y un punto $p$ sobre la superficie de la esfera, cuyas coordenadas son $\varphi_p = a$ (latitud), $\lambda_p = b$ (longitud);
+- la intersección entre dicha recta y cada uno de los planos del cubo.
+
+III. ¿Cómo se distingue sobre cuál de los planos corresponde proyectar un punto para la proyección pedida en el punto 1 del TP?
+
+::: {.nota titulo="de la migración"}
+El enunciado es el mismo en las tres cursadas.
+La planilla de coordenadas (líneas de costa) no está en el material.
+:::

@@ -1,0 +1,27 @@
+---
+title: 'Carta temática: crítica, rediseño y carta propia'
+tipo: TP
+cursadas:
+- 2025-2
+categories:
+- cartografía temática
+- semiología gráfica
+- diseño cartográfico
+fuentes:
+- tps/2025-2/enunciado_tematica.tex
+- tps/2025-2/Consigna_TP_TEMATICA.pdf
+- tps/2025-2/tptematica.txt
+---
+
+## Consignas
+
+1. Tomar una carta que represente algún fenómeno y hacer una crítica detallada teniendo en cuenta los conceptos trabajados en la materia.
+2. Tomar la misma carta y rediseñarla usando GIMP, Inkscape o cualquier programa de edición gráfica.
+   Se debe mejorar la carta sin cambiarle los datos originales, pudiendo agregar datos solo si son de contexto y se dibujan sobre lo anterior.
+   Se pueden cambiar colores, redibujar, poner etiquetas, sacar etiquetas, girar, cortar, etc.
+3. Tomar el mismo tema incorporando nuevas fuentes y elaborar desde cero una carta propia, con datos adecuados y actualizados que permitan superar la calidad de las anteriores.
+
+## Forma de entrega
+
+Para los puntos 1 y 2 se deben adjuntar las cartas y un informe de una carilla sobre cada punto.
+Para el tercer punto lo importante es la carta en sí, pero se debe realizar un informe breve de la procedencia de los datos y del análisis realizado con los mismos.

@@ -1,0 +1,62 @@
+---
+title: Proyección oblicua para una zona de trabajo
+tipo: TP
+cursadas:
+- 2015-2
+categories:
+- proyecciones oblicuas
+- rotación
+- álgebra lineal
+- deformación
+- coordenadas cartesianas
+fuentes:
+- tps/2015-2/3-proy-oblicua-para-una-zona/Enunciado.mkdwn
+---
+
+**Objetivo:** construir una proyección oblicua específicamente definida para la zona de estudio elegida.
+
+Conceptos ejercitados: manejo de las coordenadas esféricas como representación de la realidad tridimensional; conceptos de álgebra para la determinación de la posición óptima de la figura auxiliar; cálculo de módulos de deformación; construcción de proyecciones no estándar a partir de otras que sí lo son.
+
+El trabajo se realiza utilizando datum esférico.
+
+## Guía
+
+El alumno deberá desarrollar una proyección oblicua óptima para una zona de trabajo designada por el docente, y luego evaluar las deformaciones que se producen en la aplicación de dicha proyección, comparando este resultado con el que se obtendría de una proyección no oblicua.
+
+Para arribar al objetivo del trabajo se atacará el problema en pasos:
+
+1. Selección del polo virtual.
+2. Rotación de las coordenadas geográficas a un sistema auxiliar referido al polo virtual.
+3. Proyección de las coordenadas en una proyección convencional (no oblicua).
+
+Trabajando en coordenadas geocéntricas, el punto 1 puede encararse utilizando álgebra lineal: se plantea un plano a partir de vectores, utilizando puntos elegidos en la zona de trabajo (tres para proyecciones cónicas, o dos más el origen $\{0,0,0\}$ en cilíndricas), y luego se busca un eje perpendicular al mismo.
+Esto puede calcularse analíticamente o utilizando [GeoGebra](https://www.geogebra.org/).
+Alternativamente, en caso de utilizar una proyección cilíndrica, se puede calcular el polo virtual planteando un problema de triángulos esféricos.
+
+La rotación de las coordenadas puede encararse nuevamente como un problema de triángulos esféricos, o bien trabajar con coordenadas cartesianas $\{x,y,z\}$ y aplicar una doble rotación (cuyos valores resultan $\lambda_p$ alrededor del eje $Z$ y $\Phi_p$ alrededor del eje $Y$) a través de una matriz de rotación.
+
+Una tercera alternativa para rotar los datos es utilizar una proyección azimutal ecuatorial equidistante como auxiliar, con una longitud de origen a 90° de la longitud del polo virtual.
+
+## Informe
+
+Se deberá entregar un informe incluyendo:
+
+- carta de la zona proyectada, con grilla, marco y escala;
+- procedimiento de cálculo de los parámetros (polo virtual, meridiano o paralelo de tangencia sobre la grilla auxiliar);
+- cálculo analítico de al menos una línea (de costa o de la grilla);
+- cálculo de los módulos de deformación máximos en el caso elegido, comparados con los que surgirían de utilizar una proyección no oblicua (cónica conforme, Mercator o transversa de Mercator).
+
+## Notas
+
+- Los archivos de coordenadas provistos contienen coordenadas en formato «longitud,latitud», iniciando cada nueva línea con el texto `>` seguido de un salto de línea.
+  De esta manera pueden identificarse las distintas líneas que forman parte de la costa o distintas islas.
+- Al aplicar las rotaciones a las coordenadas se deben tener en cuenta los sentidos de rotación: $(\lambda_{pv},\varphi_{pv}) \rightarrow (90°,0°)$ y no al revés; es decir, el polo virtual pasa a tener las coordenadas del polo norte.
+
+::: {.nota titulo="de la migración"}
+Las zonas de trabajo de esa cursada fueron (con los nombres de los archivos): Aleutianas, Este-Sudamérica, Mar Rojo, Norte-África, ONAmérica y Sumatra-Java-Timor.
+Los archivos de coordenadas de cada zona tenían en el nombre los apellidos del grupo, así que no se publican.
+:::
+
+::: {.correccion}
+La segunda nota del original dice $(\lambda_{pv},\varphi_{pv}) \rightarrow (90°,0°)$, pero en $(\lambda,\varphi)$ el polo norte es $\varphi = 90°$; quedó como está, a revisar.
+:::

@@ -1,0 +1,50 @@
+---
+title: 'Cartografía matemática I: azimutales, azimutales modificadas y pseudocilíndricas'
+tipo: TP
+cursadas:
+- 2016-1
+categories:
+- proyecciones azimutales
+- deformación
+- estereográfica
+- equivalencia
+- Hammer
+- pseudocilíndricas
+fuentes:
+- tps/2016-1/2-proyecciones/TP2-Carto-1-2016.pdf
+resources:
+- archivos/*
+---
+
+Proyecciones azimutales; propiedades de deformación; proyecciones azimutales modificadas; proyecciones pseudocilíndricas.
+
+## Proyecciones azimutales: medidas de la deformación
+
+1. Partiendo del planteo de una proyección azimutal polar, demuestre que las deformaciones máximas y mínimas se dan inevitablemente en las direcciones radial y tangencial.
+2. Desarrolle la fórmula de la proyección estereográfica polar para el polo norte.
+    - Demuestre que la misma es conforme a partir de los módulos de deformación.
+    - Compruebe la conformidad con un ejemplo, graficando un triángulo esférico en la proyección desarrollada y comprobando sus ángulos.
+3. Desarrolle la fórmula de la proyección azimutal equivalente polar.
+    - A partir de lo desarrollado, desarrolle la fórmula de la proyección azimutal equivalente ecuatorial.
+      (Tenga en cuenta que el azimut al punto central equivale a la longitud en la versión polar, y la distancia en grados sobre el arco de círculo máximo equivale a la colatitud.)
+    - Elabore una grilla de paralelos y meridianos a partir de lo desarrollado en el punto anterior.
+    - Halle las expresiones de los módulos de deformación lineal en la proyección desarrollada.
+
+## Proyecciones azimutales modificadas
+
+4. Demuestre que, partiendo de la proyección azimutal equivalente ecuatorial, si se aplica un factor de escala a las longitudes antes de aplicar la proyección (0,5 para la proyección de Hammer, por ejemplo) y luego se aplica el factor inverso a la coordenada $x$ proyectada (2 para Hammer), el resultado conserva la propiedad de equivalencia.
+5. Construya una grilla de paralelos y meridianos con la metodología desarrollada en 4, para un factor de escala de 0,25 en las longitudes y 4 en la $x$.
+6. Utilice integración para comprobar que el área de una figura sobre la esfera se conserva en la proyección.
+
+## Proyecciones pseudocilíndricas
+
+7. Considere una proyección pseudocilíndrica ($\partial y/\partial \lambda = 0$) donde los paralelos conservan la escala, y que es a su vez equivalente.
+   Desarrolle las ecuaciones y calcule los módulos de deformación lineal de la proyección.
+
+::: {.correccion}
+En el punto 3 el original dice que la distancia sobre el círculo máximo «equivale a la longitud»; en la versión polar equivale a la colatitud.
+:::
+
+::: {.resolucion}
+La planilla [`TP2EjemploAitof.xlsx`](archivos/TP2EjemploAitof.xlsx) arma una grilla de ejemplo con la proyección de Aitoff.
+:::

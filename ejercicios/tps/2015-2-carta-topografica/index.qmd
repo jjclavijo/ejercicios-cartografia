@@ -1,0 +1,53 @@
+---
+title: 'Uso de la cartografía topográfica del IGN: traza, perfil y coordenadas'
+tipo: TP
+cursadas:
+- 2015-2
+categories:
+- cartas IGM
+- Gauss-Krüger
+- cartografía topográfica
+- QGIS
+datos:
+- IGM 1:100 000 Castaño Viejo (3169-14)
+- SRTM de la zona
+fuentes:
+- tps/2015-2/1-topografica/Enunciado TP1.docx
+---
+
+## A: Uso de la cartografía topográfica del IGN
+
+1. Utilizando la carta de Castaño Viejo (IGM 3169-14), definir una traza que tenga como longitud mínima 20 km y máxima 25 km, con puntos de origen y destino elegidos por el alumno, y que puede estar quebrada en hasta 10 tramos.
+   Dentro de cada tramo la pendiente no podrá superar el 25 %, y el desnivel total de la traza deberá ser de al menos 1500 m entre el punto más alto y el más bajo de la misma.
+2. Para la traza elegida, determinar las coordenadas de los vértices en el sistema de la carta (coordenadas planas Gauss-Krüger faja 2, Campo Inchauspe), y las coordenadas geográficas aproximadas, estas últimas utilizando la grilla de grados de la carta, como se indica a continuación:
+
+   ![Grilla de grados en el borde de la carta: las marcas de latitud y longitud están cada un minuto. Fragmento de la carta IGM 3169-14, anotado.](figuras/grilla-grados-carta.jpg){width=60%}
+
+3. Dibujar el perfil de la traza, utilizando las curvas de nivel de la carta.
+4. Dibujar un detalle planimétrico de la traza indicando la progresiva (distancia desde el inicio) de cada elemento notable que interseca con la misma (cumbres, parajes, arroyos, etc.).
+
+## B: Generación básica de cartografía
+
+1. Utilizando la información vectorial provista y la información de nivel de la misión SRTM, generar una cartografía para la zona de la carta de Castaño Viejo (delimitada por las coordenadas $-31° < \varphi < -30°40'$ y $-70° < \lambda < -69°30'$) que incluya:
+    - curvas de nivel con equidistancia comparable a la carta del IGM;
+    - ríos, caminos y accidentes geográficos;
+    - en un sector de al menos 10 km × 10 km, curvas de nivel y accidentes geográficos etiquetados;
+    - grilla de coordenadas Gauss-Krüger (datum Campo Inchauspe, faja 2);
+    - escala gráfica.
+2. Comparar las curvas de nivel generadas para la cartografía del punto B1 con los datos de nivel provistos por el IGM en formato vectorial (`CURVAS_DE_NIVEL.gml`) y sacar conclusiones.
+3. Comparar la cartografía generada en el punto B1 con la carta utilizada en A, y sacar conclusiones a partir de la comparación de las ubicaciones de puntos geográficos destacados, del nivel de detalle obtenido en la representación de las alturas, de la ubicación de los ríos con respecto al relieve correspondiente, etc.
+
+## Notas
+
+1. Los datos vectoriales provistos son versiones recortadas (para facilitar el manejo) de los que publica el [IGN](https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG).
+2. Los datos de elevación SRTM pueden obtenerse en [EarthExplorer](https://earthexplorer.usgs.gov/) y son provistos tal como de ahí se descargan.
+3. La carta de Castaño Viejo fue provista directamente en formato digital por personal del instituto para su uso didáctico.
+4. En clase se utilizó QGIS, aunque su uso no es excluyente:
+    a. para el uso básico de datos vectoriales en QGIS ver el [manual de capacitación](https://docs.qgis.org/latest/es/docs/training_manual/) (especialmente las lecciones 3 y 4);
+    b. para exportar: botón derecho → *Guardar como*; recordar especificar el SRC de destino;
+    c. para extraer curvas de nivel: *Raster → Extracción → Curvas de nivel*.
+5. Como alternativa puede utilizarse Global Mapper (con licencia paga) o gvSIG (gratuito, con una fuerte comunidad de usuarios en castellano).
+
+::: {.nota titulo="de la migración"}
+El enlace a la ayuda de curvas de nivel del original era un acortador que ya no funciona; se reemplazó por la ruta del menú.
+:::

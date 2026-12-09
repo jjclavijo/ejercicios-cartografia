@@ -1,0 +1,43 @@
+---
+title: 'Datum: cartas en Campo Inchauspe contra el modelo ALOS AW3D30'
+tipo: TP
+cursadas:
+- 2017-2
+- 2019-2
+categories:
+- datum
+- transformación de coordenadas
+- Gauss-Krüger
+- cartas IGM
+- modelos de elevación
+datos:
+- cartas IGM en Campo Inchauspe (carpeta «Cartas Inchauspe»; la carta Naico 1:20 000 entre ellas)
+- ALOS AW3D30
+fuentes:
+- tps/2017-2/2-datum/2017.2.02-Datum.md
+- tps/2019-2/2-datum/2019.2.2-Datum.md
+---
+
+## Ejercicio 1
+
+Utilizando las cartas provistas (en datum Campo Inchauspe), se deberán hallar las coordenadas geográficas (latitud y longitud en Campo Inchauspe) de puntos significativos de la carta que puedan ser identificados en el modelo digital de terreno ALOS PALSAR.
+
+Para cada punto elegido se deberá hallar la correspondiente coordenada geográfica y cota en el modelo [ALOS AW3D30](https://www.eorc.jaxa.jp/ALOS/en/aw3d30/).
+
+Cada uno debe hallar no menos de tres pares de coordenadas en una hoja.
+
+Para realizar este ejercicio se podrá medir directamente sobre la grilla de coordenadas Gauss-Krüger de la carta y luego aplicar una transformación de coordenadas (inversa de la proyección Gauss-Krüger), o bien georreferenciar la imagen completa y obtener las coordenadas geográficas a través de un software SIG.
+
+## Ejercicio 2
+
+Utilizando las coordenadas de tres puntos que se hayan elegido sobre una misma hoja, proponer una transformación sobre las coordenadas planas para alinear la carta al datum WGS84.
+
+Para resolver este punto se podrá realizar el cálculo en forma analítica o a través de software CAD, previo a realizar las correspondientes conversiones entre sistemas de representación cartográfica.
+
+## Ejercicio 3
+
+A partir de los pares de coordenadas aportados por todos los grupos, calcule una transformación general entre los dos datums estudiados.
+
+::: {.nota titulo="de la migración"}
+El enunciado es el mismo en 2017-2 y 2019-2.
+:::

@@ -1,0 +1,78 @@
+---
+title: Repaso de álgebra vectorial, trigonometría esférica y proyecciones geométricas
+tipo: TP
+cursadas:
+- 2016-1
+categories:
+- álgebra lineal
+- trigonometría esférica
+- coordenadas esféricas
+- proyecciones geométricas
+- cambio de base
+fuentes:
+- tps/2016-1/1-repaso-algebra/TP1-Carto-1-2016.pdf
+- tps/2016-1/1-repaso-algebra/CilindroOblicuoR3.mkdn
+resources:
+- archivos/*
+---
+
+Repaso de álgebra vectorial, de trigonometría esférica y nociones de proyecciones geométricas y transformación de coordenadas.
+
+## Álgebra vectorial
+
+1. Dados tres puntos en $\mathbb{R}^3$, con coordenadas $(2, 4, 3)$, $(1{,}5;\ 0{,}1;\ 3{,}2)$ y $(4, 3, 1)$, hallar la ecuación del plano que los contenga y un vector unitario perpendicular al mismo.
+2. Calcular el ángulo entre el plano hallado en el punto 1 y el vector $(1;\ 1{,}5;\ 4)$.
+3. Dada una elipse en $\mathbb{R}^2$, centrada en el origen, con semieje mayor $a=2$ coincidente con el eje $X$ y semieje menor $b=1$ coincidente con el eje $Y$, hallar un vector perpendicular a la elipse en el punto donde $x=1{,}5$ e $y$ es positiva.
+4. Dados los planos $\alpha: x+y+z=1$ y $\beta: 2x+y-z=-1$, hallar la expresión de la recta que es intersección de ambos planos, y calcular el ángulo entre los planos $\alpha$ y $\beta$.
+5. Considere una esfera en $\mathbb{R}^3$ de radio 4,5 centrada en el origen.
+   Halle la expresión del plano tangente a dicha esfera en el punto $(1{,}5;\ 3;\ 3)$.
+6. Construir una base ortogonal de $\mathbb{R}^3$ que no sea la canónica ni paralela a ella.
+7. Expresar los puntos $(1, 3, 2)$, $(2, 3, 4)$, $(5;\ 1{,}5;\ 2)$, $(2;\ 3;\ 1{,}5)$ y $(4;\ 4{,}3;\ 2{,}3)$ en dicha base.
+8. Calcular una transformación entre ambas bases.
+
+## Coordenadas esféricas y cilíndricas
+
+9. Hallar las coordenadas esféricas $(\varphi, \lambda, \rho)$ de los puntos $(1, 3, 2)$, $(-2, 3, 4)$, $(5;\ -1{,}5;\ 2)$, $(-2;\ -3;\ 1{,}5)$ y $(4;\ -4{,}3;\ 2{,}3)$.
+10. Hallar las coordenadas cilíndricas $(\rho, \varphi, z)$ de los puntos $(-1, 3, 2)$, $(2, -3, 4)$, $(5;\ 1{,}5;\ -2)$, $(2;\ 3;\ 1{,}5)$ y $(4;\ -4{,}3;\ 2{,}3)$.
+11. Hallar las coordenadas cartesianas de los puntos cuyas coordenadas esféricas $(\varphi, \lambda, \rho)$ son $(35°, 25°, 2)$, $(30°, 225°, 2)$, $(-49°, -135°, 3)$, $(-78°, 12°, 3)$ y $(90°, 342°, 5)$.
+12. Hallar las coordenadas cilíndricas $(\rho, \varphi, z)$ de los puntos del ejercicio 11.
+13. Construir una transformación biunívoca de una esfera en $\mathbb{R}^3$ de radio 1 a un cilindro en $\mathbb{R}^3$ de radio 1 y concéntrico al eje $Z$.
+    Escribir las expresiones correspondientes.
+14. Construir una transformación biunívoca de un cilindro en $\mathbb{R}^3$, de radio 1 y concéntrico al eje $Z$, al plano $\mathbb{R}^2$.
+    Escribir las expresiones correspondientes.
+
+## Trigonometría esférica
+
+15. Resolver los siguientes triángulos esféricos:
+    - $B = 30°$, $b = 65°$, $c = 35°$;
+    - $A = 120°$, $b = 60°$, $c = 110°$;
+    - $A = 80°$, $b = 45°$, $C = 70°$.
+16. Resolver el triángulo esférico cuyos vértices están en las coordenadas
+    $A: \varphi = -20°, \lambda = -40°$;
+    $B: \varphi = -35°, \lambda = 45°$;
+    $C: \varphi = 60°, \lambda = 65°$.
+17. Hallar las coordenadas esféricas del punto $D$ tal que este sea el punto medio del lado $AB$ del ejercicio 16.
+
+## Proyecciones geométricas
+
+18. Dados los planos
+    $$
+    \alpha: x + y = 10 \qquad \beta: 1{,}3x + 0{,}8y + 0{,}2z = -10,
+    $$
+    se expresan los puntos sobre el plano $\alpha$ utilizando como origen el punto $(5,5,5)$ y como base los vectores $m = (1, -1, 0)$, $o = (0,0,1)$.
+    Por ejemplo, el punto $(3,7,9)$ tiene en ese sistema coordenadas $(-2, 9)$, porque $(5,5,5) - 2\,(1,-1,0) + 9\,(0,0,1) = (3,7,9)$.
+    a. Construir una base $p,q$ y elegir un origen para representar puntos sobre el plano $\beta$.
+    b. Utilizando como punto de proyección el punto $(20,20,10)$, hallar las proyecciones sobre $\beta$ de los siguientes puntos de $\alpha$, expresados en coordenadas $(m,o)$, y expresar el resultado en el sistema $(p,q)$: $(0,0)$; $(2{,}5;\ 1)$; $(-3;\ 2)$; $(2{,}3;\ -5{,}1)$; $(-1{,}2;\ -0{,}7)$.
+    c. Proyectar en forma perpendicular a $\beta$ los puntos del punto b y expresar el resultado en el sistema $(p,q)$.
+19. Considere la esfera y el plano del ejercicio 5.
+    a. Utilizando como punto de proyección el punto opuesto a la tangencia del plano, proyectar los puntos $(\varphi, \lambda)$: $(35°, 30°)$, $(23°, 37°)$, $(42°, 59°)$, $(31°, 72°)$, $(73°, 45°)$.
+    b. Expresar el resultado del punto a en un sistema que tenga origen en el punto de tangencia y utilice una base vectorial que permita representar con dos coordenadas cualquier punto sobre el plano de tangencia.
+20. Dada la esfera en $\mathbb{R}^3$ centrada en el origen y con radio 10, y el cilindro centrado en el origen, con radio 10 y el eje en la dirección $(1,1,1)$:
+    a. Encuentre las coordenadas que resultan de proyectar los siguientes puntos $(\varphi, \lambda)$ sobre el cilindro, utilizando como centro el origen de coordenadas: $(35°, 31°)$, $(-23°, 37°)$, $(42°, -59°)$, $(85°, -123°)$, $(73°, 132°)$.
+    b. Aplique a las coordenadas halladas una transformación como la desarrollada en el ejercicio 14, pero considerando que el cilindro con el que estamos trabajando no es concéntrico al eje $Z$.
+
+::: {.resolucion}
+Las planillas [`Soluciones.xlsx`](archivos/Soluciones.xlsx) y [`Mas Soluciones.xlsx`](archivos/Mas%20Soluciones.xlsx) resuelven los ejercicios algebraicos, los triángulos esféricos, la proyección entre planos, la estereográfica y el cambio de base.
+Las construcciones de GeoGebra [`TP.ggb`](archivos/TP.ggb), [`proystere.ggb`](archivos/proystere.ggb) y [`Cilindrica_manos.ggb`](archivos/Cilindrica_manos.ggb) muestran las proyecciones de los ejercicios 18 a 20.
+Para el ejercicio 20, las [notas sobre el cilindro inclinado](archivos/Notas_Cilindro_inclinado.pdf) deducen la ecuación de un cilindro de eje arbitrario, su intersección con una recta por el origen y una parametrización por altura y ángulo.
+:::
