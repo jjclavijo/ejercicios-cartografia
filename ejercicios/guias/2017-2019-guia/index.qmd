@@ -1,0 +1,922 @@
+---
+title: Guía de ejercicios de proyecciones (2017–2019)
+tipo: Guía
+cursadas:
+- 2017-1
+- 2017-2
+- 2018-1
+- 2018-2
+- 2019-1
+categories:
+- proyecciones
+- conformidad
+- equivalencia
+- equidistancia
+- deformación
+- Mercator
+- Gauss-Krüger
+- proyecciones cónicas
+- proyecciones azimutales
+- pseudocilíndricas
+- elipsoide
+fuentes:
+- guias/2017-2019/guia_r2.tex
+- guias/2017-2019/guia-borrador.tex
+- guias/2017-2019/Enunciados.md
+---
+
+Ejercicios de proyecciones reunidos en 2018 a partir de los parciales y recuperatorios de 2016 a 2018, más ejercicios nuevos; se usó como guía de práctica hasta 2019.
+Muchos de los ejercicios están también en las páginas de los [exámenes](../../../examenes.qmd) de esas cursadas.
+
+::: {.nota titulo="de la migración"}
+Las figuras de los ejercicios 5 (Foucaut, azimutal equivalente de Lambert y cuártica auténtica) se rehicieron con `herramientas/mapas.py`: las originales eran de terceros.
+Las demás son las del original.
+:::
+
+## Ejercicio 1
+
+Dada la siguiente proyección:
+
+$$
+x = \sqrt{3\pi}\,R\,\sen\frac{\varphi}{3} \qquad
+y = \sqrt{\frac{3}{\pi}}\, R\,\lambda\left(2\,\cos\frac{2\varphi}{3}-1\right)
+$$
+
+Responda:
+
+- ¿Qué tipo de curvas son los meridianos?
+
+- ¿La proyección es equivalente, equidistante en algún sentido o conforme?
+
+## Ejercicio 2
+
+Explique con fundamento matemático por qué en la proyección cónica tangente equidistante el polo nunca puede quedar representado como un punto (para $180 < \delta_0 > 0$).
+
+## Ejercicio 3
+
+Encuentre (basando sus cálculos en el caso esférico):
+
+- Cuál es la deformación máxima dentro de una faja en la proyección Gauss-Krüger tal como se la usa en Argentina (tomando en cuenta la faja completa entre ambos polos).
+
+- Cuál es la deformación neta sobre una línea que cruza la faja completa en forma perpendicular al meridiano central a la latitud del ecuador.
+
+## Ejercicio 4
+
+Demuestre que, si la transformación:
+
+$$
+y = f(\lambda,\varphi) \qquad x = g(\lambda,\varphi)
+$$
+
+Es una proyección equivalente, entonces:
+
+$$
+y = 2\,f(\frac{\lambda}{2},\varphi) \qquad x = g(\frac{\lambda}{2},\varphi)
+$$
+
+También lo es.
+
+## Ejercicio 5
+
+Para las siguientes proyecciones marque cuál afirmación es correcta.
+
+**Primera proyección:** ¿cuáles son sus ecuaciones?
+
+![](figuras/ej05-a){width=70%}
+
+$$
+y=\frac{2\lambda}{\sqrt{\pi}}\, \sen(\delta) \cos^2\left(\frac{\pi}{4}-\frac{\delta}{2}\right) \qquad x=\sqrt{\pi}\, \tan\left(\frac{\pi}{4}-\frac{\delta}{2}\right)
+$$
+
+**(a)**
+
+$$
+y = \lambda \, \left[ \left( \frac{\pi}{2} \right)^2 - \varphi^2 \right] \qquad x = \varphi
+$$
+
+**(b)**
+
+$$
+y = \frac{ 2 \sqrt{2} \, \cos(\varphi) \, \sen(\frac{\lambda}{2})}{\sqrt{1+ \cos(\varphi) \, \cos(\lambda/2)}} \qquad x = \frac{ 2 \sqrt{2} \, \sen(\varphi) }{\sqrt{1+ \cos(\varphi) \, \cos(\lambda/2)}}
+$$
+
+**(c)**
+
+::: {.correccion}
+En (c), la $x$ de la proyección de Hammer lleva $\sqrt2$, no $2\sqrt2$ (comparar con los ejercicios 52 y 53); quedó como en el original.
+:::
+
+**Segunda proyección:**
+
+![](figuras/ej05-b){width=50%}
+
+- La proyección es azimutal conforme.
+
+- La proyección es azimutal equidistante según la dirección radial.
+
+- La proyección es azimutal equivalente.
+
+**Tercera proyección:**
+
+![](figuras/ej05-c){width=70%}
+
+- $\frac{\partial x}{\partial\varphi} = 0$
+
+- $\frac{\partial y}{\partial\varphi} = 0$
+
+- $\frac{\partial y}{\partial\lambda} \neq 0$
+
+## Ejercicio 6
+
+Responda y justifique:
+
+- ¿Puede una carta conforme de la tierra completa representarse sobre un plano de dimensiones finitas?
+
+- En la construcción de la proyección de Gauss-Krüger para el elipsoide se hace un desarrollo en serie sobre una variable. ¿Cómo se construye esta variable y en que forma esto garantiza que el resultado sea conforme?
+
+## Ejercicio 7
+
+Demuestre que la siguiente proyección es Equivalente:
+
+$$
+x = \sqrt{3\pi} \, \sen\left(\frac{\varphi}{3}\right)
+$$
+
+$$
+y = \sqrt{\frac{3}{\pi}} \, \left(2\, \cos\left(\frac{2\varphi}{3}\right)-1\right)\lambda
+$$
+
+AYUDA: Tenga en cuenta que:
+
+$\cos(2a) = 2 \cos^2(a)-1$
+
+$\cos(3a) = 4 \cos^3(a) - 3 \cos(a)$
+
+## Ejercicio 8
+
+Dada la representación siguiente, y teniendo en cuenta que las proyecciones utilizadas son cónicas tangentes equidistantes según los meridianos, y que el limite entre la parte norte y sur está en el paralelo 13ºN calcule:
+
+- El/Los paralelos de tangencia utilizados en la representación.
+
+- La deformación de área máxima en la representación.
+
+![](figuras/ej08){width=55%}
+
+## Ejercicio 9
+
+Justifique la siguiente afirmación y nombre la proyección a la que se refiere:
+
+> Una sistema de representación cartográfica donde los paralelos se representan como líneas rectas (es decir que la coordenada X solo depende de la latitud), y que además cumple con la condición de conformidad, es forzosamente cilíndrico.
+
+## Ejercicio 10
+
+Explique por qué la siguiente proyección es equivalente, y diga de qué tipo de proyección se trata (según la figura auxiliar):
+
+$y = R \, (\lambda - \lambda_0)$
+
+$x = R \, \sen(\varphi)$
+
+***R es el radio terrestre y la proyección se considera sobre la esfera.***
+
+## Ejercicio 11
+
+Un Cliente quiere realizar una carta con una proyección cónica equidistante, para representar una zona comprendida entre los 20ºN y los 60ºN.
+Calcule cuál es el paralelo de tangencia óptimo para la zona y cuál es la máxima deformación en el sentido de los paralelos que se obtendrá.
+
+## Ejercicio 12
+
+Para las siguientes cartas elija de que proyección se trata y justifique su elección.
+
+![](figuras/ej12-a.png){width=45%}
+
+- Azimutal equivalente tangente en el ecuador.
+
+- Cónica equivalente.
+
+- Cónica equidistante.
+
+![](figuras/ej12-b.png){width=45%}
+
+- Cilíndrica equidistante según los meridianos.
+
+- Cilíndrica ecuatorial conforme.
+
+- Transversa de Mercator.
+
+![](figuras/ej12-c.png){width=45%}
+
+- Mercator
+
+- Cilíndrica equidistante
+
+- Otra Cilíndrica
+
+- Otra No Cilíndrica
+
+## Ejercicio 13
+
+Explique por qué se utiliza una función de variable compleja en el desarrollo de la proyección de Gauss-Krüger, y por qué se utiliza la latitud isométrica en el desarrollo.
+¿Qué propiedad buscada requiere estos elementos?
+
+## Ejercicio 14
+
+Explique qué sucede cuando se intenta construir una proyección cónica tangente en el Ecuador.
+¿A qué tipo de proyección corresponde este caso límite?
+
+## Ejercicio 15
+
+Dada la siguiente proyección:
+
+$$
+y = R\, (\lambda - \lambda_0)\, \cos(\varphi) \qquad x = R\, \varphi
+$$
+
+Demuestre que:
+
+- La proyección es equidistante según los paralelos.
+
+- Los paralelos y meridianos no son las direcciones principales de la proyección.
+
+## Ejercicio 16
+
+Un cliente necesita realizar una carta temática a escala global, y como solución de compromiso para resolver los problemas de deformación ha decidido dividir la misma en tres hojas:
+
+- Una hoja en proyección estereográfica polar para la zona ártica.
+
+- Una hoja en proyección cilíndrica conforme (Mercator) para la zona ecuatorial.
+
+- Una hoja en proyección estereográfica polar para la zona antártica.
+
+Calcule:
+
+- A que latitud debe realizarse el cambio entre hojas tomando como criterio que la deformación de área sea igual para ambas hojas en el límite.
+
+- Cuál es la deformación lineal máxima que resulta de utilizar este criterio.
+
+## Ejercicio 17
+
+Para la proyección cónica conforme de Lambert:
+
+- Explique el desarrollo completo de la proyección para la esfera.
+
+- Enumere las principales ventajas de la misma y presente un ejemplo de uso.
+
+- Plantee la variante de esta proyección para el caso elipsoidal. (Hasta el planteo de las integrales donde figuran como término los radios de elipsoide)
+
+## Ejercicio 18
+
+Considere la proyección formada por las funciones $x(\varphi,\lambda)$, $y(\varphi,\lambda)$ desconocidas.
+Supuesto que son conocidas sus derivadas parciales:
+
+$$
+\frac{\partial x}{\partial \varphi}\,,\frac{\partial x}{\partial \lambda}\,,\frac{\partial y}{\partial \varphi}\,,\frac{\partial y}{\partial \lambda}\,,
+$$
+
+Responda y justifique:
+
+- ¿Puede demostrarse si la proyección es conforme?
+
+- ¿Puede descartarse que lo sea?
+
+- ¿Puede probarse o descartarse la equivalencia de la proyección?
+
+## Ejercicio 19
+
+Explique por qué en la proyección gnomónica o geocéntrica las líneas de distancia directa (líneas geodésicas o arcos de círculo máximo) se representan como líneas rectas.
+
+## Ejercicio 20
+
+Desarrolle una proyección que cumpla las siguientes características:
+
+- Los paralelos son líneas Rectas horizontales.
+
+- Se centra en el punto $0^\circ$ N $0^\circ$ O
+
+- El intervalo a representar es: $-90^\circ < \varphi < 90^\circ \,, -90^\circ < \lambda < 90^\circ$
+
+- La representación queda encerrada en un círculo.
+
+- La representación es equivalente.
+
+## Ejercicio 21
+
+Dadas las funciones $X_m(\varphi,\lambda)$ y $Y_m(\varphi,\lambda)$, correspondientes a las coordenadas X y Y de la proyección de Mercator, demuestre que:
+
+$$
+X_1 = \mathbf{Re}\left[(X_m+iY_m)^2\right]
+$$
+
+$$
+Y_1 = \mathbf{Im}\left[(X_m+iY_m)^2\right]
+$$
+
+- Es una proyección donde los paralelos y meridianos se cruzan a 90º
+
+- Es una proyección conforme.
+
+## Ejercicio 22
+
+Para la proyección cilíndrica tangente equivalente.
+
+- Calcule hasta que latitud puede extenderse la representación sin que la deformación lineal supere el 20 % en ninguna dirección.
+
+- Calcule si hasta donde se puede extender la representación si se incluye un parámetro de escala, manteniendo la restricción de un 20 % máximo de deformación lineal.
+
+## Ejercicio 23
+
+Realice el desarrollo de una proyección con las siguientes características:
+
+- La representación está centrada en el punto $\varphi = 0$, $\lambda = 0$.
+
+- La representación queda inscripta en un círculo.
+
+- Es equidistante según los paralelos.
+
+## Ejercicio 24
+
+La diferencia entre los sistemas **Gauss-Krüger Argentina** y **UTM** es,
+
+- la extensión de las fajas utilizadas (3º y 6º respectivamente)
+
+- la aplicación de un factor de escala de 0,996 al resultado de la transformación.
+
+Teniéndolo en cuenta responda y justifique:
+
+- La deformación que se da en el borde de la faja ¿Es el doble en UTM con respecto a Gauss-Krüger?
+
+## Ejercicio 25
+
+Considerando las proyecciones cónicas normales tangentes **equivalente**, **equidistante** y **conforme**, responda y justifique:
+
+- ¿Cuál presenta mayor deformación lineal en el polo?
+
+- ¿Existe algún caso de alguna de las tres donde no haya deformación en el polo?
+
+- Avanzando desde el paralelo de tangencia hacia el polo: ¿Cuál presenta menor deformación en el sentido de los meridianos?
+
+## Ejercicio 26
+
+Considere la proyección cilíndrica equivalente:
+
+- ¿Hasta qué distancia de la tangencia se puede representar sin deformar linealmente más del 20 %?
+
+## Ejercicio 27
+
+Dada la siguiente proyección:
+
+$$
+y=\sqrt{\frac{3}{\pi}}\, R \, \lambda \left(2\, \cos \frac{2\varphi}{3}-1\right)
+$$
+
+$$
+x=\sqrt{3\pi}\, R \, \sen \frac{\varphi}{3}
+$$
+
+Responda y Justifique:
+
+- ¿Los meridianos son representados como líneas rectas en la proyección?
+
+- Considerando la dirección de paralelos y meridianos: ¿Puede demostrar que la proyección NO es conforme?
+
+## Ejercicio 28
+
+Considere la proyección Azimutal Ortográfica Polar, donde los puntos de la tierra se proyectan desde el infinito hacia un plano tangente en un polo, y responda:
+
+- Esta proyección, ¿Es equidistante según los meridianos o los paralelos?
+
+- ¿Encuentra alguna justificación para su respuesta anterior desde un punto de vista puramente geométrico?
+
+## Ejercicio 29
+
+Suponga que existe la transformación $f(x,y)\rightarrow(x',y')$ que sigue:
+
+$$
+\begin{aligned}
+x' &=k \left(x\cos \theta - y\sin \theta \right) \\
+y' &=\frac{1}{k} \left(x\sin \theta +y\cos \theta\right)
+\end{aligned}
+$$
+
+Si $g(\varphi,\lambda)\rightarrow(x,y)$ es una transformación equivalente, $f(g(\varphi,\lambda))$ ¿también lo es?
+
+## Ejercicio 30
+
+Sabiendo que el mapa a continuación corresponde a una proyección cónica perspectiva del hemisferio norte terrestre, donde la figura auxiliar es un cono tangente en el paralelo 20°, el punto central de proyección está ubicado en el plano de dicho paralelo, y el punto de proyección se encuentra ubicado a una distancia de $0.5\,R\, \cos(20^\circ)$ del eje del cono.
+
+- ¿Por qué el polo se ve como un punto en lugar de coincidir con el vértice o ser una curva como en las proyecciones cónicas normales tradicionales?
+
+- ¿Por qué hay un único meridiano recto? ¿a qué plano corresponde este meridiano?
+
+- Calcule (considerando $R=1$) La distancia entre el vértice del cono y el punto donde se representa el polo.
+
+![](figuras/ej30){width=70%}
+
+## Ejercicio 31
+
+Explique por qué el desarrollo de la proyección de Mercator para el elipsoide puede resolverse directamente en el caso normal pero necesita una solución aproximada a través de un desarrollo en serie para el caso transversal.
+
+## Ejercicio 32
+
+**Recuerde las ecuaciones de la proyección de Mercator:**
+
+$$
+x = R\,\lambda
+$$
+
+$$
+y = R\,\log\left(\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right)
+$$
+
+**Considere:** la siguiente proyección (ver Figura):
+
+$$
+\begin{aligned}
+  x' &= \operatorname{signo}(\varphi) \Bigl(\pi^2+\left[R*\lambda\right]^2\\
+  &-\left[R\,\log\left(\tan\left[\frac{\pi}{4}+\frac{\varphi}{2}\right]\right)\right]^2\Bigr) \\
+y' &= -\operatorname{signo}(x') 2\, R^2\, \lambda \, \log\left(\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right)
+\end{aligned}
+$$
+
+![](figuras/ej32){width=70%}
+
+**Luego, Responda y Justifique:**
+
+- ¿Son ortogonales paralelos y meridianos?
+
+- ¿Es conforme la proyección en general?
+
+- ¿En qué lugares no es conforme?
+
+## Ejercicio 33
+
+**Dada la siguiente Proyección, cuyas ecuaciones son:**
+
+![](figuras/ej33){width=55%}
+
+$$
+\begin{aligned}
+\varphi_0 &= 40^\circ \, \frac{\pi}{180^\circ} \\
+\rho_0 &= \tan\left(\frac{\pi}{2}-\varphi_0\right) \\
+\rho &= \rho_0 - (\varphi - \varphi_0)  \\
+\alpha &= \frac{3}{4}\pi+\lambda \, \frac{\cos(\varphi)}{\rho}  \\
+[x,y] &= \rho \, [\cos(\alpha),\sen(\alpha)] 
+\end{aligned}
+$$
+*construida sobre un cono, tangente en $\varphi_0$, de forma tal que todos los paralelos y el meridiano 0º tienen su verdadera magnitud.*
+
+Demuestre la equivalencia o no de la proyección.
+
+## Ejercicio 34
+
+Para la proyección azimutal, equidistante ecuatorial: ¿Cuál es el limite de la zona en la que la deformación de área es $< 20\%$? [*Considere $R=1$*]
+
+## Ejercicio 35
+
+Explique qué es y para que se usa la latitud isométrica
+
+## Ejercicio 36
+
+Deducir las ecuaciones de una proyección que cumpla con las siguientes condiciones:
+
+- Es pseudocilíndrica: $\frac{\partial y}{\partial \lambda} = 0$.
+
+- Es equivalente: $\iint\limits_{\text{imagen}} dx \, dy = K \iint\limits_{\text{dominio}} \rho^2 \cos \varphi \, d\varphi \, d\lambda$.
+
+- El ecuador es una línea estándar (mantiene la distancia)
+
+- La separación de los paralelos sobre el meridiano central equivale a la de la [proyección azimutal equivalente ecuatorial de Lambert](https://en.wikipedia.org/wiki/Lambert_azimuthal_equal-area_projection).
+
+- El Meridiano Central es Recto, perpendicular al ecuador, y cumple que $\text{Longitud}_{MC} \eqsim 0{,}45\ \text{Longitud}_{\text{Ecuador}}$.
+
+## Ejercicio 37
+
+Construir una transformación biunívoca de una esfera en $\mathbb{R}^3$ de radio 1 a un cilindro en $\mathbb{R}^3$ de radio 1 y concéntrico al eje Z. Escribir las expresiones correspondientes.
+
+## Ejercicio 38
+
+Construir una transformación biunívoca de un cilindro en $\mathbb{R}^3$, de radio 1 y concéntrico al eje $Z$, al plano $\mathbb{R}^2$.
+Escribir las expresiones correspondientes.
+
+## Ejercicio 39
+
+Hallar la expresión de $\varphi(\lambda)$ para una línea loxodrómica (es decir una línea de azimut constante), y demostrar que la misma se ve recta en la proyección de Mercator. *Para desarrollar esto se puede partir del triángulo de posición con un $\Delta\lambda$ infinitesimal, y un azimut fijo.*
+
+## Ejercicio 40
+
+Partiendo del planteo de una proyección azimutal polar demuestre que Las deformaciones máximas y mínimas se dan en las direcciones radial y tangencial inevitablemente.
+
+## Ejercicio 41
+
+Desarrolle la fórmula de la proyección estereográfica polar para el polo norte.
+Demuestre que la misma es conforme a partir de los módulos de deformación.
+
+## Ejercicio 42
+
+Desarrolle la fórmula de la proyección azimutal equivalente polar.
+A partir de lo desarrollado en el punto anterior, desarrolle la fórmula de la proyección azimutal equivalente ecuatorial utilizando trigonometría esférica. *Tenga en cuenta que el azimut al punto central equivale a la longitud en la versión polar, y la distancia en grados sobre el arco de círculo máximo equivale a la colatitud.*
+
+::: {.correccion}
+El original dice que esa distancia «equivale a la longitud»; es la colatitud.
+:::
+
+
+- Halle las expresiones para los módulos de deformación lineal en la proyección desarrollada.
+
+## Ejercicio 43
+
+Demuestre que, partiendo de la proyección azimutal equivalente ecuatorial, si se aplica un factor de escala a las longitudes antes de aplicar la proyección (0.5 para la proyección de Hammer por ejemplo) y luego se aplica el factor inverso a la coordenada x proyectada (2 para Hammer), el resultado conserva la propiedad de equivalencia.
+
+## Ejercicio 44
+
+Utilice integración para comprobar que el área de una figura sobre la esfera se conserva en la proyección desarrollada en el ejercicio anterior si se considera un factor de 0.25 para las longitudes (4 para la x proyectada).
+
+## Ejercicio 45
+
+Considere una proyección pseudocilíndrica $\frac{\partial y}{\partial \lambda} = 0$, donde los paralelos conservan la escala, y la misma es a su vez equivalente.
+Desarrolle las ecuaciones y calcule los módulos de deformación lineal de la proyección.
+
+## Ejercicio 46
+
+Para una proyección cónica equivalente tangente en el paralelo 45°, Calcule la deformación lineal máxima que se dará en cada división de una retícula de meridianos y paralelos de 15° por 15°.
+
+## Ejercicio 47
+
+Para una proyección cónica equidistante tangente en el paralelo 30°, calcule la deformación de área total sobre cada división de una grilla de meridianos y paralelos de 15° por 15°.
+
+## Ejercicio 48
+
+En este ejercicio utilizaremos los números de padrón de los alumnos como generadores de números personalizados.
+Se designan como $A_1 , A_2 , A_3 \dots$ los dígitos del padrón de un alumno
+
+En el espacio $\mathbb{R}^3$ , con la esfera $\tau$ , de radio 6400 km, asociada como datum, se tienen los puntos:
+
+$$
+p_1 = (−1)^{A_1} A_2 ; (−1)^{A_3} A_4 ; A_5 \qquad p_2 = A_1 ; (−1)^{A_2} A_3 ; (−1)^{A_5} A_4 \qquad p_3 = 0 ; 0 ; 0
+$$
+
+- Hallar la ecuación del plano $\alpha$ que pasa por $p_1$, $p_2$ y $p_3$. ¿Cuál es el radio de la intersección de este plano con $\tau$ ?
+
+- Construir una base vectorial de $\mathbb{R}^3$ que tenga el eje Z perpendicular a $\alpha$, y el eje X en la dirección $p_3 \rightarrow p_1$
+
+- Calcular las coordenadas geográficas (sobre $\tau$ ) de la intersección del eje Z hallado en el punto anterior con la esfera $\tau$ .
+
+- Calcular la latitud de intersección del plano $\alpha$ con el meridiano $A_4 A_5$
+
+- Construir una transformación desde la base vectorial canónica de $\mathbb{R}^3$ hacia la hallada en el segundo item. ¿De qué tipo de transformación se trata?
+
+## Ejercicio 49
+
+Dada la longitud $\lambda$ y la latitud isométrica $q$, definida como
+
+$$
+q = \ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]
+$$
+
+Se tiene la proyección que se define a continuación:
+
+$$
+t = \lambda + i\,q
+$$
+
+$$
+k = 2\,i\,\pi
+$$
+
+$$
+x + i\,y = k^3-3k^2\,t+3k\,t^2+t^3
+$$
+
+Donde $i$ es la unidad imaginaria, $\sqrt{-1}$.
+
+Responda y justifique: ¿La representación de esta proyección es finita?
+¿Qué propiedad tiene la proyección resultante?
+
+::: {.correccion}
+En el original falta el $+$ en $\frac{\pi}{4}+\frac{\varphi}{2}$.
+:::
+
+## Ejercicio 50
+
+Dada la proyección de Mercator escalada, cuyas formulas son:
+
+$$
+x = k\, R \, \ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right]
+$$
+
+$$
+y = k\, R \, \lambda
+$$
+
+Si se elige $k$ de manera que la escala sea real en el paralelo 40°.
+¿qué límites de representación deben utilizarse si no se quiere superar un 20% de deformación lineal?
+
+::: {.correccion}
+En el original falta el $+$ en $\frac{\pi}{4}+\frac{\varphi}{2}$.
+:::
+
+## Ejercicio 51
+
+Dada la siguiente proyección:
+
+$$
+x= \sqrt{\frac{3}{\pi}}\, R\,\lambda\left(2\,\cos\frac{2\varphi}{3}-1\right) \qquad y= \sqrt{3\pi}\,R\,\sen\frac{\varphi}{3}
+$$
+
+Responda:
+
+¿Qué tipo de curvas son los meridianos?
+¿La proyección es equivalente, equidistante en algún sentido o conforme?
+
+## Ejercicio 52
+
+La proyección que sigue:
+
+![](figuras/ej52){width=70%}
+
+es:
+
+a-
+$$
+x= \sqrt{\frac{3}{\pi}}\, R\,\lambda\left(2\,\cos\frac{2\varphi}{3}-1\right) \qquad y= \sqrt{3\pi}\,R\,\sen\frac{\varphi}{3}
+$$
+
+b-
+$$
+x = \frac{ \sqrt{2}\, \sen(\varphi) }{\sqrt{1+\cos(\varphi)\, \cos(\frac{\lambda}{2})}} \qquad y = \frac{ 2 \sqrt{2} \cos(\varphi) \, \sen\left(\frac{\lambda}{2}\right)}{\sqrt{1+\cos(\varphi)\, \cos(\frac{\lambda}{2})}}
+$$
+
+c-
+$$
+x = 2\, R \, \ln\left[\tan\left(\frac{\pi}{4}+\frac{\varphi}{2}\right)\right] \qquad y = 0.5\, R \, \lambda
+$$
+
+::: {.correccion}
+En el original falta el $+$ en $\frac{\pi}{4}+\frac{\varphi}{2}$.
+:::
+
+## Ejercicio 53
+
+Sabiendo que la siguiente imagen:
+
+![](figuras/ej53-original){width=70%}
+
+Proviene de la siguiente ecuación:
+
+$$
+h_x(\phi,\lambda) = \frac{ \sqrt{2}\, \sen(\varphi) }{\sqrt{1+\cos(\varphi)\, \cos(\frac{\lambda}{2})}}
+$$
+
+$$
+h_y(\phi,\lambda) = \frac{ 2 \sqrt{2} \cos(\varphi) \, \sen\left(\frac{\lambda}{2}\right)}{\sqrt{1+\cos(\varphi)\, \cos(\frac{\lambda}{2})}}
+$$
+
+Si se aplica la transformación $(\phi,\lambda)\rightarrow(\phi',\lambda')$ de la forma que sigue:
+
+$$
+(x,y,z) = \text{esféricas}\rightarrow\text{cartesianas}(\phi,\lambda)
+$$
+
+$$
+(x',y',z') = M_x(\omega) \cdot M_y(\xi) \cdot M_z(\eta) \cdot \begin{bmatrix}
+  x\\
+  y\\
+  z
+\end{bmatrix}
+$$
+
+$$
+(\phi',\lambda') = \text{cartesianas}\rightarrow\text{esféricas}(x',y',z')
+$$
+
+$$
+x,y = h(\phi',\lambda')
+$$
+
+Donde $M_x$, $M_y$ y $M_z$ son matrices de rotación alrededor de los ejes $x$, $y$ y $z$ respectivamente, siendo $\omega,\xi,\eta$ los ángulos de rotación correspondiente.
+
+y se obtiene la siguiente representación:
+
+![](figuras/ej53-rotada){width=70%}
+
+Los angulos aplicados son:
+
+1. $\omega = 45^\circ,\, \xi = 0^\circ,\,\eta=-30°$
+
+2. $\omega = 0^\circ,\, \xi = 45^\circ,\,\eta=-30°$
+
+3. $\omega = 0^\circ,\, \xi = 45^\circ,\,\eta=0°$
+
+## Ejercicio 54
+
+Dada una proyección que cumple las siguientes condiciones:
+
+1. Está encerrada en una elipse que es el doble de ancha que de alta.
+
+2. Los paralelos son líneas Rectas.
+
+3. Los paralelos son líneas estándar, es decir que mantienen la escala y su verdadero tamaño.
+
+Halle la expresión para encontrar $N(\varphi)$
+
+## Ejercicio 55
+
+Dibuje en forma esquemática cómo se representan las líneas de igual deformación para las siguientes proyecciones:
+
+- Cilíndrica tangente transversal equidistante.
+
+- Azimutal tangente ecuatorial equivalente.
+
+- Cónica normal tangente conforme.
+
+## Ejercicio 56
+
+Responda si las siguientes afirmaciones son verdaderas o falsas.
+En caso de que sean verdaderas justifique, en caso contrario presente un contraejemplo.
+
+1. En una proyección conforme, dado que los paralelos deben cruzarse a 90° con los meridianos, ambos son forzosamente líneas rectas.
+
+2. No se puede representar el mundo entero en un espacio finito utilizando una única proyección conforme.
+
+## Ejercicio 57
+
+Dadas las siguientes proyecciones, diga cuál es conforme, cuál es equivalente y cuál es equidistante. para la equidistante especifique en qué dirección lo es.
+Justifique su elección.
+
+1.
+$$
+E = R\lambda \qquad N = R \sen(\varphi)
+$$
+
+2.
+$$
+E = R\,\lambda \qquad N = \int R\,\frac{d\varphi}{\cos(\varphi)}
+$$
+
+3. Dada en coordenadas polares $\omega,\rho$.
+$$
+\rho = R\,\arccos \left( \cos(\varphi) \cos(\lambda) \right) \qquad \omega = \arctan \left( \frac{\cos(\varphi) \sen(\lambda)}{\sen(\varphi)} \right)
+$$
+
+## Ejercicio 58
+
+Se construye un atlas de la tierra utilizando 6 proyecciones estereográficas acimutales tangentes, ubicadas como las seis caras de un cubo, ubicando el cambio entre hojas de manera tal que cada punto quede representado sobre la proyección en la que menor deformación lo afecta.
+
+Responda:
+
+- (15%) La línea del cambio de hoja, ¿es recta? ¿por qué?
+
+- (15%) la deformación total de área.
+
+- (15%) Si se permite aplicar un factor de escala, hallar el factor óptimo de manera que la deformación neta - modulo sea mínima.
+
+## Ejercicio 59
+
+Dada la siguiente proyección:
+
+$$
+x = 2 \, \varphi \qquad y = 2 \, \lambda + 0.1 \lambda^2
+$$
+
+y una transformación $x,y \rightarrow x',y'$ tal que:
+
+$$
+\left(\frac{\partial x'}{\partial x}\right)^2 + \left(\frac{\partial y'}{\partial x}\right)^2 = \frac{1}{4}
+$$
+
+Responda:
+
+- ¿En la proyección x',y' los meridianos son líneas estándar --es decir que conservan su magnitud y escala--?
+
+## Ejercicio 60
+
+Dada una proyección $\varphi,\lambda \rightarrow x,y$ donde los meridianos son curvas que cumplen que:
+
+$$
+\frac{x^2}{2^2-f(\lambda)} + \frac{y^2}{1^2-f(\lambda)} = 1,\, f(\lambda) < 1
+$$
+
+- ¿puede la proyección ser conforme? Justifique
+
+- En caso afirmativo, ¿qué tipo de curva son meridianos y paralelos? En caso negativo, ¿podría ser equivalente?
+
+## Ejercicio 61
+
+Dada una proyección azimutal equidistante polar.
+
+Si se representa el intervalo $90^\circ \leq \varphi \leq 45^\circ$, calcule:
+
+1. Cuál es la escala en el centro de la carta, si la misma queda inscripta en un recuadro de 10cm x 10cm.
+
+2. Cuál es la escala en el sentido de los meridianos en el borde de la carta.
+
+## Ejercicio 62
+
+Dada una proyección cónica equivalente normal tangente en $\varphi = 20^\circ$
+
+- Encuentre la dirección de máxima deformación lineal y la magnitud de la misma en el punto $\varphi = 25^\circ, \lambda=45^\circ$
+
+## Ejercicio 63
+
+Para el desarrollo de una proyección equidistante azimutal polar sobre el elipsoide:
+
+1. ¿Intervienen ambos radios principales M y N o sólo uno de ellos?
+
+2. ¿Y en el caso de que la proyección desarrollada sea ecuatorial en lugar de polar?
+
+## Ejercicio 64
+
+Para la proyección de Gauss-Krüger, si $X_a,Y_a$ son las coordenadas del punto $\varphi=0^\circ\,,\lambda=10^\circ$ para un elipsoide con $a=b=6\,000\,000$, y $X_b,Y_b$ son las coordenadas del mismo punto para un elipsoide con $a=6\,001\,000$, $b=5\,000\,000$.
+Elija la respuesta correcta y justifique.
+
+1. $X_a > X_b\,,Y_a > Y_b$
+
+2. $X_a < X_b\,,Y_a > Y_b$
+
+3. $X_a > X_b\,,Y_a < Y_b$
+
+4. $X_a < X_b\,,Y_a < Y_b$
+
+Nota: para este ejercicio se puede aproximar el perímetro de la elipse como:
+
+$$
+\pi [3 (a+b)-\sqrt{(3a+b)(a+3b)}]
+$$
+
+## Ejercicio 65
+
+Sobre una proyección azimutal ecuatorial equidistante sobre el elipsoide, donde el elipsoide tiene como radios $a=6\,370\,000$, $b=6\,350\,000$.
+¿en qué dirección, desde el origen, crece mas rápido la deformación de área?
+¿y si la proyección es polar?
+
+## Ejercicio 66
+
+Considere una proyección cónica proyectiva donde los puntos de la tierra se proyectan desde el infinito hacia un cono tangente en el paralelo $\varphi = 45^{\circ}$, y responda:
+
+- Esta proyección, ¿Es equidistante según los meridianos o los paralelos?
+
+- ¿Encuentra alguna justificación para su respuesta anterior desde un punto de vista puramente geométrico?
+
+## Ejercicio 67
+
+Suponga que existe la transformación $f(x,y)\rightarrow(x',y')$ que sigue:
+
+$$
+\begin{aligned}
+x' &=k \left( x^2 y \right) \\
+y' &=\frac{1}{2k} \left(\operatorname{fracc}(\log(y))(x)\right)
+\end{aligned}
+$$
+
+Si $g(\varphi,\lambda)\rightarrow(x,y)$ es una transformación equivalente, $f(g(\varphi,\lambda))$ ¿también lo es?
+
+::: {.correccion}
+La expresión de $y'$ está así en el original; no queda claro qué es «fracc».
+:::
+
+## Ejercicio 68
+
+Encuentre una proyección equivalente que cumpla con las condiciones de la figura.
+
+![](figuras/ej68){width=45%}
+
+## Ejercicio 69
+
+Explique si es necesario conocer las direcciones fundamentales de una proyección para demostrar su conformidad.
+Justifique su respuesta.
+
+## Ejercicio 70
+
+Responda:
+
+¿Es posible representar un hemisferio completo de la tierra en una proyección cilíndrica conforme sobre un espacio finito?
+Justifique.
+
+## Ejercicio 71
+
+Considere la proyección cilíndrica conforme normal tangente y la proyección cónica conforme tangente en el paralelo $45^\circ$.
+Suponiendo que la escala es la misma en ambos casos sobre la línea de tangencia, calcule cuál de las dos permite representar mayor superficie de la tierra sobre la misma superficie de papel.
+
+La respuesta anterior, ¿depende de si se trata de superficies chicas o grandes?¿o es válida para cualquier superficie que se quiera abarcar?
+
+## Ejercicio 72
+
+Dada la siguiente expresión para la coordenada X de una proyección:
+
+$$
+X=\sqrt[3]{\varphi}+0.1\varphi^2+\varphi
+$$
+
+Halle una expresión para Y que resulte en una proyección equivalente.
+
+## Ejercicio 73
+
+Dados los puntos que siguen:
+
+| $\varphi$ | $\lambda$ |
+|:---:|:---:|
+| $35^\circ$ N | $38^\circ$ E |
+| $25^\circ$ N | $30^\circ$ E |
+| $15^\circ$ N | $25^\circ$ E |
+
+encuentre, entre las proyecciones cónicas, cilíndricas o acimutales, una que pueda representar todos simultáneamente sin deformación.
+Exprese el tipo de proyección utilizada y sus parámetros de construcción.

@@ -1,0 +1,44 @@
+---
+title: Recuperatorio del primer parcial, segundo cuatrimestre 2016
+tipo: Examen
+cursadas:
+- 2016-2
+categories:
+- estereográfica
+- Mercator
+- deformación
+- Lambert
+- proyecciones cónicas
+fuentes:
+- guias/2017-2019/recuperatorio2.md
+---
+
+## Ejercicio 1
+
+Un cliente necesita realizar una carta temática a escala global, y como solución de compromiso para resolver los problemas de deformación ha decidido dividir la misma en tres hojas:
+
+- Una hoja en proyección estereográfica polar para la zona ártica.
+
+- Una hoja en proyección cilíndrica conforme (Mercator) para la zona ecuatorial.
+
+- Una hoja en proyección estereográfica polar para la zona antártica.
+
+Calcule:
+
+- A que latitud debe realizarse el cambio entre hojas tomando como criterio que la deformación de área sea igual para ambas hojas en el límite.
+
+- Cuál es la deformación lineal máxima que resulta de utilizar este criterio.
+
+## Ejercicio 2
+
+Para la proyección cónica conforme de Lambert:
+
+- Explique el desarrollo completo de la proyección para la esfera.
+
+- Enumere las principales ventajas de la misma y presente un ejemplo de uso.
+
+- Plantee la variante de esta proyección para el caso elipsoidal. (Hasta el planteo de las integrales donde figuran como término los radios de elipsoide)
+
+::: {.nota titulo="de la migración"}
+Estos ejercicios están también en la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd) (ejercicios 16, 17), de donde se tomó el texto revisado.
+:::

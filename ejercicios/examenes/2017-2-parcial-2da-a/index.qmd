@@ -1,0 +1,53 @@
+---
+title: Parcial, segunda oportunidad (A), segundo cuatrimestre 2017
+tipo: Examen
+cursadas:
+- 2017-2
+categories:
+- conformidad
+- equivalencia
+- gnomónica
+- Lambert
+- proyecciones cilíndricas
+fuentes:
+- guias/2017-2019/parcial-rec.md
+---
+
+## Ejercicio 1
+
+Considere la proyección formada por las funciones $x(\varphi,\lambda)$, $y(\varphi,\lambda)$ desconocidas.
+Supuesto que son conocidas sus derivadas parciales:
+
+$$
+\frac{\partial x}{\partial \varphi}\,,\frac{\partial x}{\partial \lambda}\,,\frac{\partial y}{\partial \varphi}\,,\frac{\partial y}{\partial \lambda}\,,
+$$
+
+Responda y justifique:
+
+- ¿Puede demostrarse si la proyección es conforme?
+
+- ¿Puede descartarse que lo sea?
+
+- ¿Puede probarse o descartarse la equivalencia de la proyección?
+
+## Ejercicio 2
+
+Explique por qué en la proyección gnomónica o geocéntrica las líneas de distancia directa (líneas geodésicas o arcos de círculo máximo) se representan como líneas rectas.
+
+## Ejercicio 3
+
+Desarrolle una proyección que cumpla las siguientes características:
+
+- Los paralelos son líneas Rectas horizontales.
+
+- Se centra en el punto $0^\circ$ N $0^\circ$ O
+
+- El intervalo a representar es: $-90^\circ < \varphi < 90^\circ \,, -90^\circ < \lambda < 90^\circ$
+
+- La representación queda encerrada en un círculo.
+
+- La representación es equivalente.
+
+::: {.nota titulo="de la migración"}
+Estos ejercicios están también en la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd) (ejercicios 18, 19, 20), de donde se tomó el texto revisado.
+:::

@@ -424,3 +424,62 @@
   temas: [cartografía temática, semiología gráfica, diseño cartográfico]
   fuente: tps/2025-2/enunciado_tematica.tex
   otras_fuentes: [tps/2025-2/Consigna_TP_TEMATICA.pdf, tps/2025-2/tptematica.txt]
+
+# ------------------------------------------------------------------ guías
+- slug: 2017-2019-guia
+  tipo: Guía
+  titulo: "Guía de ejercicios de proyecciones (2017–2019)"
+  cursadas: [2017-1, 2017-2, 2018-1, 2018-2, 2019-1]
+  temas: [proyecciones, conformidad, equivalencia, equidistancia, deformación, Mercator, Gauss-Krüger, proyecciones cónicas, proyecciones azimutales, pseudocilíndricas, elipsoide]
+  fuente: guias/2017-2019/guia_r2.tex
+  otras_fuentes: [guias/2017-2019/guia-borrador.tex, guias/2017-2019/Enunciados.md]
+
+# exámenes que estaban junto a la guía (carpeta GuiaEjs del árbol viejo)
+- slug: 2016-2-recuperatorio
+  tipo: Examen
+  titulo: "Recuperatorio del primer parcial, segundo cuatrimestre 2016"
+  cursadas: [2016-2]
+  temas: [estereográfica, Mercator, deformación, Lambert, proyecciones cónicas]
+  fuente: guias/2017-2019/recuperatorio2.md
+
+- slug: 2017-1-parcial
+  tipo: Examen
+  titulo: "Primer parcial, primer cuatrimestre 2017"
+  cursadas: [2017-1]
+  temas: [Gauss-Krüger, variable compleja, proyecciones cónicas, equidistancia, direcciones principales, estereográfica, Mercator]
+  fuente: guias/2017-2019/2017-1-1a.md
+
+- slug: 2017-1-recuperatorio
+  tipo: Examen
+  titulo: "Primer recuperatorio, primer cuatrimestre 2017"
+  cursadas: [2017-1]
+  temas: [proyecciones cónicas, Gauss-Krüger, deformación, equivalencia, Hammer]
+  fuente: guias/2017-2019/enunciado.md
+
+- slug: 2017-1-recuperatorio-2
+  tipo: Examen
+  titulo: "Segundo recuperatorio del primer parcial (2017-1)"
+  cursadas: [2017-1]
+  temas: [conformidad, Mercator, equivalencia, proyecciones cónicas, proyecciones cilíndricas, equidistancia]
+  fuente: guias/2017-2019/rec.mdown
+
+- slug: 2017-2-parcial
+  tipo: Examen
+  titulo: "Parcial, primera oportunidad, segundo cuatrimestre 2017"
+  cursadas: [2017-2]
+  temas: [conformidad, Gauss-Krüger, equivalencia, proyecciones cónicas, equidistancia]
+  fuente: guias/2017-2019/parcial.md
+
+- slug: 2017-2-parcial-2da-a
+  tipo: Examen
+  titulo: "Parcial, segunda oportunidad (A), segundo cuatrimestre 2017"
+  cursadas: [2017-2]
+  temas: [conformidad, equivalencia, gnomónica, Lambert, proyecciones cilíndricas]
+  fuente: guias/2017-2019/parcial-rec.md
+
+- slug: 2017-2-parcial-2da-b
+  tipo: Examen
+  titulo: "Parcial, segunda oportunidad (B), segundo cuatrimestre 2017"
+  cursadas: [2017-2]
+  temas: [Mercator, variable compleja, conformidad, proyecciones cilíndricas, equidistancia]
+  fuente: guias/2017-2019/parcial-rec2.md

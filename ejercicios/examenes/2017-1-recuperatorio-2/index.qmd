@@ -1,0 +1,74 @@
+---
+title: Segundo recuperatorio del primer parcial (2017-1)
+tipo: Examen
+cursadas:
+- 2017-1
+categories:
+- conformidad
+- Mercator
+- equivalencia
+- proyecciones cónicas
+- proyecciones cilíndricas
+- equidistancia
+fuentes:
+- guias/2017-2019/rec.mdown
+---
+
+::: {.nota titulo="la cursada"}
+El original no dice la cursada; por los ejercicios y el orden en que aparece en la recopilación del docente parece ser de 2017-1.
+:::
+
+## Ejercicio 1
+
+Justifique la siguiente afirmación y nombre la proyección a la que se refiere:
+
+> Una sistema de representación cartográfica donde los paralelos se representan como líneas rectas (es decir que la coordenada X solo depende de la latitud), y que además cumple con la condición de conformidad, es forzosamente cilíndrico.
+
+## Ejercicio 2
+
+Explique por qué la siguiente proyección es equivalente, y diga de qué tipo de proyección se trata (según la figura auxiliar):
+
+$y = R \, (\lambda - \lambda_0)$
+
+$x = R \, \sen(\varphi)$
+
+***R es el radio terrestre y la proyección se considera sobre la esfera.***
+
+## Ejercicio 3
+
+Un Cliente quiere realizar una carta con una proyección cónica equidistante, para representar una zona comprendida entre los 20ºN y los 60ºN.
+Calcule cuál es el paralelo de tangencia óptimo para la zona y cuál es la máxima deformación en el sentido de los paralelos que se obtendrá.
+
+## Ejercicio 4
+
+Para las siguientes cartas elija de que proyección se trata y justifique su elección.
+
+![](../../guias/2017-2019-guia/figuras/ej12-a.png){width=45%}
+
+- Azimutal equivalente tangente en el ecuador.
+
+- Cónica equivalente.
+
+- Cónica equidistante.
+
+![](../../guias/2017-2019-guia/figuras/ej12-b.png){width=45%}
+
+- Cilíndrica equidistante según los meridianos.
+
+- Cilíndrica ecuatorial conforme.
+
+- Transversa de Mercator.
+
+![](../../guias/2017-2019-guia/figuras/ej12-c.png){width=45%}
+
+- Mercator
+
+- Cilíndrica equidistante
+
+- Otra Cilíndrica
+
+- Otra No Cilíndrica
+
+::: {.nota titulo="de la migración"}
+Estos ejercicios están también en la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd) (ejercicios 9, 10, 11, 12), de donde se tomó el texto revisado.
+:::

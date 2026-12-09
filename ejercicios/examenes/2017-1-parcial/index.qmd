@@ -1,0 +1,54 @@
+---
+title: Primer parcial, primer cuatrimestre 2017
+tipo: Examen
+cursadas:
+- 2017-1
+categories:
+- Gauss-Krüger
+- variable compleja
+- proyecciones cónicas
+- equidistancia
+- direcciones principales
+- estereográfica
+- Mercator
+fuentes:
+- guias/2017-2019/2017-1-1a.md
+---
+
+## Ejercicio 1
+
+Explique por qué se utiliza una función de variable compleja en el desarrollo de la proyección de Gauss-Krüger, y por qué se utiliza la latitud isométrica en el desarrollo.
+¿Qué propiedad buscada requiere estos elementos?
+
+## Ejercicio 2
+
+Explique qué sucede cuando se intenta construir una proyección cónica tangente en el Ecuador.
+¿A qué tipo de proyección corresponde este caso límite?
+
+## Ejercicio 3
+
+Dada la siguiente proyección:
+
+$$
+y = R\, (\lambda - \lambda_0)\, \cos(\varphi) \qquad x = R\, \varphi
+$$
+
+Demuestre que:
+
+- La proyección es equidistante según los paralelos.
+
+- Los paralelos y meridianos no son las direcciones principales de la proyección.
+
+## Ejercicio 4
+
+Suponga que quiere construir un planisferio conforme, y para evitar eliminar los polos de la representación lo realizará en tres hojas:
+
+- una en proyección estereográfica para el polo norte;
+- una en proyección de Mercator;
+- una en proyección estereográfica para el polo sur.
+
+Halle una expresión para calcular la latitud de borde de cada hoja, si el criterio utilizado es que en el paralelo que marca el límite las deformaciones tienen igual magnitud para ambas proyecciones (alcanza con llegar a una ecuación del tipo $f(\varphi) = g(\varphi)$ en caso de que despejar $\varphi$ no sea directo).
+
+::: {.nota titulo="de la migración"}
+Estos ejercicios están también en la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd) (ejercicios 13, 14, 15), de donde se tomó el texto revisado.
+:::

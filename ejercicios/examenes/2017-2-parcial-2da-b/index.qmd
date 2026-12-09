@@ -1,0 +1,68 @@
+---
+title: Parcial, segunda oportunidad (B), segundo cuatrimestre 2017
+tipo: Examen
+cursadas:
+- 2017-2
+categories:
+- Mercator
+- variable compleja
+- conformidad
+- proyecciones cilíndricas
+- equidistancia
+fuentes:
+- guias/2017-2019/parcial-rec2.md
+---
+
+## Ejercicio 1
+
+Dadas las funciones $X_m(\varphi,\lambda)$ y $Y_m(\varphi,\lambda)$, correspondientes a las coordenadas X y Y de la proyección de Mercator, demuestre que:
+
+$$
+X_1 = \mathbf{Re}\left[(X_m+iY_m)^2\right]
+$$
+
+$$
+Y_1 = \mathbf{Im}\left[(X_m+iY_m)^2\right]
+$$
+
+- Es una proyección donde los paralelos y meridianos se cruzan a 90º
+
+- Es una proyección conforme.
+
+## Ejercicio 2
+
+Demuestre que, si la transformación:
+
+$$
+y = f(\lambda,\varphi) \qquad x = g(\lambda,\varphi)
+$$
+
+Es una proyección equivalente, entonces:
+
+$$
+y = 2\,f(\frac{\lambda}{2},\varphi) \qquad x = g(\frac{\lambda}{2},\varphi)
+$$
+
+También lo es.
+
+## Ejercicio 3
+
+Para la proyección cilíndrica tangente equivalente.
+
+- Calcule hasta que latitud puede extenderse la representación sin que la deformación lineal supere el 20 % en ninguna dirección.
+
+- Calcule si hasta donde se puede extender la representación si se incluye un parámetro de escala, manteniendo la restricción de un 20 % máximo de deformación lineal.
+
+## Ejercicio 4
+
+Realice el desarrollo de una proyección con las siguientes características:
+
+- La representación está centrada en el punto $\varphi = 0$, $\lambda = 0$.
+
+- La representación queda inscripta en un círculo.
+
+- Es equidistante según los paralelos.
+
+::: {.nota titulo="de la migración"}
+Estos ejercicios están también en la [guía 2017–2019](../../guias/2017-2019-guia/index.qmd) (ejercicios 21, 4, 22, 23), de donde se tomó el texto revisado.
+:::
