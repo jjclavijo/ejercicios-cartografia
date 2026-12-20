@@ -155,7 +155,13 @@ def capas(arbol, rel):
             return (f"{tam.group(1)}x{tam.group(2)} " if tam else "") + f"{len(tipos)} banda(s) {','.join(sorted(set(tipos)))}" + (f"; {crs.group(1)}" if crs else "")
         if ext in {".shp", ".gpkg", ".geojson", ".kml", ".kmz", ".gml", ".dxf", ".sqlite", ".topojson"}:
             r = subprocess.run(["ogrinfo", "-ro", "-q", p], capture_output=True, text=True, timeout=60)
-            if r.returncode:
+            if r.returncode or (ext == ".gpkg" and not re.search(r"^\d+: ", r.stdout, re.M)):
+                if ext == ".gpkg":  # GeoPackage sólo con rasters: ogrinfo no lo abre
+                    g = subprocess.run(["gdalinfo", p], capture_output=True, text=True, timeout=60).stdout
+                    tam = re.search(r"Size is (\d+), (\d+)", g)
+                    sub = re.findall(r"SUBDATASET_\d+_NAME=", g)
+                    if tam or sub:
+                        return f"raster {tam.group(1)}x{tam.group(2)}" if tam else f"{len(sub)} raster(s)"
                 return "(GDAL no lo pudo abrir)"
             out = r.stdout
             nombres = re.findall(r"^\d+: (.+)$", out, re.M)
