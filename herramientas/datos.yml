@@ -1,0 +1,236 @@
+# Datos pesados de cada ejercicio: qué se publica y cómo. Borrador armado desde el inventario (datos.tsv, 19/12/2026).
+# Rutas relativas a Cartografia-nuevo. Lo va a leer el script que arma los paquetes.
+#
+#   paquete: gpkg   → un datos-<tipo>-<carpeta>.gpkg con las capas de `capas:` (y el proyecto de QGIS, si hay)
+#            zip    → un datos-<tipo>-<carpeta>.zip con `archivos:` tal cual, en las rutas `a:` que espera el código
+#            gpkg+zip → las dos cosas (lo que va en su formato original va en el zip)
+#   capas:    origen → nombre de la capa en el GeoPackage
+#   archivos: origen → ruta dentro del zip
+#   enlaces:  datos que no se copian: se bajan de su fuente
+#   fuera:    lo que encontró el inventario y no va, con el motivo
+#   preguntas: lo que hay que decidir o buscar a mano
+#
+# Regla general: GeoPackage, salvo que el formato sea parte del ejercicio (DXF de CAD, conversiones entre formatos)
+# o que el código del ejercicio lea un archivo con nombre y formato fijos (notebooks, scripts): ahí va tal cual,
+# porque cambiarlo obligaría a cambiar el código.
+
+ejemplos/2025-2-semaforos-por-comuna:
+  paquete: gpkg
+  capas:
+    clases/ejemplos/semaforos/semaforos.gpkg: semaforos            # OSM (ODbL)
+    clases/ejemplos/semaforos/Comunas.gpkg: comunas
+    clases/ejemplos/semaforos/Cuadricula.gpkg: cantidad_de_semaforos
+  proyecto: clases/ejemplos/semaforos/Semaforos por comuna.qgz   # sus capas de calles quedan sin fuente: se bajan aparte
+  enlaces:
+    - "calles de la Ciudad de Buenos Aires (OpenStreetMap, consulta de Overpass: way[highway] en el área de la Ciudad)"
+  fuera:
+    - Calles.gpkg, calles_y_semaforos.gpkg (320 MB): se bajan de OSM (decisión del 19/12)
+  preguntas:
+    - Origen y licencia de Comunas (¿BA Data?).
+
+ejemplos/argentina-mercator-oblicua-optima:
+  paquete: zip                       # el notebook hace `unzip PROVINCIAS.zip` y lee PROVINCIAS/PROVINCIAS.shp y ./Puntos.shp
+  archivos:
+    clases/ejemplos/practicos/Argentina Optima/PROVINCIAS.zip: PROVINCIAS.zip     # IGN
+    clases/ejemplos/practicos/Argentina Optima/Puntos.shp: Puntos.shp             # con sus .dbf, .shx, .prj
+  fuera:
+    - PROVINCIAS/Provincias_GK4*.shp, PROVINCIAS/PROVINCIAS.shp, puntos_prov.shp: salen del zip o del notebook
+    - clase*.tif, grilla.shp: no los usa el notebook
+    - basura/contour.shp: carpeta «basura»
+    - puntos+mod.csv: ya está en archivos/ del repo
+
+ejemplos/lugares-mencionados-la-nacion:
+  paquete: gpkg
+  capas:
+    clases/ejemplos/practicos/Federal/Definitivo/Poblados_mencion.shp: poblados_mencion
+    clases/ejemplos/practicos/Federal/Definitivo/continental_GK.shp: continental_gk
+    clases/ejemplos/practicos/Federal/Definitivo/departamentos_menciones.shp: departamentos_menciones
+    clases/ejemplos/practicos/Federal/ne_10m_graticules_1/ne_10m_graticules_1.shp: graticula_1   # Natural Earth (dominio público)
+    clases/ejemplos/practicos/Federal/menciones.csv: menciones          # tabla sin geometría
+    clases/ejemplos/practicos/Federal/poblacion.txt: poblacion
+    clases/ejemplos/practicos/Federal/salidapB.txt: salida_pb
+  proyecto: clases/ejemplos/practicos/Federal/federal.qgs
+  enlaces:
+    - 005_Centros_Poblados (IGN, capas SIG 250)
+    - ne_10m_populated_places_simple (Natural Earth)
+    - departamentos y provincias (IGN)
+  fuera:
+    - repos/recursos-tematica/Federal/: copia idéntica
+    - Departamentos.shp de tematica-minerales (62 MB) y PROVINCIAS.shp: el proyecto los usa de fondo; van por enlace al IGN
+    - Ciudades.csv, Ciudades+p.csv: ¿intermedios? (ver preguntas)
+  preguntas:
+    - ¿Ciudades.csv y Ciudades+p.csv son parte del ejemplo o pasos intermedios?
+    - Las capas 008b-provincias/Continental*.shp del proyecto no están: ¿son las mismas que continental_GK?
+
+ejemplos/ortodromica-fuerza-bruta:
+  paquete: gpkg+zip
+  capas:
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/ortodromBsAs.shp: ortodromica_bsas
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/ortodromPar.shp: ortodromica_paris
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/Loxodroma.shp: loxodromica_puntos
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/LoxodromaPosta.shp: loxodromica
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/LoxodromPcific.shp: loxodromica_pacifico
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/ptos_aeqd.csv: puntos_aeqd
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/puntos.csv: puntos
+    ejercicios/tps/2014-2/2-estereografica-antartida/antartica.shp: antartida
+    ejercicios/tps/2014-2/3-distancias-directa-loxodrom/ne_10m_coastline.shp: costas   # Natural Earth
+  proyecto: clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/ortodromica.qgs
+  archivos:
+    clases/ejemplos/practicos/Ortodroma-Borrador-FuerzaBruta/Lineas Caracteristicas.kmz: Lineas Caracteristicas.kmz   # para Google Earth
+  enlaces:
+    - ne_10m_graticules_5 (Natural Earth)
+  preguntas:
+    - 1.kml … 4.kml y loxo-ortodromicas.qgs: ¿van? (no figuran en `datos:`)
+
+ejemplos/2020-1-minerales-y-sismos:
+  paquete: gpkg
+  capas:
+    clases/ejemplos/tematica-minerales/carta-minerales_modificado.tif: carta_minerales     # raster RGBA
+    clases/ejemplos/tematica-minerales/carta-minerales_modificado2.tif: carta_minerales_2
+    clases/ejemplos/tematica-minerales/Límites_interdepartamentales_o_de_partidos.shp: limites_departamentales   # IGN
+  proyecto: clases/ejemplos/tematica-minerales/Minerales.qgz
+  enlaces:
+    - Departamentos y Centros poblados (IGN)
+  fuera:
+    - cartaminerales.zip, minerales.7z: copias empaquetadas
+  preguntas:
+    - Las dos cartas tienen un sistema de referencia sin nombre (propio): se conserva tal cual. ¿Van las dos versiones o sólo una?
+
+actividades/2020-1-john-snow:
+  paquete: zip                       # la actividad es con CAD: DXF y CSV tal cual
+  archivos:
+    ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/Datos/1_John_Snow_data.csv: Datos/1_John_Snow_data.csv
+    ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/Datos/2_John_Snow_calles.dxf: Datos/2_John_Snow_calles.dxf
+    ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/Datos/3_John_Snow_original.jpg: Datos/3_John_Snow_original.jpg
+    ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/resuelto/Colera_Reconstruccion.csv: Datos/Colera_Reconstruccion.csv   # datos para rearmar la carta
+  fuera:
+    - clases/2020-1/clase1/2020.1-John_Snow/Datos/: copia idéntica
+    - datos_ejC1.zip: el mismo contenido empaquetado
+  preguntas:
+    - Origen y licencia de la digitalización de los datos de Snow.
+
+actividades/2020-1-bosques-nativos:
+  paquete: gpkg                      # ya es un GeoPackage: se publica ése, con el proyecto adentro
+  capas:
+    ejercicios/actividades-campus-2020/Act_1/2020.1-BosquesNativos/Datos_Crudos.gpkg: "*"   # todas sus capas (115 MB)
+  proyecto: ejercicios/actividades-campus-2020/Act_1/2020.1-BosquesNativos/proyecto.qgz
+  fuera:
+    - clases/2020-1/clase2/practica/Datos_Crudos.gpkg: copia idéntica
+  preguntas:
+    - Licencia de Intact Forest Landscapes (atribución).
+
+actividades/2017-2-calbuco-y-chimborazo:
+  paquete: gpkg
+  capas:
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/hora0.asc: hora0           # Float32: raster de una banda
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/hora0b.asc: hora0b
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/hora1b.asc: hora1b
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/permanencia.asc: permanencia
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/goes/*.gml: "ceniza_goes (unir; campo archivo)"   # 25 GML, 80 MB en GML
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/nss/*.gml: "ceniza_noaa (unir; campo archivo)"    # 40 GML, 266 MB en GML
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/Shapes/merge.shp: ceniza_unida
+  proyecto: ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/proyecto.qgs
+  fuera:
+    - Shapes/1*.shp, Poligonos GOES/NSS.shp: pasos intermedios de merge
+  preguntas:
+    - Los GML se generan desde las imágenes (era la idea del ejercicio): todos van al GeoPackage, unidos en dos capas con el nombre de archivo como atributo. Las imágenes de origen (los .png que nombran los GML) no las lista el inventario; se ven al armar el paquete. ¿Qué hay en CALBUCO-22-4-2015-20171024.zip (18 MB)? ¿Son esas imágenes?
+
+actividades/2016-1-cuencas-inundacion:
+  paquete: gpkg
+  capas:
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/Landsat/LC82270832015338LGN00.jpg: landsat_2015   # RGB 8 bits, UTM 20N
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/Landsat/LC82270832016117LGN00.jpg: landsat_2016
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/SRTM/zona.tif: srtm_zona                         # Int16
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/SRTM/ZonaGK.tif: srtm_zona_gk
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/SRTM/curvassuaves.shp: curvas_suaves
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/Lineas2.shp: lineas
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/polygono.shp: zona
+    ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/unlugar.kml: un_lugar
+  proyecto: ejercicios/tps/2016-1/ejclase-cuencas-de-inundacion/proy.qgs
+  enlaces:
+    - ASTER L1T de enero de 2015 y 2016 (USGS EarthExplorer)
+    - rutas, vías férreas y cursos de agua (OpenStreetMap)
+  fuera:
+    - SRTM/curvassi.shp (71 MB): curvas sin suavizar, se regeneran con gdal_contour
+    - waterways.shp (27 MB, de otro TP) y basura/contour.shp: los encontró por nombre, son de otra cosa
+  preguntas:
+    - Los SRTM tienen 2 bandas Int16 (¿la segunda es máscara?): un raster de GeoPackage admite una sola; si la segunda no importa, se publica sólo la primera.
+    - 2016.1.Landsat.gpkg (9 MB, raster): ¿es lo mismo que los dos JPG? Si es así, va ése.
+    - El proyecto apunta a /home/javier/DATOS3-5/ (ASTER, SRTM/imagen.tif, curvas*.shp, roads, railways). No está en Cartografia-nuevo; buscarlo en el catálogo del disco viejo (consulta en el mensaje del 19/12).
+
+tps/2014-2-datum:
+  paquete: gpkg+zip
+  capas:
+    ejercicios/tps/2014-2/1-ejercicios-datum/Ej2-Carta/arg_500k_Castano_Viejo.tif: castano_viejo_500k_imagen
+    ejercicios/tps/2014-2/1-ejercicios-datum/Ej2-Carta/arg_500k_Castano_Viejo_topo.tif: castano_viejo_500k_topo
+    ejercicios/tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/arg_500k_laguna_diamante.tif: laguna_diamante_500k_imagen
+    ejercicios/tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/arg_500k_laguna_diamante_topo.tif: laguna_diamante_500k_topo
+    ejercicios/tps/2014-2/1-ejercicios-datum/Ej1-Datum/Coordenadas.csv: coordenadas
+  archivos:                          # el ejercicio 3 es con CAD
+    ejercicios/tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/LagunaDiamante_GM.dxf: LagunaDiamante_GM.dxf
+    ejercicios/tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/Siluetas_Cartas.dxf: Siluetas_Cartas.dxf
+  preguntas:
+    - Faltan las cartas IGM 1:100 000 3169-14 (Castaño Viejo) y 3569-02 (Laguna Diamante). Están en el campus: bajarlas y ponerlas en la carpeta del TP.
+
+tps/2015-2-carta-topografica:
+  paquete: gpkg
+  capas:
+    ejercicios/tps/2015-2/1-topografica/Datos Vectoriales/*.gml: "{nombre}"     # 16 capas del IGN (LINEAS_TERRESTRES está vacía: fuera)
+    ejercicios/tps/2015-2/1-topografica/Grilla SRTM/s31_w070_1arc_v3.tif: srtm   # Int16, 26 MB
+    ejercicios/tps/2015-2/1-topografica/IGM Raster/arg_500k_Castano_Viejo.tif: castano_viejo_500k_imagen
+    ejercicios/tps/2015-2/1-topografica/IGM Raster/arg_500k_Castano_Viejo_topo.tif: castano_viejo_500k_topo
+  preguntas:
+    - Falta la carta IGM 1:100 000 3169-14 (la misma de 2014-2, en el campus).
+
+tps/2017-2-datum-cartas-inchauspe:
+  paquete: gpkg+zip
+  capas:
+    ejercicios/tps/2017-2/2-datum/Datos/S037W065/AVERAGE/S037W065_AVE_DSM.tif: aw3d30_dsm   # Int16, ©JAXA
+  archivos:                          # el TP pide georreferenciar la carta: va el escaneo sin georreferenciar
+    ejercicios/tps/2017-2/2-datum/Datos/Naico.tif: Naico.tif         # 79 MB, sin sistema de referencia
+  enlaces:
+    - ALOS AW3D30, tesela S037W065 (JAXA): las capas MED, MSK y STK
+  fuera:
+    - S037W065_AVE_DSM-pgar.tif: reproyección del DSM, la hacen en el TP
+    - Naico_p1.tif: la carta ya georreferenciada (es lo que hace el TP); p.qgs, el proyecto con eso resuelto
+    - salidas de /tmp/processing… del proyecto: temporales
+  preguntas:
+    - Las Naico_Rect/_p2/_p3/_sp de /home/javier/CARTO/2017-2/Cartas4Plot no están: ¿hacen falta?
+    - Términos de JAXA para redistribuir AW3D30 (si no se puede, va por enlace).
+
+tps/2017-2-eleccion-proyeccion:
+  paquete: gpkg
+  capas:
+    ejercicios/tps/2017-2/4-eleccion/Datos/ne_50m_admin_0_countries.shp: paises     # Natural Earth
+    ejercicios/tps/2017-2/4-eleccion/Datos/Paises.zip: "{nombre}"                  # un país por capa, como la carpeta Paises
+  fuera:
+    - PaisesShape NaturalEarthData.zip: el mismo shape empaquetado
+  preguntas:
+    - Fronteras.dxf (4 MB): ¿se usaba con CAD? Si sí, va en un zip aparte.
+
+tps/2025-2-marcos-de-referencia:
+  paquete: gpkg
+  capas:
+    ejercicios/tps/2025-2/4572-12.tiff: mde_4572_12                 # Float32
+    ejercicios/tps/2025-2/3pts.gpkg: puntos
+  fuera:
+    - 4572-12.img, 4572-12_sasa.tiff: el mismo MDE en otro formato o copia
+    - 4572-12.jpeg, .png: vistas previas
+    - un_punto*.csv, el_otro_punto_en_geocentricas.csv: ¿son de la resolución?
+    - "*.synctex.gz: restos de LaTeX"
+  preguntas:
+    - No está la carta IGN 4572-12 «Estancia Shaman» escaneada que nombra `datos:`.
+
+tutoriales/python-primeros-pasos:
+  paquete: zip                       # el notebook lee datos/provincia.shp
+  archivos:
+    ejercicios/tutoriales/anaconda/Tutor-Anaconda1/datos/provincia.shp: datos/provincia.shp   # IGN
+  fuera:
+    - provincias.dxf (40 MB): lo genera el tutorial
+
+tutoriales/simplificar-con-topologia:
+  paquete: zip                       # el tutorial es justamente convertir entre formatos
+  archivos:
+    ejercicios/tutoriales/SimplificarTopologia/provincias.shp: provincias.shp   # IGN, 32 MB
+  fuera:
+    - provincias.geojson, .topojson, provincias2.*: los genera el tutorial
