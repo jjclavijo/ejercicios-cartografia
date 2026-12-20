@@ -5,11 +5,13 @@
 # ///
 """inventario_datos.py — Busca en el árbol original los datos pesados de cada ejercicio.
 
-    python3 herramientas/inventario_datos.py ARBOL --material MATERIAL [--salida datos.tsv] [--capas] [--todas]
+    uv run herramientas/inventario_datos.py ARBOL [--salida datos.tsv] [--capas] [--todas] [--material MATERIAL]
 
 ARBOL     la carpeta Cartografia-nuevo (donde están los shp, gpkg, tif… que no van al repo).
-MATERIAL  un clon de cartografia-material: se usa su _origen.tsv para pasar de las rutas de
-          `fuentes:` (relativas al material) a las rutas del árbol original.
+Las rutas de `fuentes:` son relativas a ejercicios/ del material, y en el material ejercicios/ y clases/
+tienen las mismas rutas que en el árbol original: se buscan ahí directamente.
+MATERIAL  (opcional) un clon de cartografia-material, si alguna vez sus rutas dejan de coincidir:
+          entonces se pasa por su _origen.tsv.
 
 Para cada página con `datos:` en el encabezado (o todas, con --todas) junta candidatos de tres maneras:
   carpeta   archivos de datos en la carpeta de sus fuentes (y subcarpetas);
@@ -69,6 +71,8 @@ def carpetas_originales(fuente, origen):
         return set()
     m = str(PurePosixPath("ejercicios") / f)
     m = os.path.normpath(m).replace(os.sep, "/")  # ../clases/… → clases/…
+    if origen is None:  # mismas rutas que en el árbol original
+        return {m if not Path(m).suffix else str(PurePosixPath(m).parent)}
     if m in origen:
         return {str(PurePosixPath(origen[m]).parent)}
     pref = m.rstrip("/") + "/"
@@ -174,13 +178,13 @@ def tokens_datos(datos):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("arbol", type=Path)
-    ap.add_argument("--material", type=Path, required=True)
+    ap.add_argument("--material", type=Path, help="clon de cartografia-material (opcional)")
     ap.add_argument("--salida", type=Path, default=Path("datos.tsv"))
     ap.add_argument("--capas", action="store_true", help="describir capas y rasters con ogrinfo/gdalinfo")
     ap.add_argument("--todas", action="store_true", help="también las páginas sin `datos:`")
     a = ap.parse_args()
     arbol = a.arbol.expanduser().resolve()
-    origen = leer_origen(a.material.expanduser())
+    origen = leer_origen(a.material.expanduser()) if a.material else None
     print("Indexando el árbol…", file=sys.stderr)
     idx = indice_nombres(arbol)
 

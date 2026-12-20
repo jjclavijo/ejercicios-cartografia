@@ -60,11 +60,10 @@ Nunca entregas de alumnos.
 El primer paso es el inventario: buscar en el árbol original qué archivos usa cada ejercicio.
 
 ```bash
-uv run herramientas/inventario_datos.py ~/FIUBA/Cartografia-nuevo \
-    --material ~/ruta/a/cartografia-material --salida datos.tsv --capas
+uv run herramientas/inventario_datos.py ~/FIUBA/Cartografia-nuevo --salida datos.tsv --capas
 ```
 
-Para cada página con `datos:` busca candidatos en la carpeta de sus `fuentes:` (pasando por el `_origen.tsv` del material), en las capas de los proyectos de QGIS de esa carpeta y de `archivos/`, y por nombre en todo el árbol.
+Para cada página con `datos:` busca candidatos en la carpeta de sus `fuentes:` (que tiene la misma ruta en el árbol original que en el material), en las capas de los proyectos de QGIS de esa carpeta y de `archivos/`, y por nombre en todo el árbol.
 Deja una fila por archivo en `datos.tsv` (con `--capas`, también las capas y el sistema de referencia, si está GDAL) y, por pantalla, el total por página y lo que figura en `datos:` y no apareció.
 No lista nada que esté bajo una carpeta `entregas`.
 Sólo lee: no cambia nada.
