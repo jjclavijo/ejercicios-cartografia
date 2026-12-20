@@ -126,8 +126,8 @@ actividades/2017-2-calbuco-y-chimborazo:
     ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/hora0b.asc: hora0b
     ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/hora1b.asc: hora1b
     ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/permanencia.asc: permanencia
-    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/goes/*.gml: "ceniza_goes (unir; campo archivo)"   # 24 GML, 76 MB en GML
-    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/nss/*.gml: "ceniza_noaa (unir; campo archivo)"    # 34 GML, 214 MB en GML
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/goes/*.gml: "ceniza_goes (unir; campo archivo)"   # 25 GML, 80 MB en GML
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/nss/*.gml: "ceniza_noaa (unir; campo archivo)"    # 40 GML, 266 MB en GML
     ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/Shapes/merge.shp: ceniza_unida
   proyecto: ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/proyecto.qgs
   fuera:
