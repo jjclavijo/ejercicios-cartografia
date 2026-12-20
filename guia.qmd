@@ -60,7 +60,7 @@ Nunca entregas de alumnos.
 El primer paso es el inventario: buscar en el árbol original qué archivos usa cada ejercicio.
 
 ```bash
-python3 herramientas/inventario_datos.py ~/FIUBA/Cartografia-nuevo \
+uv run herramientas/inventario_datos.py ~/FIUBA/Cartografia-nuevo \
     --material ~/ruta/a/cartografia-material --salida datos.tsv --capas
 ```
 

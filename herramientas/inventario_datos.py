@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pyyaml"]
+# ///
 """inventario_datos.py — Busca en el árbol original los datos pesados de cada ejercicio.
 
     python3 herramientas/inventario_datos.py ARBOL --material MATERIAL [--salida datos.tsv] [--capas] [--todas]
