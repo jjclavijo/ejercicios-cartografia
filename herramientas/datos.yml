@@ -20,11 +20,12 @@ ejemplos/2025-2-semaforos-por-comuna:
     clases/ejemplos/semaforos/semaforos.gpkg: semaforos            # OSM (ODbL)
     clases/ejemplos/semaforos/Comunas.gpkg: comunas
     clases/ejemplos/semaforos/Cuadricula.gpkg: cantidad_de_semaforos
-    clases/ejemplos/semaforos/Calles.gpkg: calles                   # 135 MB
-    clases/ejemplos/semaforos/calles_y_semaforos.gpkg: calles_y_semaforos   # 185 MB
-  proyecto: clases/ejemplos/semaforos/Semaforos por comuna.qgz
+  proyecto: clases/ejemplos/semaforos/Semaforos por comuna.qgz   # sus capas de calles quedan sin fuente: se bajan aparte
+  enlaces:
+    - "calles de la Ciudad de Buenos Aires (OpenStreetMap, consulta de Overpass: way[highway] en el área de la Ciudad)"
+  fuera:
+    - Calles.gpkg, calles_y_semaforos.gpkg (320 MB): se bajan de OSM (decisión del 19/12)
   preguntas:
-    - Calles y calles_y_semaforos son 320 MB de los 321. ¿Hacen falta para el ejemplo o alcanza con semáforos, comunas y la cuadrícula (1,5 MB) y las calles se bajan de OSM?
     - Origen y licencia de Comunas (¿BA Data?).
 
 ejemplos/argentina-mercator-oblicua-optima:
@@ -101,10 +102,10 @@ actividades/2020-1-john-snow:
     ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/Datos/1_John_Snow_data.csv: Datos/1_John_Snow_data.csv
     ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/Datos/2_John_Snow_calles.dxf: Datos/2_John_Snow_calles.dxf
     ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/Datos/3_John_Snow_original.jpg: Datos/3_John_Snow_original.jpg
+    ejercicios/actividades-campus-2020/Act_1/2020.1-JohnSnow/resuelto/Colera_Reconstruccion.csv: Datos/Colera_Reconstruccion.csv   # datos para rearmar la carta
   fuera:
     - clases/2020-1/clase1/2020.1-John_Snow/Datos/: copia idéntica
     - datos_ejC1.zip: el mismo contenido empaquetado
-    - resuelto/Colera_Reconstruccion.csv: es la resolución (¿va en archivos/ del repo, dentro de la resolución?)
   preguntas:
     - Origen y licencia de la digitalización de los datos de Snow.
 
@@ -125,9 +126,14 @@ actividades/2017-2-calbuco-y-chimborazo:
     ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/hora0b.asc: hora0b
     ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/hora1b.asc: hora1b
     ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/permanencia.asc: permanencia
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/goes/*.gml: "ceniza_goes (unir; campo archivo)"   # 24 GML, 76 MB en GML
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/gmls/nss/*.gml: "ceniza_noaa (unir; campo archivo)"    # 34 GML, 214 MB en GML
+    ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/Shapes/merge.shp: ceniza_unida
   proyecto: ejercicios/tps/2017-2/ejclase-calbuco/CALBUCO2/tst/proyecto.qgs
+  fuera:
+    - Shapes/1*.shp, Poligonos GOES/NSS.shp: pasos intermedios de merge
   preguntas:
-    - Hay además 46 polígonos de ceniza GOES y NOAA en GML (290 MB), sus shapes y merge.shp, y CALBUCO-22-4-2015-20171024.zip (18 MB). `datos:` sólo nombra los asc. ¿Se usaban en clase? Si van, merge.shp + Poligonos GOES/NSS (menos de 1 MB) en vez de los GML.
+    - Los GML se generan desde las imágenes (era la idea del ejercicio): todos van al GeoPackage, unidos en dos capas con el nombre de archivo como atributo. Las imágenes de origen (los .png que nombran los GML) no las lista el inventario; se ven al armar el paquete. ¿Qué hay en CALBUCO-22-4-2015-20171024.zip (18 MB)? ¿Son esas imágenes?
 
 actividades/2016-1-cuencas-inundacion:
   paquete: gpkg
@@ -150,7 +156,7 @@ actividades/2016-1-cuencas-inundacion:
   preguntas:
     - Los SRTM tienen 2 bandas Int16 (¿la segunda es máscara?): un raster de GeoPackage admite una sola; si la segunda no importa, se publica sólo la primera.
     - 2016.1.Landsat.gpkg (9 MB, raster): ¿es lo mismo que los dos JPG? Si es así, va ése.
-    - El proyecto apunta a /home/javier/DATOS3-5/ (ASTER, SRTM/imagen.tif, curvas*.shp, roads, railways): ¿existe todavía esa carpeta?
+    - El proyecto apunta a /home/javier/DATOS3-5/ (ASTER, SRTM/imagen.tif, curvas*.shp, roads, railways). No está en Cartografia-nuevo; buscarlo en el catálogo del disco viejo (consulta en el mensaje del 19/12).
 
 tps/2014-2-datum:
   paquete: gpkg+zip
@@ -164,7 +170,7 @@ tps/2014-2-datum:
     ejercicios/tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/LagunaDiamante_GM.dxf: LagunaDiamante_GM.dxf
     ejercicios/tps/2014-2/1-ejercicios-datum/Ej3-Carta Comparacion Areas/Siluetas_Cartas.dxf: Siluetas_Cartas.dxf
   preguntas:
-    - Faltan las cartas IGM 1:100 000 3169-14 (Castaño Viejo) y 3569-02 (Laguna Diamante). ¿Están escaneadas en algún lado o se enlaza al IGN?
+    - Faltan las cartas IGM 1:100 000 3169-14 (Castaño Viejo) y 3569-02 (Laguna Diamante). Están en el campus: bajarlas y ponerlas en la carpeta del TP.
 
 tps/2015-2-carta-topografica:
   paquete: gpkg
@@ -174,21 +180,21 @@ tps/2015-2-carta-topografica:
     ejercicios/tps/2015-2/1-topografica/IGM Raster/arg_500k_Castano_Viejo.tif: castano_viejo_500k_imagen
     ejercicios/tps/2015-2/1-topografica/IGM Raster/arg_500k_Castano_Viejo_topo.tif: castano_viejo_500k_topo
   preguntas:
-    - Falta la carta IGM 1:100 000 3169-14 (la misma de 2014-2).
+    - Falta la carta IGM 1:100 000 3169-14 (la misma de 2014-2, en el campus).
 
 tps/2017-2-datum-cartas-inchauspe:
-  paquete: gpkg
+  paquete: gpkg+zip
   capas:
-    ejercicios/tps/2017-2/2-datum/Datos/Naico_p1.tif: naico          # RGB 8 bits, 82 MB (en el GeoPackage, con teselas JPEG, bastante menos)
     ejercicios/tps/2017-2/2-datum/Datos/S037W065/AVERAGE/S037W065_AVE_DSM.tif: aw3d30_dsm   # Int16, ©JAXA
-  proyecto: ejercicios/tps/2017-2/2-datum/Datos/p.qgs
+  archivos:                          # el TP pide georreferenciar la carta: va el escaneo sin georreferenciar
+    ejercicios/tps/2017-2/2-datum/Datos/Naico.tif: Naico.tif         # 79 MB, sin sistema de referencia
   enlaces:
     - ALOS AW3D30, tesela S037W065 (JAXA): las capas MED, MSK y STK
   fuera:
     - S037W065_AVE_DSM-pgar.tif: reproyección del DSM, la hacen en el TP
+    - Naico_p1.tif: la carta ya georreferenciada (es lo que hace el TP); p.qgs, el proyecto con eso resuelto
     - salidas de /tmp/processing… del proyecto: temporales
   preguntas:
-    - ¿Naico.tif o Naico_p1.tif? (el proyecto usa _p1; ¿cuál es el escaneo original?)
     - Las Naico_Rect/_p2/_p3/_sp de /home/javier/CARTO/2017-2/Cartas4Plot no están: ¿hacen falta?
     - Términos de JAXA para redistribuir AW3D30 (si no se puede, va por enlace).
 
