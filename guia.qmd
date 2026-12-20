@@ -47,3 +47,24 @@ quarto render                          # web → _site/
 quarto render --profile a5             # PDF completos → _pdf/
 quarto render --profile enunciado,a5   # PDF sin resoluciones → _pdf-enunciado/
 ```
+
+## Datos
+
+Los datos pesados (shp, gpkg, tif…) no van al repo: se listan en `datos:` y se publican aparte.
+El plan es un GeoPackage por ejercicio (`datos-<tipo>-<carpeta>.gpkg`), con todas sus capas, los estilos y el proyecto de QGIS adentro, y una tabla `fuentes` con el origen y la licencia de cada capa.
+Se suben como adjuntos de un *release* del repo.
+Excepciones: los archivos cuyo formato es parte del ejercicio (un DXF, un KML) van tal cual, y los rasters que no entran bien en un GeoPackage van como GeoTIFF comprimido.
+Lo que se puede bajar de su fuente (IGN, Natural Earth, OSM…) puede ir con un enlace en vez de copiado.
+Nunca entregas de alumnos.
+
+El primer paso es el inventario: buscar en el árbol original qué archivos usa cada ejercicio.
+
+```bash
+python3 herramientas/inventario_datos.py ~/FIUBA/Cartografia-nuevo \
+    --material ~/ruta/a/cartografia-material --salida datos.tsv --capas
+```
+
+Para cada página con `datos:` busca candidatos en la carpeta de sus `fuentes:` (pasando por el `_origen.tsv` del material), en las capas de los proyectos de QGIS de esa carpeta y de `archivos/`, y por nombre en todo el árbol.
+Deja una fila por archivo en `datos.tsv` (con `--capas`, también las capas y el sistema de referencia, si está GDAL) y, por pantalla, el total por página y lo que figura en `datos:` y no apareció.
+No lista nada que esté bajo una carpeta `entregas`.
+Sólo lee: no cambia nada.
